@@ -672,53 +672,71 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#1-rlhf-instructgpt">
+<a class="md-nav__link" href="#1-rlhf">
 <span class="md-ellipsis">
-      1. RLHF 整体流程（InstructGPT原版三步）
+      1. RLHF概要
     </span>
 </a>
-<nav aria-label="1. RLHF 整体流程（InstructGPT原版三步）" class="md-nav">
+<nav aria-label="1. RLHF概要" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#11-stage1sft-supervised-fine-tuning">
+<a class="md-nav__link" href="#11-sft-supervised-fine-tuning">
 <span class="md-ellipsis">
-      1.1 Stage1：SFT 监督微调（Supervised Fine-Tuning）
+      1.1 SFT 监督微调（Supervised Fine-Tuning）
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-rm">
+<span class="md-ellipsis">
+      2. 阶段一：奖励模型RM
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#12-stage2rm-reward-model">
+<a class="md-nav__link" href="#3-ppo">
 <span class="md-ellipsis">
-      1.2 Stage2：RM 奖励模型训练（Reward Model）
+      3. 阶段二：多模型PPO训练
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#13-stage3ppo-rl">
-<span class="md-ellipsis">
-      1.3 Stage3：PPO 强化学习对齐（核心RL阶段）
-    </span>
-</a>
-<nav aria-label="1.3 Stage3：PPO 强化学习对齐（核心RL阶段）" class="md-nav">
+<nav aria-label="3. 阶段二：多模型PPO训练" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#131-rlhf">
+<a class="md-nav__link" href="#31-kl">
 <span class="md-ellipsis">
-      1.3.1 RLHF 里的四个核心模型
+      3.1 基于KL散度的策略约束
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#132-tokenrlhf">
+<a class="md-nav__link" href="#32-rlhf-ppo">
 <span class="md-ellipsis">
-      1.3.2 Token级奖励构造（RLHF最关键）
+      3.2 RLHF-PPO 完整流程
+    </span>
+</a>
+<nav aria-label="3.2 RLHF-PPO 完整流程" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#321">
+<span class="md-ellipsis">
+      3.2.1 第一个环节——样本收集
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#133-ppo-clip">
+<a class="md-nav__link" href="#322-ppo">
 <span class="md-ellipsis">
-      1.3.3 PPO-Clip 目标
+      3.2.2 第二个环节——多轮 PPO 训练
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#323">
+<span class="md-ellipsis">
+      3.2.3 目标价值的计算
     </span>
 </a>
 </li>
@@ -729,13 +747,6 @@
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#rlhf-ppo">
-<span class="md-ellipsis">
-      RLHF-PPO 完整流水线步骤
-    </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
@@ -743,38 +754,52 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#2-rlhf">
+<a class="md-nav__link" href="#4-rlhf">
 <span class="md-ellipsis">
-      2. RLHF里几个关键概念
+      4. RLHF的补充
     </span>
 </a>
-<nav aria-label="2. RLHF里几个关键概念" class="md-nav">
+<nav aria-label="4. RLHF的补充" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#21-reward-hacking">
+<a class="md-nav__link" href="#41-reward-hacking">
 <span class="md-ellipsis">
-      2.1 奖励黑客 Reward Hacking
+      4.1 奖励黑客/欺骗（Reward Hacking）
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#22-alignment-tax">
+<a class="md-nav__link" href="#42">
 <span class="md-ellipsis">
-      2.2 对齐税 Alignment Tax
+      4.2 拒绝采样微调
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#23-llmmdp">
+<a class="md-nav__link" href="#43-alignment-tax">
 <span class="md-ellipsis">
-      2.3 为什么生成式LLM是长序列MDP
+      4.3 对齐税 Alignment Tax
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#24-ppo-vs-rlhf-ppo">
+<a class="md-nav__link" href="#44-rlhf">
 <span class="md-ellipsis">
-      2.4 普通PPO vs RLHF-PPO
+      4.4 RLHF的超参数
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#744-rlhf">
+<span class="md-ellipsis">
+      7.4.4 RLHF 的超参数
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#45-rlhf">
+<span class="md-ellipsis">
+      4.5 RLHF的关键监控指标
     </span>
 </a>
 </li>
@@ -782,30 +807,34 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#3-rlhf">
+<a class="md-nav__link" href="#5-rlaif">
 <span class="md-ellipsis">
-      3. RLHF 的优缺点
+      5. RLAIF
+    </span>
+</a>
+<nav aria-label="5. RLAIF" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-caiai">
+<span class="md-ellipsis">
+      5.1 CAI/宪法式AI
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4-rlhf-dpo">
+<a class="md-nav__link" href="#52-pbr">
 <span class="md-ellipsis">
-      4. RLHF 后续演进（前沿方向，引出下一章DPO）
+      5.2 PBR：基于规则的奖励
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#5-rlhf">
-<span class="md-ellipsis">
-      5. RLHF 整体公式汇总
-    </span>
-</a>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4-ppo-llm-rlhf">
+<a class="md-nav__link" href="#6-rlhf">
 <span class="md-ellipsis">
-      4. PPO 在 LLM RLHF 中的映射
+      6. RLHF 后续演进
     </span>
 </a>
 </li>
@@ -837,53 +866,71 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#1-rlhf-instructgpt">
+<a class="md-nav__link" href="#1-rlhf">
 <span class="md-ellipsis">
-      1. RLHF 整体流程（InstructGPT原版三步）
+      1. RLHF概要
     </span>
 </a>
-<nav aria-label="1. RLHF 整体流程（InstructGPT原版三步）" class="md-nav">
+<nav aria-label="1. RLHF概要" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#11-stage1sft-supervised-fine-tuning">
+<a class="md-nav__link" href="#11-sft-supervised-fine-tuning">
 <span class="md-ellipsis">
-      1.1 Stage1：SFT 监督微调（Supervised Fine-Tuning）
+      1.1 SFT 监督微调（Supervised Fine-Tuning）
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-rm">
+<span class="md-ellipsis">
+      2. 阶段一：奖励模型RM
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#12-stage2rm-reward-model">
+<a class="md-nav__link" href="#3-ppo">
 <span class="md-ellipsis">
-      1.2 Stage2：RM 奖励模型训练（Reward Model）
+      3. 阶段二：多模型PPO训练
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#13-stage3ppo-rl">
-<span class="md-ellipsis">
-      1.3 Stage3：PPO 强化学习对齐（核心RL阶段）
-    </span>
-</a>
-<nav aria-label="1.3 Stage3：PPO 强化学习对齐（核心RL阶段）" class="md-nav">
+<nav aria-label="3. 阶段二：多模型PPO训练" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#131-rlhf">
+<a class="md-nav__link" href="#31-kl">
 <span class="md-ellipsis">
-      1.3.1 RLHF 里的四个核心模型
+      3.1 基于KL散度的策略约束
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#132-tokenrlhf">
+<a class="md-nav__link" href="#32-rlhf-ppo">
 <span class="md-ellipsis">
-      1.3.2 Token级奖励构造（RLHF最关键）
+      3.2 RLHF-PPO 完整流程
+    </span>
+</a>
+<nav aria-label="3.2 RLHF-PPO 完整流程" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#321">
+<span class="md-ellipsis">
+      3.2.1 第一个环节——样本收集
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#133-ppo-clip">
+<a class="md-nav__link" href="#322-ppo">
 <span class="md-ellipsis">
-      1.3.3 PPO-Clip 目标
+      3.2.2 第二个环节——多轮 PPO 训练
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#323">
+<span class="md-ellipsis">
+      3.2.3 目标价值的计算
     </span>
 </a>
 </li>
@@ -894,13 +941,6 @@
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#rlhf-ppo">
-<span class="md-ellipsis">
-      RLHF-PPO 完整流水线步骤
-    </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
@@ -908,38 +948,52 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#2-rlhf">
+<a class="md-nav__link" href="#4-rlhf">
 <span class="md-ellipsis">
-      2. RLHF里几个关键概念
+      4. RLHF的补充
     </span>
 </a>
-<nav aria-label="2. RLHF里几个关键概念" class="md-nav">
+<nav aria-label="4. RLHF的补充" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#21-reward-hacking">
+<a class="md-nav__link" href="#41-reward-hacking">
 <span class="md-ellipsis">
-      2.1 奖励黑客 Reward Hacking
+      4.1 奖励黑客/欺骗（Reward Hacking）
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#22-alignment-tax">
+<a class="md-nav__link" href="#42">
 <span class="md-ellipsis">
-      2.2 对齐税 Alignment Tax
+      4.2 拒绝采样微调
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#23-llmmdp">
+<a class="md-nav__link" href="#43-alignment-tax">
 <span class="md-ellipsis">
-      2.3 为什么生成式LLM是长序列MDP
+      4.3 对齐税 Alignment Tax
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#24-ppo-vs-rlhf-ppo">
+<a class="md-nav__link" href="#44-rlhf">
 <span class="md-ellipsis">
-      2.4 普通PPO vs RLHF-PPO
+      4.4 RLHF的超参数
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#744-rlhf">
+<span class="md-ellipsis">
+      7.4.4 RLHF 的超参数
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#45-rlhf">
+<span class="md-ellipsis">
+      4.5 RLHF的关键监控指标
     </span>
 </a>
 </li>
@@ -947,30 +1001,34 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#3-rlhf">
+<a class="md-nav__link" href="#5-rlaif">
 <span class="md-ellipsis">
-      3. RLHF 的优缺点
+      5. RLAIF
+    </span>
+</a>
+<nav aria-label="5. RLAIF" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-caiai">
+<span class="md-ellipsis">
+      5.1 CAI/宪法式AI
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4-rlhf-dpo">
+<a class="md-nav__link" href="#52-pbr">
 <span class="md-ellipsis">
-      4. RLHF 后续演进（前沿方向，引出下一章DPO）
+      5.2 PBR：基于规则的奖励
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#5-rlhf">
-<span class="md-ellipsis">
-      5. RLHF 整体公式汇总
-    </span>
-</a>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4-ppo-llm-rlhf">
+<a class="md-nav__link" href="#6-rlhf">
 <span class="md-ellipsis">
-      4. PPO 在 LLM RLHF 中的映射
+      6. RLHF 后续演进
     </span>
 </a>
 </li>
@@ -983,135 +1041,386 @@
 <article class="md-content__inner md-typeset">
 <h1 id="-rlhf">强化学习<span><span class="heti-spacing"> </span>- RLHF</span><a class="headerlink" href="#-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
 <div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>2691<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>9<span class="heti-spacing"> </span></span>分钟</p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>9956<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 17H7V3h14m0-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2M3 5H1v16a2 2 0 0 0 2 2h16v-2H3m12.96-10.71-2.75 3.54-1.96-2.36L8.5 15h11z"></path></svg></span> <span>4<span class="heti-spacing"> </span></span>张图片 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>33<span class="heti-spacing"> </span></span>分钟</p>
 </div>
 <blockquote>
 <p>本篇为强化学习系列第<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>篇：<span>LLM<span class="heti-spacing"> </span></span>强化学习前沿——<span>RLHF(<span class="heti-spacing"> </span></span>基于人类反馈的强化学习<span><span class="heti-spacing"> </span>)</span></p>
-<p>承接上一篇：<span>PPO<span class="heti-spacing"> </span></span>已经给出了稳定的策略梯度框架，适合大模型微调；但普通<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>需要环境奖励，而大语言模型没有天然奖励函数。<span>RLHF<span class="heti-spacing"> </span></span>的核心思路：先用人类偏好训练奖励模型，再以奖励模型作为环境，用<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>微调大模型，让模型输出对齐人类偏好。</p>
+<p>承接上一篇：<span>PPO<span class="heti-spacing"> </span></span>用<span class="heti-skip"><span class="heti-spacing"> </span>Clip<span class="heti-spacing"> </span></span>机制把<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>策略更新幅度<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>变成可操作的裁剪项，能在一批<span class="heti-skip"><span class="heti-spacing"> </span>rollout<span class="heti-spacing"> </span></span>上多次更新，且训练稳定，但<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>优化的是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>标量奖励<span><span class="heti-spacing"> </span>"</span>，而在<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>场景里，我们真正想要的是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>生成人类喜欢的回复<span><span class="heti-spacing"> </span>"</span>——这个目标没法用下一词预测损失直接写出来，而大语言模型没有天然奖励函数。<span>RLHF<span class="heti-spacing"> </span></span>的核心思路：先用人类偏好训练一个奖励模型，再以奖励模型作为环境，让语言模型在<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>级<span class="heti-skip"><span class="heti-spacing"> </span>MDP<span class="heti-spacing"> </span></span>上做<span><span class="heti-spacing"> </span>PPO</span>，使输出对齐人类偏好。</p>
 </blockquote>
 <h2 id="_1">前置回顾<a class="headerlink" href="#_1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p><span>PPO<span class="heti-spacing"> </span></span>一阶优化、工程友好，是<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>的基础算法</p>
+<p><span>PPO<span class="heti-spacing"> </span></span>的核心：<span>Clip<span class="heti-spacing"> </span></span>目标限制新旧策略概率比，保证策略更新不过激，避免策略漂移</p>
+<p><span>PPO<span class="heti-spacing"> </span></span>是近似<span><span class="heti-spacing"> </span>on-policy</span>：旧策略采样、新策略多次更新，<span>Clip<span class="heti-spacing"> </span></span>把行为策略和目标策略拉在相近范围</p>
+<p>目标：</p>
+<div class="arithmatex">\[
+J^{\text{PPO}}(\theta) = \mathbb{E}_{(x,y)\sim\pi_{\theta_{\text{old}}}} \left[\min\left(r_t(\theta)\hat A_t,\; \text{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\right)\right]
+\]</div>
+<p><span>LLM<span class="heti-spacing"> </span></span>场景：</p>
+<p>预训练<span class="heti-skip"><span class="heti-spacing"> </span>/SFT<span class="heti-spacing"> </span></span>的目标是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>下一个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的似然<span><span class="heti-spacing"> </span>"</span>，而<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>的目标是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>整条回复的人类偏好<span><span class="heti-spacing"> </span>"</span>——两者之间缺一个可优化的标量信号，这个信号由奖励模型提供</p>
 <ul>
-<li><span>PPO<span class="heti-spacing"> </span></span>是近似<span class="heti-skip"><span class="heti-spacing"> </span>on-policy<span class="heti-spacing"> </span></span>的策略梯度算法，依靠<span class="heti-skip"><span class="heti-spacing"> </span>clip<span class="heti-spacing"> </span></span>约束重要性权重，避免策略漂移，一阶优化、工程友好，是<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>的基础算法</li>
-<li>普通强化学习：状态<span><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span></span>、动作<span><span class="heti-spacing"> </span><span class="arithmatex">\(a\)</span></span>、环境给出标量奖励<span><span class="heti-spacing"> </span><span class="arithmatex">\(r\)</span></span>；</li>
-<li><span>LLM<span class="heti-spacing"> </span></span>场景的特殊性：</li>
-<li>状态<span><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span></span>：<span>prompt +<span class="heti-spacing"> </span></span>已经生成的上下文<span><span class="heti-spacing"> </span><span class="arithmatex">\(y_{&lt;t}\)</span></span></li>
+<li>普通强化学习由环境给出标量奖励<span><span class="heti-spacing"> </span><span class="arithmatex">\(r\)</span></span></li>
+<li>
+<p><span>LLM<span class="heti-spacing"> </span></span>的生成是逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>自回归，<strong>没有环境自动给出的奖励</strong>，人类只能对比两个回答，给出偏好（<span>A<span class="heti-spacing"> </span></span>更好<span class="heti-skip"><span class="heti-spacing"> </span>/ B<span class="heti-spacing"> </span></span>更好<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，很难直接打分</p>
+<div class="arithmatex">\[y_t \sim \pi_{\theta}(\cdot | x,y_{&lt;t})\]</div>
+<ul>
+<li>状态<span><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span></span>：<span>prompt <span class="arithmatex">\(x\)</span> +<span class="heti-spacing"> </span></span>已经生成的上下文<span><span class="heti-spacing"> </span><span class="arithmatex">\(y_{&lt;t}\)</span></span></li>
 <li>动作<span><span class="heti-spacing"> </span><span class="arithmatex">\(a\)</span></span>：下一个生成<span><span class="heti-spacing"> </span>token <span class="arithmatex">\(y_t\)</span></span></li>
-<li><strong>没有环境自动给出的奖励</strong>，人类只能对比两个回答，给出偏好（<span>A<span class="heti-spacing"> </span></span>更好<span class="heti-skip"><span class="heti-spacing"> </span>/ B<span class="heti-spacing"> </span></span>更好<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，很难直接打分</li>
-<li>动作空间巨大：词表上万，序列生成是长序列决策，原始奖励只在序列末尾稀疏给出</li>
-<li><span>RLHF<span class="heti-spacing"> </span></span>三步走：<strong><span>SFT<span class="heti-spacing"> </span></span>监督微调 → <span>RM<span class="heti-spacing"> </span></span>奖励模型训练 → <span>PPO<span class="heti-spacing"> </span></span>强化学习对齐</strong></li>
-<li>前置关键：PPO-ptx，在<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>阶段加入预训练<span><span class="heti-spacing"> </span>loss</span>，防止模型“遗忘基础能力”，也就是<strong>模型坍缩<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>对齐税</strong></li>
+</ul>
+</li>
+<li>
+<p>前置关键：PPO-ptx，在<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>阶段加入预训练<span><span class="heti-spacing"> </span>loss</span>，防止模型“遗忘基础能力”，也就是<strong>模型坍缩<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>对齐税</strong></p>
+</li>
 </ul>
 <blockquote>
-<p><span>RLHF<span class="heti-spacing"> </span></span>不是一个单独算法，是一套流水线：用人类偏好构造奖励，把大语言模型变成强化学习里的策略<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_\theta\)</span></span>，用<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>做策略优化。
-PPO之所以成为LLM对齐的主力，是因为它的Clip目标可以<strong>逐<span><span class="heti-spacing"> </span>token</span></strong>地施加信任区域，而不需要对整个序列概率做复杂约束。</p>
+<p><span>PPO<span class="heti-spacing"> </span></span>之所以成为<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>对齐的主力，是因为它的<strong><span>Clip<span class="heti-spacing"> </span></span>目标可以逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>地施加信任区域</strong>，而不需要对整个序列概率做复杂约束。</p>
 </blockquote>
 <hr/>
-<h2 id="1-rlhf-instructgpt"><span>1. RLHF<span class="heti-spacing"> </span></span>整体流程（<span>InstructGPT<span class="heti-spacing"> </span></span>原版三步）<a class="headerlink" href="#1-rlhf-instructgpt" title="Permanent link">¶</a></h2>
-<h3 id="11-stage1sft-supervised-fine-tuning">1.1 Stage1：<span>SFT<span class="heti-spacing"> </span></span>监督微调（Supervised Fine-Tuning）<a class="headerlink" href="#11-stage1sft-supervised-fine-tuning" title="Permanent link">¶</a></h3>
-<p>目标：把基座模型从“补全文本”改成<strong>遵循指令</strong>的模型，教会模型看懂<span><span class="heti-spacing"> </span>prompt</span>、输出规范回答。</p>
+<h2 id="1-rlhf"><span>1. RLHF<span class="heti-spacing"> </span></span>概要<a class="headerlink" href="#1-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>基于人类反馈的强化学习<span><span class="heti-spacing"> </span>(RLHF)</span>：用于对齐智能体行为和人类偏好的技术。首先通过人类提供的标注数据或示范样本，训练一个奖励模型以拟合人类偏好；再基于奖励模型对智能体进行强化学习训练，优化其行为，使其更加符合人类的价值观和期望</p>
+<ul>
+<li>
+<p>奖励函数设计：</p>
+<ul>
+<li>强化学习效果高度依赖奖励函数，但是实际任务中奖励或目标往往难以被明确描述或量化，设计奖励函数很困难。如果不合理，那么即使能获得很好的奖励分数，也无法完成预期目标。这就是强化学习目标与人类期望的对齐偏差<span><span class="heti-spacing"> </span>(misalignment)</span></li>
+</ul>
+</li>
+<li>
+<p>语言模型的强化学习建模：</p>
+<ul>
+<li>动作：模型在每个时间步生成的一个<span><span class="heti-spacing"> </span>Token</span></li>
+<li>动作空间：语言模型的词表<span><span class="heti-spacing"> </span>(vocabulary)</span>，即所有可能<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的集合</li>
+<li>智能体：LLM，负责接收文本输入并生成一系列文本或其概率分布</li>
+<li>策略：<span>LLM<span class="heti-spacing"> </span></span>的模型参数，决定了模型生成文本的具体规则和行为</li>
+<li>状态：模型当前的输入上下文，通常由已生成的<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>序列构成</li>
+<li>回合：一次完整的文本生成过程，从初始输入开始，到回合生成结束（一般以特殊符号<code>&lt;EOS&gt;</code>或<code>&lt;END&gt;</code>表示）</li>
+<li>价值：特定状态下或采取特定动作后，模型未来能获得的预期回报。它衡量当前动作的选择质量及其后续可能动作的潜在影响，通常由单独的价值网络估计</li>
+</ul>
+</li>
+<li>
+<p>训练总流程：</p>
+<ul>
+<li>阶段一：奖励模型的设计与训练。根据用户输入，生成多种候选回答，并由人工对这些回答进行偏好标注。标注数据作为训练样本，用于监督学习训练奖励模型，使其能预测不同回答的偏好得分</li>
+<li>阶段二：多模型联动的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练。联合策略模型、参考模型、奖励模型、价值模型，基于<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>进行强化学习训练。通过迭代优化，策略模型逐步提升生成内容的质量，使其更加符合人类的需求和价值观</li>
+</ul>
+</li>
+<li>
+<p>训练样本：</p>
+<ul>
+<li>奖励模型样本：偏好数据集，即<span class="heti-skip"><span class="heti-spacing"> </span>prompt +<span class="heti-spacing"> </span></span>回答</li>
+<li><span>PPO<span class="heti-spacing"> </span></span>训练的样本：仅需要<span><span class="heti-spacing"> </span>prompt</span>，无需回答。强化学习通过智能体与环境的交互进行学习，不需要明确的标签<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>回答</li>
+</ul>
+</li>
+<li>
+<p><span>PPO<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span>PPO</span>：</p>
+<ul>
+<li>PPO：策略模型<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>价值模型<ul>
+<li>策略模型：生成并执行动作</li>
+<li>价值模型：估计状态的价值函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(V(s)\)</span></span>，辅助计算优势函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(A(s,a)\)</span></span></li>
+</ul>
+</li>
+<li>大模型中的<span><span class="heti-spacing"> </span>PPO</span>：额外引入 奖励模型<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>参考模型<ul>
+<li>奖励模型：通过人类偏好或标注数据训练，提供奖励信号，替代<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>中的环境反馈 </li>
+<li>参考模型：对策略模型进行约束，限制策略模型的更新</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="11-sft-supervised-fine-tuning"><span>1.1 SFT<span class="heti-spacing"> </span></span>监督微调（Supervised Fine-Tuning）<a class="headerlink" href="#11-sft-supervised-fine-tuning" title="Permanent link">¶</a></h3>
+<p><span>RLHF<span class="heti-spacing"> </span></span>训练开始前，通常要对模型进行<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>训练，使其具备基本的问答能力，这里仅作简要介绍，详情会在后续的<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>系列写的。</p>
+<p>目标：把基座模型从“补全文本”改成“遵循指令”的模型，教会模型看懂<span><span class="heti-spacing"> </span>prompt</span>、输出规范回答。</p>
 <ul>
 <li>数据：人工标注的 <code>(prompt, 高质量回答)</code> 指令对</li>
-<li>训练方式：标准语言建模（自回归<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，最大化标注回答的对数似然
-$$
-\mathcal{L}<em t="t">{\text{SFT}} = -\sum</em>)
-$$}\log\pi_{\text{SFT}}(a_t|\text{prompt},a_{1:t-1</li>
-<li>输出：<span>SFT<span class="heti-spacing"> </span></span>模型<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi^{\text{SFT}}\)</span></span>，这是后续<span><span class="heti-spacing"> </span>RM</span>、<span>PPO<span class="heti-spacing"> </span></span>的起点，同时作为<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>阶段的参考模型<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\text{ref}}\)</span><span class="heti-spacing"> </span></span>冻结使用</li>
-<li>局限：
-  1. 高质量标注成本极高，标注量有限
-  2. 只能学到标注样本的风格，无法覆盖所有人类偏好
-  3. 监督学习只能拟合标注，不能泛化到“更符合人类喜好”的未见过的回答</li>
+<li>
+<p>训练方式：标准语言建模（自回归<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，最大化标注回答的对数似然</p>
+<div class="arithmatex">\[
+\mathcal{L}_{\text{SFT}} = -\sum_{t}\log\pi_{\text{SFT}}(a_t|\text{prompt},a_{1:t-1})
+\]</div>
+</li>
+<li>
+<p>输出：<span>SFT<span class="heti-spacing"> </span></span>模型<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\text{SFT}}\)</span></span>，这是后续<span><span class="heti-spacing"> </span>RM</span>、<span>PPO<span class="heti-spacing"> </span></span>的起点，同时作为<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>阶段的参考模型<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\text{ref}}\)</span><span class="heti-spacing"> </span></span>冻结使用</p>
+</li>
+<li>局限：<ol>
+<li>高质量标注成本极高，标注量有限</li>
+<li>只能学到标注样本的风格，无法覆盖所有人类偏好</li>
+<li>监督学习只能拟合标注，不能泛化到“更符合人类喜好”的未见过的回答</li>
+</ol>
+</li>
 </ul>
 <blockquote>
-<p><span>SFT<span class="heti-spacing"> </span></span>是保底底座：没有<span><span class="heti-spacing"> </span>SFT</span>，直接做<span><span class="heti-spacing"> </span>RL</span>，模型不知道怎么生成通顺、符合指令的文本，<span>RL<span class="heti-spacing"> </span></span>很容易跑到无意义输出。</p>
+<p><span>SFT<span class="heti-spacing"> </span></span>是保底底座：没有<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>直接做<span><span class="heti-spacing"> </span>RL</span>，模型不知道怎么生成通顺、符合指令的文本，<span>RL<span class="heti-spacing"> </span></span>很容易跑到无意义输出。<strong>基座是基础，强化学习只能加强模型已有的表现，不能无中生有</strong></p>
 </blockquote>
-<h3 id="12-stage2rm-reward-model">1.2 Stage2：<span>RM<span class="heti-spacing"> </span></span>奖励模型训练（Reward Model）<a class="headerlink" href="#12-stage2rm-reward-model" title="Permanent link">¶</a></h3>
-<p>目标：从<strong>成对人类偏好</strong>学习一个打分函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(R(x,y)\)</span></span>，输入<span class="heti-skip"><span class="heti-spacing"> </span>prompt+<span class="heti-spacing"> </span></span>完整回答，输出一个标量奖励，替代人类实时打分。</p>
+<h2 id="2-rm"><span>2.<span class="heti-spacing"> </span></span>阶段一：奖励模型<span><span class="heti-spacing"> </span>RM</span><a class="headerlink" href="#2-rm" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
 <ul>
-<li>数据构造：同一个<span><span class="heti-spacing"> </span>prompt</span>，给<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型生成多个候选回答，交给标注员对比排序
-  输入：<span class="arithmatex">\(x=\text{prompt}\)</span>，两个回答 <span class="arithmatex">\(y_w\)</span>（差回答）、<span class="arithmatex">\(y_l\)</span>（好回答）
-  标注：<span class="arithmatex">\(y_l \succ y_w\)</span>（人类偏好y_l）</li>
-<li>模型结构：一般复用<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型主干，最后一层加一个单独输出头，输出标量奖励<span><span class="heti-spacing"> </span><span class="arithmatex">\(r=R_\psi(x,y)\)</span></span></li>
-<li>损失函数（排序损失，pairwise loss）
-$$
-\mathcal{L}<em>{\text{RM}} = -\log\sigma\big(R</em>\psi(x,y_l)-R_\psi(x,y_w)\big)
-$$
-<span class="arithmatex">\(\sigma\)</span> 是sigmoid函数：希望偏好回答的奖励显著高于不偏好的回答。</li>
-<li>要点：</li>
+<li>
+<p>目标：学习一个打分函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(R(x,y)\)</span></span>，输入<span class="heti-skip"><span class="heti-spacing"> </span>prompt+<span class="heti-spacing"> </span></span>回答，输出一个奖励分数，指导策略模型的优化</p>
+</li>
+<li>
+<p>结构：</p>
+<ul>
+<li><strong>共享底层结构</strong>：奖励模型复用<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>的底层结构及其权值，包括所有的<span class="heti-skip"><span class="heti-spacing"> </span>Transformer Decoder<span class="heti-spacing"> </span></span>层和<span class="heti-skip"><span class="heti-spacing"> </span>Embedding<span class="heti-spacing"> </span></span>层，从而确保两者具备一致的隐藏状态表示能力。这种共享设计可以显著减少训练时间<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>复杂度，还减少了从零训练所需的计算资源和数据需求</li>
+<li><strong>替换输出头</strong>：LLM Head（顶层线性层）替换为<span><span class="heti-spacing"> </span>Reward Head</span>，即重新训练一个线性层，<code>in_dim=hidden_size, out_dim=1</code>。<span>LLM Head<span class="heti-spacing"> </span></span>要求输出全词表的概率分布，<span>Reward Head<span class="heti-spacing"> </span></span>只需输出奖励分数</li>
+<li><strong>冻结<span class="heti-skip"><span class="heti-spacing"> </span>Transform<span class="heti-spacing"> </span></span>层训练</strong>：有时，奖励模型底层的<span class="heti-skip"><span class="heti-spacing"> </span>transformer<span class="heti-spacing"> </span></span>层在训练过程中会被冻结，仅训练<span><span class="heti-spacing"> </span>Reward Head</span>。可以减少计算开销，同时避免破坏预训练模型已有的语言表示能力</li>
+</ul>
+</li>
+<li>
+<p><strong><span>Deepseek V2<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>RLHF</span></strong>：一个多个奖励模型组合的范例</p>
+<ul>
+<li>采用三个奖励模型组合：有用性奖励模型（Helpfulness RM）<span>+<span class="heti-spacing"> </span></span>安全性奖励模型（Safety RM）<span>+<span class="heti-spacing"> </span></span>基于规则的奖励模型（Rule-based RM）</li>
+<li>
+<p>奖励分数加权计算</p>
+<div class="arithmatex">\[r_i = c_1 \cdot RM_{\text{helpful}}(o_i)+c_2 \cdot RM_{\text{safety}}(o_i)+c_3\cdot RM_{\text{rule}}(o_i)\]</div>
+<p>其中，<span><span class="arithmatex">\(c_1, c_2, c_3\)</span><span class="heti-spacing"> </span></span>是权重系数，<span><span class="arithmatex">\(o_i\)</span><span class="heti-spacing"> </span></span>是模型的回答 </p>
+</li>
+</ul>
+</li>
+<li>
+<p>输入、输出<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>奖励分数：</p>
+<ul>
+<li>输入：一条<span><span class="heti-spacing"> </span>Prompt</span>（用户的问题或上下文）和对应的一条回答拼接而成，构成一个完整的序列。<ul>
+<li>回答中包括特殊标记：<code>&lt;EOS&gt;</code>表示回答结束，<code>&lt;PAD&gt;</code>用于填充以使序列对齐到固定长度</li>
+</ul>
+</li>
+<li>多个回答拼接：可以将一个<span class="heti-skip"><span class="heti-spacing"> </span>prompt<span class="heti-spacing"> </span></span>的多个回答拼接成同一行，提升计算效率<ul>
+<li>随机打乱回答的顺序：避免模型将样本质量与回答的位置关联，从而对位置过拟合</li>
+<li>使用分隔符<code>&lt;SEP&gt;</code>：回答之间插入分隔符，帮助模型区分不同回答</li>
+<li>奖励分数输出：对一个输入序列生成多个奖励分数，对应每个回答的位置</li>
+</ul>
+</li>
+<li>输出<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>奖励分数：<ul>
+<li>模型会对回答序列逐<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的输出奖励分数，表示各位置生成<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的质量评分，会被视为对每个动作的即时奖励分数</li>
+<li><strong>只取最后一个奖励分数</strong>：<span>RLHF<span class="heti-spacing"> </span></span>通常只用最后一个奖励分数，即<code>&lt;EOS&gt;</code>的奖励分数<ul>
+<li><code>&lt;EOS&gt;</code>代表生成序列的结束，一定程度上其奖励分数可以反映回答的整体质量</li>
+<li>用单个奖励分数简化了训练，使策略梯度的计算更直观和稳定。如果每个<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>位置都用奖励分数可能增加不确定性与噪声，使训练过程变得不稳定和复杂</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>损失函数（排序损失，pairwise loss<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<ul>
+<li>
+<p>公式：</p>
+<div class="arithmatex">\[
+\mathcal{L}_{\text{RM}} = -\mathbb{E}_{(x,y_w,y_l)\sim \mathcal{D}}\left[\log\sigma\left(\underbrace{r(x,y_w)}_{\text{优质回答的奖励}}- \underbrace{r(x,y_l)}_{\text{劣质回答的奖励}}\right)\right]
+\]</div>
+<p>其中：</p>
+<ul>
+<li><span><span class="arithmatex">\(x\)</span>:<span class="heti-spacing"> </span></span>输入模型的<span><span class="heti-spacing"> </span>prompt</span>，<span><span class="arithmatex">\(y_w, y_l\)</span><span class="heti-spacing"> </span></span>是输入<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>后模型的不同回答</li>
+<li><span class="arithmatex">\(y_w\)</span>：在某一对偏好数据中优质的模型回答</li>
+<li><span class="arithmatex">\(y_l\)</span>：在某一对偏好数据中劣质的模型回答</li>
+<li><span class="arithmatex">\(\mathcal{D}\)</span>：偏好数据集</li>
+<li><span class="arithmatex">\(\sigma\)</span>：<span>sigmoid<span class="heti-spacing"> </span></span>激活函数，<span class="arithmatex">\(\sigma(s)=1/(1+e^{-x})\)</span></li>
+<li><span class="arithmatex">\(r(x, y)\)</span>：奖励模型<span class="heti-skip"><span class="heti-spacing"> </span>r<span class="heti-spacing"> </span></span>对回答<span class="heti-skip"><span class="heti-spacing"> </span>y<span class="heti-spacing"> </span></span>的奖励分数</li>
+</ul>
+</li>
+<li>
+<p>要最小化损失函数，使用梯度下降法更新</p>
+<div class="arithmatex">\[\theta \leftarrow \theta- \eta\cdot\nabla_\theta \mathcal{L}_{RM}\]</div>
+</li>
+<li>
+<p>直观解释：使奖励模型的预测结果<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(r(x,y_w)\)</span><span class="heti-spacing"> </span></span>明显大于<span><span class="heti-spacing"> </span><span class="arithmatex">\(r(x,y_l)\)</span></span>，从而符合人类反馈<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>偏好</p>
+</li>
+<li>当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(r(x,y_w)\ll r(x,y_l)\)</span><span class="heti-spacing"> </span></span>时奖励模型预测的结果与人类偏好相反，此时<span class="heti-skip"><span class="heti-spacing"> </span>loss<span class="heti-spacing"> </span></span>较大，模型会大幅更新参数以调整评分</li>
+<li>当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(r(x,y_w)\gg r(x,y_l)\)</span><span class="heti-spacing"> </span></span>时奖励模型预测的结果与人类偏好相同，此时<span class="heti-skip"><span class="heti-spacing"> </span>loss<span class="heti-spacing"> </span></span>趋近零，模型只进行小幅的参数更新</li>
+</ul>
+</li>
+<li>
+<p>训练流程：</p>
+<ul>
+<li>假设每次训练仅处理一对偏好数据</li>
+<li>计算奖励分数：<span>RM<span class="heti-spacing"> </span></span>分别对两个回答推理，得到奖励分数</li>
+<li>计算<span><span class="heti-spacing"> </span>loss</span></li>
+<li>梯度更新</li>
+<li>重复迭代多次：读取下一批偏好样本，重复迭代。随着参数更新，奖励模型在所有偏好数据上的评分逐渐与人类偏好趋于一致</li>
+</ul>
+</li>
+<li>
+<p>要点：</p>
+<ul>
 <li><span>RM<span class="heti-spacing"> </span></span>只学习相对偏好，<strong>不需要绝对分数</strong>，只需要区分好坏</li>
 <li>训练完成后，<span>RM<span class="heti-spacing"> </span></span>固定不动，作为<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>阶段的“静态奖励打分器”</li>
-<li><span>RM<span class="heti-spacing"> </span></span>输出是<strong>全局序列奖励</strong>：一个完整回答结束才输出一个标量，不是每个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>单独奖励</li>
-<li><span>RM<span class="heti-spacing"> </span></span>的缺陷：<span>RM<span class="heti-spacing"> </span></span>会有奖励黑客（reward hacking<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，模型学会欺骗<span><span class="heti-spacing"> </span>RM</span>，拿到高分但人类不喜欢</li>
 </ul>
-<blockquote>
-<p>一句话：人类不会给每个回答直接打分，只会对比；奖励模型就是把成对偏好，变成一个可微分、可给<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>用的奖励函数。</p>
-</blockquote>
-<h3 id="13-stage3ppo-rl">1.3 Stage3：<span>PPO<span class="heti-spacing"> </span></span>强化学习对齐（核心<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>阶段）<a class="headerlink" href="#13-stage3ppo-rl" title="Permanent link">¶</a></h3>
-<p>目标：以<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型为初始策略，以<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>为奖励，用<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>微调策略模型，最大化人类偏好奖励，同时约束模型不要离参考模型太远。</p>
-<h4 id="131-rlhf"><span>1.3.1 RLHF<span class="heti-spacing"> </span></span>里的四个核心模型<a class="headerlink" href="#131-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+</li>
+<li>
+<p>奖励模型的扩展规律：</p>
+<ul>
+<li><strong>策略模型的训练效果随着奖励模型参数量的增加而提升</strong></li>
+<li><strong>策略模型的效果随着训练数据量（偏好数据）的增加而显著提升</strong></li>
+<li><strong>策略模型越大，相同奖励模型的提升作用越小</strong>：使用奖励模型对较大参数量的策略模型进行优化，相比于较小参数量的策略模型，效果提升幅度较小，即最优奖励分数相对于初始奖励分数的增幅更小。这意味着，尽管策略模型规模更大，但在现有奖励模型的作用下，进一步优化所能带来的提升有限</li>
+</ul>
+</li>
+</ul>
+<h2 id="3-ppo"><span>3.<span class="heti-spacing"> </span></span>阶段二：多模型<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练<a class="headerlink" href="#3-ppo" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>该阶段可以采用多种强化学习算法，目前普遍基于<span class="heti-skip"><span class="heti-spacing"> </span>PPO-Clip<span class="heti-spacing"> </span></span>算法</p>
+<ul>
+<li>
+<p>四种模型组合：</p>
+<ul>
+<li>策略模型：负责根据输入的<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>生成回答。一方面，通过奖励模型与价值模型引导优化以符合人类偏好，另一方面，通过参考模型施加<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>约束，限制生成内容与初始行为分布的偏离，避免过度激进或不稳定的回答</li>
+<li>参考模型：为策略模型提供稳定的行为基准，通过计算策略模型与参考模型输出之间的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度，可以在训练过程中对策略模型施加约束，防止其过度偏离参考模型的概率分布。这样可以避免策略模型偏离<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型太远，确保生成行为的稳定性，从而有效防止策略模型因过度追求奖励而出现 “奖励欺骗” 现象</li>
+<li>奖励模型：为策略模型生成的回答分配即时奖励，模拟人类偏好反馈。奖励模型与价值模型协作，共同引导策略模型朝着人类偏好的方向优化</li>
+<li>价值模型（Critic<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：全面评估策略模型生成的回答，预测在特定状态下执行某个动作的长期回报，计算价值</li>
+<li><strong>策略模型和价值模型在迭代过程中会持续更新参数；奖励模型和参考模型则保持冻结状态</strong></li>
+<li>参考模型通过引入<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>约束，要求策略模型尽可能 “保持稳定”，即生成的回答不要过度偏离原始行为分布；奖励模型和价值模型则引导策略模型朝着 “优化偏好” 的方向调整，以更符合人类偏好或任务需求。策略模型需要在 “保持稳定” 和 “优化偏好” 这两个目标之间找到平衡点</li>
+</ul>
+</li>
+<li>
+<p>各个模型的结构</p>
+<ul>
+<li>策略模型：结构与<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型完全一致，包含<span class="heti-skip"><span class="heti-spacing"> </span>N<span class="heti-spacing"> </span></span>层<span class="heti-skip"><span class="heti-spacing"> </span>Transformer Decoder<span class="heti-spacing"> </span></span>和语言模型头（LM Head<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。在参数初始化时，通常直接复制<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型的所有参数，在随后的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练中，<strong>策略模型的参数会持续更新</strong></li>
+<li>参考模型：结构与<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型一致，包含<span class="heti-skip"><span class="heti-spacing"> </span>N<span class="heti-spacing"> </span></span>层<span class="heti-skip"><span class="heti-spacing"> </span>Decoder<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>LM Head</span>。参数初始化时，同样直接复制<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型的所有参数。但在后续的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练中，<strong>参考模型的参数始终保持冻结</strong>。因此，在<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练的初始时刻，参考模型与策略模型完全一致，在策略模型的优化过程中，参考模型为策略模型提供了一个稳定的行为参考基准</li>
+<li>奖励模型：与<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型的底层<span class="heti-skip"><span class="heti-spacing"> </span>Decoder<span class="heti-spacing"> </span></span>部分结构一致，但将头部结构替换为奖励头（Reward Head<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。在参数初始化时，仅复制<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型的底层<span><span class="heti-spacing"> </span>Decoder</span>（<span>N<span class="heti-spacing"> </span></span>层<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，而<span class="heti-skip"><span class="heti-spacing"> </span>Reward Head<span class="heti-spacing"> </span></span>的参数通常随机初始化。在随后的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练中，<strong>奖励模型的参数始终保持冻结</strong></li>
+<li>价值模型：结构类似于奖励模型，包含<span class="heti-skip"><span class="heti-spacing"> </span>N<span class="heti-spacing"> </span></span>层<span class="heti-skip"><span class="heti-spacing"> </span>Decoder<span class="heti-spacing"> </span></span>和价值头（Value Head<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。在参数初始化时，可以复制奖励模型的所有参数，也可基于<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型进行改造。在随后的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练中，<strong>价值模型的参数会持续更新</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>双头结构<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>共享底座</strong>的优化实现：价值模型与策略模型</p>
+<ul>
+<li>模型底层由<span class="heti-skip"><span class="heti-spacing"> </span>N<span class="heti-spacing"> </span></span>层<span class="heti-skip"><span class="heti-spacing"> </span>Decoder<span class="heti-spacing"> </span></span>模块堆叠，其最后会输出隐藏状态张量，这个张量同时作为两个线性层的输入。</li>
+<li>语言模型头：输出每个<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>Logits</span>，<code>(seq_len, vocab_size)</code></li>
+<li>价值头：每个<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的价值，<code>(seq_len, 1)</code></li>
+<li>优点：<span>Decoder<span class="heti-spacing"> </span></span>层只需推理一次，显著降低计算成本和显存消耗</li>
+</ul>
+</li>
+<li>
+<p><strong>四个模型共享底座</strong></p>
+<ul>
+<li>通过共享一个底座（<span>N<span class="heti-spacing"> </span></span>层<span><span class="heti-spacing"> </span>Decoder</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，可以显著降低显存开销</li>
+<li>采用<span class="heti-skip"><span class="heti-spacing"> </span>LoRA<span class="heti-spacing"> </span></span>微调技术，四种模型可以共用一个底座，同时保持底座参数冻结</li>
+<li>具体而言，参考模型仅用于评估对比，不参与训练；奖励模型在<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>的第一阶段（奖励建模）中进行训练；策略模型和价值模型在第二阶段（策略优化）中进行训练</li>
+<li>为奖励模型、策略模型和价值模型分别配备独立的<span class="heti-skip"><span class="heti-spacing"> </span>LoRA<span class="heti-spacing"> </span></span>模块，可动态组装所需的模型，训练过程中，仅更新<span class="heti-skip"><span class="heti-spacing"> </span>LoRA<span class="heti-spacing"> </span></span>模块和<span class="heti-skip"><span class="heti-spacing"> </span>Head<span class="heti-spacing"> </span></span>部分的参数即可</li>
+</ul>
+<p><figure>
+<img src="/imgs/RL/rl_RLHF_1.jpg"/>
+<figcaption>图<span><span class="heti-spacing"> </span>3-1</span>：四种模型共享底座，锁符号代表冻结<span class="heti-skip"><span class="heti-spacing"> </span>(<span class="heti-spacing"> </span></span>图片来自《大模型算法》一书<span><span class="heti-spacing"> </span>)</span></figcaption>
+</figure> </p>
+</li>
+<li>
+<p><span>RLHF<span class="heti-spacing"> </span></span>里的四个核心模型：</p>
 <table>
 <thead>
 <tr>
 <th>角色</th>
-<th>符号</th>
+<th>输入</th>
+<th>输出</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Actor（策略）</strong></td>
-<td><span class="arithmatex">\(\pi_\theta(y_t\mid x,y_{&lt;t})\)</span></td>
-<td>被训练的语言模型，执行<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>生成，是我们要优化的目标</td>
+<td><strong>Actor（策略模型）</strong></td>
+<td><span>Prompt/<span class="heti-spacing"> </span></span>上下文</td>
+<td>回答、回答中每一个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的概率分布</td>
+<td>逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>生成回答，是整个<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>阶段的优化对象</td>
 </tr>
 <tr>
-<td><strong>Critic（价值）</strong></td>
-<td><span class="arithmatex">\(V_\phi(x,y_{\le t})\)</span></td>
-<td>通常和<span class="heti-skip"><span class="heti-spacing"> </span>Actor<span class="heti-spacing"> </span></span>共享主干，加标量输出头；估计每个生成前缀<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x,y_{\le t}\)</span><span class="heti-spacing"> </span></span>的期望回报，用于<span class="heti-skip"><span class="heti-spacing"> </span>GAE<span class="heti-spacing"> </span></span>优势计算</td>
+<td><strong>Critic（价值模型）</strong></td>
+<td><span>Prompt/<span class="heti-spacing"> </span></span>上下文<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>回答</td>
+<td>回答中每一个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的价值估计分数</td>
+<td>一般和<span class="heti-skip"><span class="heti-spacing"> </span>Actor<span class="heti-spacing"> </span></span>共用主干网络，只额外增加一个标量输出头；用来预估当前这条生成前缀后续能拿到的总期望回报，供<span class="heti-skip"><span class="heti-spacing"> </span>GAE<span class="heti-spacing"> </span></span>计算优势函数</td>
 </tr>
 <tr>
-<td><strong>Reference（参考基线）</strong></td>
-<td><span class="arithmatex">\(\pi_{\text{ref}}\)</span></td>
-<td><span>SFT<span class="heti-spacing"> </span></span>模型的冻结副本，全程不更新；用于<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>锚定，约束策略不要偏离原始分布</td>
+<td><strong>Reference（参考基线模型）</strong></td>
+<td><span>Prompt/<span class="heti-spacing"> </span></span>上下文<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>回答</td>
+<td>回答中每一个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的概率分布</td>
+<td><span>SFT<span class="heti-spacing"> </span></span>监督微调模型的冻结副本，训练全程参数不更新；用来计算<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度惩罚项，约束新策略不要离原始<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>输出分布太远，防止模型崩坏</td>
 </tr>
 <tr>
-<td><strong>Reward Model</strong></td>
-<td><span class="arithmatex">\(R_\psi(x,y)\)</span></td>
-<td>冻结，对完整回答<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>输出一个标量偏好奖励，仅在序列末尾生效</td>
+<td><strong>Reward Model（奖励模型）</strong></td>
+<td><span>Prompt/<span class="heti-spacing"> </span></span>上下文<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>回答</td>
+<td>回答中每一个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的奖励值</td>
+<td>提前训练好并冻结，只在整条回答生成完成之后打分，评估整段回复符合人类偏好的程度，提供原始奖励信号</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>注意区分：<span><span class="arithmatex">\(\pi_{\theta_{\text{old}}}\)</span><span class="heti-spacing"> </span></span>是本次<span class="heti-skip"><span class="heti-spacing"> </span>rollout<span class="heti-spacing"> </span></span>采样时冻结的<span class="heti-skip"><span class="heti-spacing"> </span>Actor<span class="heti-spacing"> </span></span>版本（<span>PPO<span class="heti-spacing"> </span></span>经典旧策略<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；<span><span class="arithmatex">\(\pi_{\text{ref}}\)</span><span class="heti-spacing"> </span></span>是固定<span><span class="heti-spacing"> </span>SFT</span>，二者不是同一个东西。</p>
+<p>注意：<span>Reference<span class="heti-spacing"> </span></span>自始至终都是最开始的<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型，永远不参与更新。</p>
 </blockquote>
-<h4 id="132-tokenrlhf"><span>1.3.2 Token<span class="heti-spacing"> </span></span>级奖励构造（<span>RLHF<span class="heti-spacing"> </span></span>最关键）<a class="headerlink" href="#132-tokenrlhf" title="Permanent link">¶</a></h4>
-<p>奖励模型只在序列最后一步给出稀疏标量奖励；我们在每一个生成<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>上，加入对参考模型的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚，把稀疏奖励转化为稠密逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>奖励：</p>
-<div class="arithmatex">\[
-r_t
-=
--\beta \log \frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\text{ref}}(y_t\mid x,y_{&lt;t})}
-+
-\mathbb{1}[t=T]\cdot R_\psi(x,y)
-\]</div>
-<ul>
-<li><span class="arithmatex">\(\mathbb{1}[t=T]\)</span>：指示函数，只有序列结束时刻<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(t=T\)</span><span class="heti-spacing"> </span></span>才加上<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>的偏好奖励；其余时刻只有<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚项</li>
-<li>含义：<strong>每一步都有稠密的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>塑形信号，任务偏好奖励只在终止位置稀疏出现</strong></li>
-<li>在这一串<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>级奖励序列上，运行<span><span class="heti-spacing"> </span>GAE</span>，计算逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>优势<span><span class="heti-spacing"> </span><span class="arithmatex">\(\hat A_t\)</span></span>，送入<span class="heti-skip"><span class="heti-spacing"> </span>PPO-Clip<span class="heti-spacing"> </span></span>目标</li>
+</li>
 </ul>
-<p><span>PPO<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>级重要性比率：
-$$
-r_t(\theta)
-=
-\frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\theta_{\text{old}}}(y_t\mid x,y_{&lt;t})}
-$$</p>
-<blockquote>
-<p><span>KL<span class="heti-spacing"> </span></span>惩罚在<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>中承担双重角色：
-1. 作为信任域约束，限制新策略和SFT参考模型之间分布偏移；
-2. 抑制奖励黑客（reward hacking）：没有KL锚定，策略很容易找到奖励模型的漏洞，生成RM高分但人类不认可的低质量文本。</p>
-</blockquote>
-<h4 id="133-ppo-clip"><span>1.3.3 PPO-Clip<span class="heti-spacing"> </span></span>目标<a class="headerlink" href="#133-ppo-clip" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
-<p>$$
-J^{\text{PPO}}(\theta) = \mathbb{E}<em _theta__text_old="\theta_{\text{old">{(x,y)\sim\pi</em>(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\right)\right]
-$$
-}}}} \left[\min\left(r_t(\theta)\hat A_t,\; \text{clip<span class="arithmatex">\(\hat A_t\)</span> 由GAE基于上面的token级奖励序列估计，和普通PPO形式一致，但奖励来源完全不同。</p>
+<h3 id="31-kl"><span>3.1<span class="heti-spacing"> </span></span>基于<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度的策略约束<a class="headerlink" href="#31-kl" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>KL<span class="heti-spacing"> </span></span>散度如何进行约束？计算<span class="heti-skip"><span class="heti-spacing"> </span>Advantage<span class="heti-spacing"> </span></span>的环节中，通过惩罚奖励值来达到约束目的</p>
+<p><span>RLHF<span class="heti-spacing"> </span></span>中，在基于<span class="heti-skip"><span class="heti-spacing"> </span>GAE<span class="heti-spacing"> </span></span>算法计算<span class="heti-skip"><span class="heti-spacing"> </span>Advantage<span class="heti-spacing"> </span></span>时，调整奖励以实现约束：</p>
+<div class="arithmatex">\[R_{\text{KL}} = R - \beta\cdot\text{KL}\]</div>
+<p>其中，<span><span class="arithmatex">\(R\)</span><span class="heti-spacing"> </span></span>为奖励模型估计的原始奖励值；<span><span class="arithmatex">\(\beta\)</span><span class="heti-spacing"> </span></span>为惩罚系数，用于控制<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度的惩罚强度；<span>KL<span class="heti-spacing"> </span></span>散度的计算基于策略模型和参考模型进行</p>
+<ul>
+<li>
+<p>计算过程：</p>
+<ul>
+<li><strong>策略模型生成回答<span><span class="heti-spacing"> </span>Token</span></strong>：以<span class="heti-skip"><span class="heti-spacing"> </span>Prompt/<span class="heti-spacing"> </span></span>上下文 作为策略模型的输入，生成回答（response_old<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，以及对应的<span><span class="heti-spacing"> </span>Logits</span>。<strong>注意，在实际<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>训练中，该步骤已经在经验采集环节完成。</strong></li>
+<li><strong>计算对数概率</strong>：策略模型已经生成<span><span class="heti-spacing"> </span>Logits</span>，即一个形状为<code>(seq_len, vocab_size)</code>的矩阵。可以将该矩阵转换为对数概率矩阵</li>
+<li><strong>参考模型生成对数概率</strong>：以<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>response_old<span class="heti-spacing"> </span></span>作为输入，类似步骤（2<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，可得到参考模型的对数概率矩阵</li>
+<li><strong>抽取</strong>：针对回答中的每个位置，在策略模型和参考模型的对数概率矩阵中，分别抽取出对应<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的对数概率值，即策略模型的<span class="heti-skip"><span class="heti-spacing"> </span>logprob<span class="heti-spacing"> </span></span>和参考模型的<span><span class="heti-spacing"> </span>ref_logprob</span></li>
+<li><strong><span>KL<span class="heti-spacing"> </span></span>散度计算</strong>：对<span class="heti-skip"><span class="heti-spacing"> </span>logprob<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>ref_logprob<span class="heti-spacing"> </span></span>进行逐位置相减，最终得到策略模型和参考模型之间的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度</li>
+</ul>
+</li>
+<li>
+<p><span>KL<span class="heti-spacing"> </span></span>散度的近似估计 </p>
+<ul>
+<li>
+<p>近似估计<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度：</p>
+<div class="arithmatex">\[
+\text{KL} = \log\frac{P(x)}{Q(x)} = \log P(x)-\log Q(x) = \text{logprob}-\text{ref\_logprob}
+\]</div>
+</li>
+<li>
+<p>而在信息论中，标准的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>距离计算公式为</p>
+<div class="arithmatex">\[
+\text{KL}(P \parallel Q) = \sum_{x}\left(P(x)\cdot\log\frac{P(x)}{Q(x)}\right)
+\]</div>
+</li>
+<li>
+<p>需要注意，<strong><span>KL<span class="heti-spacing"> </span></span>距离是非对称的，即<span><span class="heti-spacing"> </span><span class="arithmatex">\(\boldsymbol{\text{KL}(P \parallel Q) \neq \text{KL}(Q \parallel P)}\)</span></span></strong>，这意味着从分布<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(P\)</span><span class="heti-spacing"> </span></span>到分布<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(Q\)</span><span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>距离不等同于从分布<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(Q\)</span><span class="heti-spacing"> </span></span>到分布<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(P\)</span><span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>距离。由于它不满足对称性和三角不等式，因此，<span>KL<span class="heti-spacing"> </span></span>距离不能被称为“距离”。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><span>KL<span class="heti-spacing"> </span></span>散度作用：</p>
+<ol>
+<li>作为信任域约束，限制新策略和<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>参考模型之间分布偏移</li>
+<li>抑制奖励黑客<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>欺骗（reward hacking<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：没有<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>锚定，策略很容易找到奖励模型的漏洞，生成<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>高分但人类不认可的低质量文本</li>
+</ol>
+</li>
+</ul>
+<h3 id="32-rlhf-ppo"><span>3.2 RLHF-PPO<span class="heti-spacing"> </span></span>完整流程<a class="headerlink" href="#32-rlhf-ppo" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>训练总共会进行<span class="heti-skip"><span class="heti-spacing"> </span>num_iterations<span class="heti-spacing"> </span></span>轮迭代，而在每一轮迭代内又进行多次训练和参数更新。每一轮迭代分为两个环节：第一个环节是基于旧模型的样本收集，第二个环节是多轮<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练。</p>
+<h4 id="321"><span>3.2.1<span class="heti-spacing"> </span></span>第一个环节——样本收集<a class="headerlink" href="#321" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li><strong>旧策略生成回答</strong>：对于每条<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>或上下文，使用当前版本的策略模型生成回答<span><span class="heti-spacing"> </span>response_old</span>，并记录对数概率<span><span class="heti-spacing"> </span><span class="arithmatex">\(\log P_{\text{old}}\)</span></span></li>
+<li><strong>估计当前回答的价值</strong>：使用价值模型估计当前回答的价值<span><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{old}}\)</span></span></li>
+<li><strong>计算奖励</strong>：通过奖励模型计算回答对应的奖励<span><span class="heti-spacing"> </span>R</span>，仅取最后一个<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>对应的奖励分数</li>
+<li><strong>参考模型计算对数概率</strong>：使用参考模型计算参考模型的对数概率<span><span class="heti-spacing"> </span><span class="arithmatex">\(\log P_{\text{ref}}\)</span></span></li>
+<li><strong>计算<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>调整奖励</strong>：计算策略模型与参考模型的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度惩罚项，将奖励<span class="heti-skip"><span class="heti-spacing"> </span>R<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚结合，其中<span class="heti-skip"><span class="heti-spacing"> </span>scale_factor<span class="heti-spacing"> </span></span>是惩罚强度系数</li>
+<li><strong>优势与目标价值计算</strong>：使用广义优势估计算法，根据调整后的奖励<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(R_{\text{KL}}\)</span><span class="heti-spacing"> </span></span>和价值<span><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{old}}\)</span></span>，计算优势<span><span class="heti-spacing"> </span>Adv</span>。根据价值<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{old}}\)</span><span class="heti-spacing"> </span></span>和优势<span class="heti-skip"><span class="heti-spacing"> </span>Adv<span class="heti-spacing"> </span></span>计算目标价值<span><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{target}}\)</span></span></li>
+<li><strong>存入缓冲区</strong>：将收集到的<span><span class="heti-spacing"> </span>prompt</span>、response_old、<span class="arithmatex">\(\log P_{\text{old}}\)</span>、<span>Adv<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{target}}\)</span><span class="heti-spacing"> </span></span>存储到缓冲区<span class="heti-skip"><span class="heti-spacing"> </span>(<span class="heti-spacing"> </span></span>批量列表<span class="heti-skip"><span class="heti-spacing"> </span>)<span class="heti-spacing"> </span></span>中，以供第二个环节使用。返回步骤<span><span class="heti-spacing"> </span>1</span>，循环多次，总共收集<span class="heti-skip"><span class="heti-spacing"> </span>num_examples<span class="heti-spacing"> </span></span>条样本。</li>
+</ol>
+<h4 id="322-ppo"><span>3.2.2<span class="heti-spacing"> </span></span>第二个环节——多轮<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>训练<a class="headerlink" href="#322-ppo" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li><strong>打散与分割</strong>：将缓冲区中的<span class="heti-skip"><span class="heti-spacing"> </span>num_examples<span class="heti-spacing"> </span></span>条样本打散，然后按照<span class="heti-skip"><span class="heti-spacing"> </span>mini_batch_size<span class="heti-spacing"> </span></span>切分成多个小批次，进行多次独立训练</li>
+<li><strong>策略模型推理</strong>：读取一个小批次的样本，使用最新的策略模型生成新的对数概率<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\log P_{\text{new}}\)</span><span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>logits</span></li>
+<li><strong>价值模型推理</strong>：基于同一批次样本，使用最新的价值模型估计新的价值<span><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{new}}\)</span></span></li>
+<li><strong>计算<span><span class="heti-spacing"> </span>Loss</span></strong>：计算策略熵<span><span class="heti-spacing"> </span><span class="arithmatex">\(S_{\text{entropy}}\)</span></span>，用于鼓励策略的探索性；计算价值损失<span><span class="heti-spacing"> </span><span class="arithmatex">\(\text{Loss}_V\)</span></span>，即新估计的价值与目标价值之间的均方误差。再计算<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>的总损失，包含策略目标、价值损失和熵正则化项</li>
+<li><strong>参数更新</strong>：通过反向传播，更新策略模型和价值模型的参数。完成当前小批次的训练后，返回本环节的步骤<span><span class="heti-spacing"> </span>2</span>，进入循环读取下一个小批次，直到所有小批次均完成训练</li>
+<li><strong>多轮训练</strong>：如果设置的<span class="heti-skip"><span class="heti-spacing"> </span>ppo_epochs<span class="heti-spacing"> </span></span>大于<span><span class="heti-spacing"> </span>1</span>，则返回本环节的步骤<span><span class="heti-spacing"> </span>1</span>，再次利用之前构造的样本，将其重新打散并切分成多个小批次。重复<span class="heti-skip"><span class="heti-spacing"> </span>ppo_epochs<span class="heti-spacing"> </span></span>轮训练过程，即对同一批样本进行<span class="heti-skip"><span class="heti-spacing"> </span>ppo_epochs<span class="heti-spacing"> </span></span>轮训练，这大幅提升了样本利用效率</li>
+<li><strong>进入下一轮迭代</strong>：完成本轮迭代的所有训练步骤后，返回第一个环节（样本收集<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，进行下一轮迭代，以最新模型重新构造样本，继续后续训练，总共完成<span class="heti-skip"><span class="heti-spacing"> </span>num_iterations<span class="heti-spacing"> </span></span>轮迭代。</li>
+</ol>
+<h4 id="323"><span>3.2.3<span class="heti-spacing"> </span></span>目标价值的计算<a class="headerlink" href="#323" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p>目标价值<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{target}}\)</span><span class="heti-spacing"> </span></span>为价值模型训练时的拟合目标，用于计算价值模型的损失</p>
+<div class="arithmatex">\[
+V_{\text{target}} = \text{Advantage} + V_{\text{old}}
+\]</div>
+<p>由于<span><span class="heti-spacing"> </span><span class="arithmatex">\(A(s_t,a_t)=Q(s_t,a_t)-V(s_t)\)</span></span>，可以写为</p>
+<div class="arithmatex">\[
+Q(s_t,a_t) = A(s_t,a_t)+V(s_t)
+\]</div>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>的训练过程中，目标是让价值函数<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(V\)</span><span class="heti-spacing"> </span></span>逼近实际的回报<span><span class="heti-spacing"> </span><span class="arithmatex">\(Q\)</span></span>。因为优势函数<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span><span class="heti-spacing"> </span></span>衡量了采取某个动作相对于平均水平的优劣程度，它提供了相对于当前价值估计的额外信息，而旧的价值估计<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(V_{\text{old}}\)</span><span class="heti-spacing"> </span></span>提供了基线价值。因此，<strong>可以将<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A+V\)</span><span class="heti-spacing"> </span></span>作为目标价值</strong></p>
+<figure>
+<img src="/imgs/RL/rl_RLHF_2.jpg"/>
+<figcaption>图<span><span class="heti-spacing"> </span>3-2</span>：<span>PPO<span class="heti-spacing"> </span></span>训练的全流程<span class="heti-skip"><span class="heti-spacing"> </span>(<span class="heti-spacing"> </span></span>图片来自《大模型算法》一书<span><span class="heti-spacing"> </span>)</span></figcaption>
+</figure>
 <h4 id="ppo-ptx"><span>PPO-PTX<span class="heti-spacing"> </span></span>混合目标（解决对齐税）<a class="headerlink" href="#ppo-ptx" title="Permanent link">¶</a></h4>
 <p>只优化<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>奖励，模型容易丢失原始语言能力、世界知识、编码能力（对齐税<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>模型退化<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。
 InstructGPT引入预训练正则项：在PPO目标上叠加预训练数据的语言建模损失
@@ -1122,153 +1431,284 @@ $$
 <blockquote>
 <p>这个就是上一篇提到的<span><span class="heti-spacing"> </span>PPO-ptx</span>，是早期<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>必不可少的组件。</p>
 </blockquote>
-<h4 id="rlhf-ppo"><span>RLHF-PPO<span class="heti-spacing"> </span></span>完整流水线步骤<a class="headerlink" href="#rlhf-ppo" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
-<ol>
-<li>采样阶段：冻结旧策略<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\theta_{\text{old}}}\)</span></span>，输入一批<span><span class="heti-spacing"> </span>prompt</span>，自回归生成回答，收集<span><span class="heti-spacing"> </span>rollout</span></li>
-<li>打分：<span>RM<span class="heti-spacing"> </span></span>给出序列末尾原始奖励，按上面公式计算每个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>位置带<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚的稠密奖励<span><span class="heti-spacing"> </span><span class="arithmatex">\(r_t\)</span></span></li>
-<li>计算<span class="heti-skip"><span class="heti-spacing"> </span>GAE<span class="heti-spacing"> </span></span>优势<span><span class="heti-spacing"> </span><span class="arithmatex">\(\hat A_t\)</span></span></li>
-<li>在这批<span class="heti-skip"><span class="heti-spacing"> </span>rollout<span class="heti-spacing"> </span></span>上跑多个<span class="heti-skip"><span class="heti-spacing"> </span>epoch<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>更新（<span>clip<span class="heti-spacing"> </span></span>目标<span class="heti-skip"><span class="heti-spacing"> </span>+ value loss +<span class="heti-spacing"> </span></span>可选熵奖励<span><span class="heti-spacing"> </span>+ ptx loss</span>）</li>
-<li>更新<span class="heti-skip"><span class="heti-spacing"> </span>Actor<span class="heti-spacing"> </span></span>参数，更新完成后，把<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\theta_{\text{old}}}\)</span><span class="heti-spacing"> </span></span>设置为当前新策略，进入下一轮<span><span class="heti-spacing"> </span>rollout</span></li>
-</ol>
-<hr/>
-<h2 id="2-rlhf"><span>2. RLHF<span class="heti-spacing"> </span></span>里几个关键概念<a class="headerlink" href="#2-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
-<h3 id="21-reward-hacking"><span>2.1<span class="heti-spacing"> </span></span>奖励黑客<span><span class="heti-spacing"> </span>Reward Hacking</span><a class="headerlink" href="#21-reward-hacking" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p><span>RM<span class="heti-spacing"> </span></span>是一个拟合人类偏好的近似模型，不是完美人类。<span>LLM<span class="heti-spacing"> </span></span>会找到<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>的漏洞，生成<strong><span>RM<span class="heti-spacing"> </span></span>高分、但人类不认可</strong>的回答：
-- 例子：重复关键词、过度礼貌、空洞废话，专门哄RM打分高
-- 缓解手段：
-  - 逐token KL约束（最基础）
-  - 更小的PPO <span class="arithmatex">\(\epsilon\)</span>（大模型RLHF一般0.1）
-  - 更好、更多样的偏好数据
-  - 后续算法：RLAIF、DPO（直接抛弃RM，避开奖励黑客）</p>
-<h3 id="22-alignment-tax"><span>2.2<span class="heti-spacing"> </span></span>对齐税<span><span class="heti-spacing"> </span>Alignment Tax</span><a class="headerlink" href="#22-alignment-tax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p>经过<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>之后，模型在对话、遵循指令上更好，但在推理、代码、知识问答上性能下降，这个性能损失叫对齐税。
-原因：PPO只优化人类偏好奖励，会偏离基座学到的原始分布。
-缓解：PTX loss、控制KL系数不要太大、更好的对齐算法。</p>
-<h3 id="23-llmmdp"><span>2.3<span class="heti-spacing"> </span></span>为什么生成式<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>是长序列<span><span class="heti-spacing"> </span>MDP</span><a class="headerlink" href="#23-llmmdp" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<h2 id="4-rlhf"><span>4. RLHF<span class="heti-spacing"> </span></span>的补充<a class="headerlink" href="#4-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="41-reward-hacking"><span>4.1<span class="heti-spacing"> </span></span>奖励黑客<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>欺骗（Reward Hacking）<a class="headerlink" href="#41-reward-hacking" title="Permanent link">¶</a></h3>
+<p>奖励欺骗：利用强化学习训练模型时，策略模型没有真正理解或实现人类所期望的任务目标，而是利用奖励函数可能存在的薄弱环节、缺陷、模糊性，得到了更高的奖励分值。简单说：<strong><span>RM<span class="heti-spacing"> </span></span>高分、但人类不认可</strong></p>
 <ul>
-<li><span>MDP<span class="heti-spacing"> </span></span>状态：<span>prompt +<span class="heti-spacing"> </span></span>已经生成的<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>上下文<span><span class="heti-spacing"> </span><span class="arithmatex">\(y_{&lt;t}\)</span></span></li>
-<li>动作：下一个<span><span class="heti-spacing"> </span>token <span class="arithmatex">\(y_t\)</span></span></li>
-<li>每一步动作之后，状态转移（把新<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>拼进上下文）</li>
-<li>原始偏好奖励只在序列结束才拿到（稀疏奖励）
-→ 所以必须GAE，把末尾的终局奖励回溯分配到前面每个token，估计每个位置的优势，这是RLHF训练稳定的核心。</li>
-</ul>
-<h3 id="24-ppo-vs-rlhf-ppo"><span>2.4<span class="heti-spacing"> </span></span>普通<span><span class="heti-spacing"> </span>PPO vs RLHF-PPO</span><a class="headerlink" href="#24-ppo-vs-rlhf-ppo" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<li>
+<p>例子：冠冕堂皇、言之无物；迎合特定关键词或修辞；重复性回答 </p>
+</li>
+<li>
+<p>产生原因：</p>
 <ul>
-<li>普通<span><span class="heti-spacing"> </span>PPO</span>：环境实时返回每一步奖励，环境是固定模拟器；约束主要来自<span><span class="heti-spacing"> </span>clip</span></li>
-<li>RLHF-PPO：<strong>没有外部环境</strong>，奖励来自固定神经网络<span><span class="heti-spacing"> </span>RM</span>；奖励天然稀疏，靠<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚构造稠密<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>奖励；存在两层约束：PPO clip（约束<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_\theta\)</span><span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\theta_{\text{old}}}\)</span></span>）<span>+ KL<span class="heti-spacing"> </span></span>锚定（约束<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_\theta\)</span><span class="heti-spacing"> </span></span>和冻结<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>参考<span><span class="heti-spacing"> </span><span class="arithmatex">\(\pi_{\text{ref}}\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；通常加上<span class="heti-skip"><span class="heti-spacing"> </span>ptx<span class="heti-spacing"> </span></span>正则</li>
+<li><strong>奖励函数设计不完善</strong>：奖励模型（函数）通常由人工标注数据并训练而来，难免存在偏差。如果奖励函数过度关注语言风格等浅层特征，而忽略内容质量与有效性，模型就会倾向于利用这些偏好，迎合奖励模型并获得高分</li>
+<li><strong>训练不当或过度优化</strong>：在强化学习过程中，若策略模型为最大化奖励不断优化策略，而奖励函数本身存在漏洞，且缺乏正则惩罚或缺少及时停止的机制，那么过多的训练步骤会放大这些漏洞，导致最终策略偏离正轨，形成奖励欺骗行为</li>
+<li><strong>高维输出与复杂策略空间</strong>：<span>LLM<span class="heti-spacing"> </span></span>具有庞大的输出空间和多维策略组合，而奖励特征相对简单和有限。如果奖励函数无法对复杂语境进行全面理解，策略模型就可以利用复杂句式或无用冗余信息来获得高分</li>
 </ul>
-<blockquote>
-<p>数学内核一样，但是<span class="heti-skip"><span class="heti-spacing"> </span>MDP<span class="heti-spacing"> </span></span>结构、奖励来源、约束目标完全不一样。</p>
-</blockquote>
-<h2 id="3-rlhf"><span>3. RLHF<span class="heti-spacing"> </span></span>的优缺点<a class="headerlink" href="#3-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
-<p>✅ 优点
-1. 可以从偏好学习，不需要给每个样本写精确奖励函数，适配人类主观评价
-2. 基于PPO，工程成熟，是第一代大模型对齐范式（InstructGPT、GPT-3.5早期对齐都用这套）
-3. 逐token KL + clip双重约束，对齐之后模型更贴合人类意图，减少有害输出、拒绝越界请求</p>
-<p>❌ 缺点
-1. 流水线长，三阶段训练，成本极高：SFT、RM、PPO三套训练
-2. 奖励黑客问题，RM带来偏见、漏洞
-3. PPO训练不稳定，超参敏感（KL系数、epsilon、GAE lambda、ptx权重很难调）
-4. 样本效率低，rollout生成代价巨大
-5. 存在对齐税，容易损害原始能力</p>
-<h2 id="4-rlhf-dpo"><span>4. RLHF<span class="heti-spacing"> </span></span>后续演进（前沿方向，引出下一章<span><span class="heti-spacing"> </span>DPO</span>）<a class="headerlink" href="#4-rlhf-dpo" title="Permanent link">¶</a></h2>
-<p><span>RLHF<span class="heti-spacing"> </span></span>需要<span class="heti-skip"><span class="heti-spacing"> </span>RM + PPO<span class="heti-spacing"> </span></span>两套模型，训练复杂、不稳定。后续提出<strong>直接偏好优化<span><span class="heti-spacing"> </span>DPO</span></strong>：
-- 抛弃显式奖励模型，<strong>直接用偏好数据优化策略</strong>，不需要单独训<span><span class="heti-spacing"> </span>RM</span>、不需要<span><span class="heti-spacing"> </span>PPO</span>
-- 把偏好约束转化为策略之间的对数比率损失，等价于隐式的奖励优化
-- 训练更简单、稳定、成本更低，现在已经成为主流对齐方案</p>
-<p>还有其他分支：
-- RLAIF：用AI反馈替代人类标注，AI生成偏好对，减少人工成本
-- KTO、IPO：其他偏好优化变体
-- ORPO：把SFT和偏好对齐合并到一个阶段</p>
-<blockquote>
-<p>一句话总结演进：RLHF = SFT + RM + PPO；<span>DPO<span class="heti-spacing"> </span></span>干掉<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>PPO</span>，一步到位做偏好对齐。</p>
-</blockquote>
-<h2 id="5-rlhf"><span>5. RLHF<span class="heti-spacing"> </span></span>整体公式汇总<a class="headerlink" href="#5-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
-<ol>
-<li><span>SFT<span class="heti-spacing"> </span></span>目标
-$$
-\mathcal{L}<em _text_sft="\text{SFT">{\text{SFT}} = -\log \pi</em>(y|x)
-$$}</li>
-<li><span>RM pairwise<span class="heti-spacing"> </span></span>损失
-$$
-\mathcal{L}<em>{\text{RM}} = -\log\sigma\big(R</em>\psi(x,y_l)-R_\psi(x,y_w)\big)
-$$</li>
-<li><span>Token<span class="heti-spacing"> </span></span>级奖励（<span>RLHF<span class="heti-spacing"> </span></span>核心）
-$$
-r_t
-=
--\beta \log \frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\text{ref}}(y_t\mid x,y_{&lt;t})}
-+
-\mathbb{1}[t=T]\cdot R_\psi(x,y)
-$$</li>
-<li><span>PPO clip<span class="heti-spacing"> </span></span>目标
-$$
-J^{\text{PPO}} = \mathbb{E}\left[\min\left(r_t(\theta)\hat A_t,\; \text{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\right)\right]
-$$
-$$
-r_t(\theta)=\frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\theta_{\text{old}}}(y_t\mid x,y_{&lt;t})}
-$$</li>
-<li><span>PPO-PTX<span class="heti-spacing"> </span></span>总目标
-$$
-J_{\text{total}} = J_{\text{PPO}} + \lambda_{\text{ptx}} J_{\text{pretrain}}
-$$</li>
-</ol>
-<hr/>
-<blockquote>
-<p>下一章：<span>LLM<span class="heti-spacing"> </span></span>强化学习前沿——DPO（直接偏好优化，<span>RLHF<span class="heti-spacing"> </span></span>的替代方案）</p>
-</blockquote>
-<hr/>
-<h2 id="4-ppo-llm-rlhf"><span>4. PPO<span class="heti-spacing"> </span></span>在<span class="heti-skip"><span class="heti-spacing"> </span>LLM RLHF<span class="heti-spacing"> </span></span>中的映射<a class="headerlink" href="#4-ppo-llm-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
-<p><span>PPO<span class="heti-spacing"> </span></span>之所以成为<span class="heti-skip"><span class="heti-spacing"> </span>LLM<span class="heti-spacing"> </span></span>对齐的主力，是因为它的<span class="heti-skip"><span class="heti-spacing"> </span>Clip<span class="heti-spacing"> </span></span>目标可以<strong>逐<span><span class="heti-spacing"> </span>token</span></strong> 地施加信任区域，而不需要对整个序列的概率做复杂的约束设计。</p>
-<p><strong>四个模型</strong>：</p>
+</li>
+<li>
+<p>缓解手段：</p>
+<ul>
+<li><strong>精细化标注和完善奖励函数</strong>：在偏好标注数据及奖励函数设计中，应充分考虑多重维度（例如信息准确度、实用性、上下文相关性、伦理和安全合规性等<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，而不是仅仅关注语言风格或篇幅长度。通过多维度评价标准并结合多种奖励模型评分进行训练，可减少模型利用单一指标漏洞的机会</li>
+<li><strong>优化训练方法</strong>：在使用<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>等强化学习算法时，可引入<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度正则化、多任务学习等手段，对策略模型参数的变化进行约束。这有助于防止模型在不期望的策略空间中过度探索，减少奖励欺骗的发生</li>
+<li><strong>多轮清洗训练数据与迭代优化</strong>：通过对训练数据进行深入分析，可得知不同数据对于训练结果的影响，从而指导人类进行反馈收集和数据预处理<ul>
+<li>特征可分为 “目标特征”（有益的特征）与 “干扰特征”（无意中学到的无效甚至有害特征<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，通过回归奖励模型分数与这些特征的关联进行系统性研究</li>
+<li>此外，也可采用多轮拒绝采样微调，进行多轮标注与训练迭代</li>
+</ul>
+</li>
+<li><strong>专项检测与异常识别</strong>：可将奖励欺骗问题转化为异常检测任务，通过专门收集和标注存在奖励欺骗的样本来训练相应的分类器或检测模型，为后续训练和对齐过程提供指导</li>
+</ul>
+</li>
+<li>
+<p><strong>逐<span class="heti-skip"><span class="heti-spacing"> </span>token KL<span class="heti-spacing"> </span></span>约束（最基础）</strong></p>
+</li>
+</ul>
+<h3 id="42"><span>4.2<span class="heti-spacing"> </span></span>拒绝采样微调<a class="headerlink" href="#42" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>拒绝采样微调（Rejection Sampling Fine-Tuning，RSFT）是一种基于数据筛选的模型微调策略，旨在通过人工或模型标注对模型生成的样本进行筛选，剔除低质量的样本，仅保留优质样本用于进一步微调</p>
+<ul>
+<li>拒绝采样微调的流程：<ul>
+<li><strong>初始模型与<span><span class="heti-spacing"> </span>Prompt</span></strong>：从当前版本的<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型出发，基于一组<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>多次推理生成。对于每个<span><span class="heti-spacing"> </span>Prompt</span>，使用<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型生成多条候选回答。在生成过程中，可以采用不同的采样策略（例如调整解码温度、<span>Top-K<span class="heti-spacing"> </span></span>采样等）提升候选回答的多样性，从而提高筛选效果</li>
+<li><strong>拒绝采样</strong>：对于同一<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>下的多个候选回答，需要进行质量评估以选出最优回答，这可以通过奖励模型打分或人工评估实现。从这些候选回答中挑选质量最高的作为最终保留回答，其余回答予以“拒绝”。该过程基于拒绝采样（Rejection Sampling）算法思想</li>
+<li><strong>微调（SFT）</strong>：将数据对<code>(Prompt, 最优回答)</code>作为新的监督数据，对当前版本的<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型进行微调，得到下一个版本的<span class="heti-skip"><span class="heti-spacing"> </span>SFT<span class="heti-spacing"> </span></span>模型</li>
+<li><strong>迭代循环</strong>：上述过程可重复多轮，通过不断循环，模型逐步向更高水平对齐（Alignment）和更符合人类偏好的方向逼近</li>
+<li><strong>奖励模型的迭代更新（可选环节）</strong>：在拒绝采样微调的流程中，奖励模型也可定期利用更多人类标注数据训练和更新，以提高打分的可靠性和准确性。随着奖励模型能力的增强，人工评估的参与度可以大幅减少，从而实现更大规模、自动化的迭代</li>
+</ul>
+</li>
+</ul>
+<h3 id="43-alignment-tax"><span>4.3<span class="heti-spacing"> </span></span>对齐税<span><span class="heti-spacing"> </span>Alignment Tax</span><a class="headerlink" href="#43-alignment-tax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>经过<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>之后，模型在对话、遵循指令上更好，但在推理、代码、知识问答上性能下降，这个性能损失叫对齐税</p>
+<p>原因：<span>PPO<span class="heti-spacing"> </span></span>只优化人类偏好奖励，会偏离基座学到的原始分布</p>
+<p>缓解：PTX loss、控制<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>系数不要太大、更好的对齐算法</p>
+<h3 id="44-rlhf"><span>4.4 RLHF<span class="heti-spacing"> </span></span>的超参数<a class="headerlink" href="#44-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<h3 id="744-rlhf"><span>7.4.4 RLHF<span class="heti-spacing"> </span></span>的超参数<a class="headerlink" href="#744-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
 <table>
 <thead>
 <tr>
-<th>角色</th>
-<th>符号</th>
+<th>超参数</th>
+<th>默认值</th>
+<th>功能描述</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cliprange</td>
+<td>0.2</td>
+<td><span>PPO-Clip<span class="heti-spacing"> </span></span>的剪切范围，即<span><span class="heti-spacing"> </span><span class="arithmatex">\(\varepsilon\)</span></span>，限制策略更新的幅度</td>
+<td>保持训练的稳定性，常用值在<span class="heti-skip"><span class="heti-spacing"> </span>0.1<span class="heti-spacing"> </span></span>到<span class="heti-skip"><span class="heti-spacing"> </span>0.3<span class="heti-spacing"> </span></span>之间</td>
+</tr>
+<tr>
+<td>cliprange_value</td>
+<td>0.2</td>
+<td>价值函数的<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>的剪切范围</td>
+<td>限制价值函数的更新幅度，保持训练的稳定性</td>
+</tr>
+<tr>
+<td>vf_coef</td>
+<td>0.1</td>
+<td>价值函数<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>的权重，即式<span class="heti-skip"><span class="heti-spacing"> </span>(6.33)<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span><span class="arithmatex">\(c_2\)</span></span></td>
+<td>控制价值模型<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>在总<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>中的权重</td>
+</tr>
+<tr>
+<td>gamma</td>
+<td>0.99</td>
+<td>折扣因子，即式<span class="heti-skip"><span class="heti-spacing"> </span>(6.14)<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span><span class="arithmatex">\(\gamma\)</span></span>，用于折扣未来奖励</td>
+<td>决定代理对长期奖励的重视程度，接近<span><span class="heti-spacing"> </span>1</span>，更关注长期奖励</td>
+</tr>
+<tr>
+<td>lam</td>
+<td>0.95</td>
+<td>即式<span class="heti-skip"><span class="heti-spacing"> </span>(6.14)<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span><span class="arithmatex">\(\lambda\)</span></span></td>
+<td>平衡偏差和方差，常用值在<span class="heti-skip"><span class="heti-spacing"> </span>0.9<span class="heti-spacing"> </span></span>到<span class="heti-skip"><span class="heti-spacing"> </span>0.99<span class="heti-spacing"> </span></span>之间</td>
+</tr>
+<tr>
+<td>kl_coef</td>
+<td>0.05</td>
+<td>即式<span class="heti-skip"><span class="heti-spacing"> </span>(7.4)<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span><span class="arithmatex">\(\beta\)</span></span>，用于控制<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度惩罚强度</td>
+<td>调节策略更新时对<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度的惩罚，防止策略变化过大</td>
+</tr>
+<tr>
+<td>whiten_rewards</td>
+<td>false</td>
+<td>是否对奖励进行归一化处理</td>
+<td>标准化奖励可以提高优势估计的稳定性</td>
+</tr>
+<tr>
+<td>ppo_buffer_size</td>
+<td>32</td>
+<td>回放缓冲区中的<span class="heti-skip"><span class="heti-spacing"> </span>mini-batch<span class="heti-spacing"> </span></span>数量</td>
+<td>影响训练稳定性和效率</td>
+</tr>
+<tr>
+<td>num_ppo_epochs</td>
+<td>4</td>
+<td>即算法<span class="heti-skip"><span class="heti-spacing"> </span>7.1<span class="heti-spacing"> </span></span>中的<span><span class="heti-spacing"> </span>ppo_epochs</span></td>
+<td>控制每批样本的训练轮数，过多可能导致过拟合，过少可能导致优化不足</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-rlhf"><span>4.5 RLHF<span class="heti-spacing"> </span></span>的关键监控指标<a class="headerlink" href="#45-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>为了及时停止一场任务，节约算力并提升训练效率，可以基于 早停机制（Early Stopping<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，根据多个指标的异常表现及时终止训练</p>
+<p>参考<span class="heti-skip"><span class="heti-spacing"> </span>TRL<span class="heti-spacing"> </span></span>等框架的实现与命名</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>说明</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Actor（策略）</strong></td>
-<td><span class="arithmatex">\(\pi_\theta(y_t\mid x,y_{&lt;t})\)</span></td>
-<td>被训练的语言模型，执行生成</td>
+<td>objective/rlhf_reward</td>
+<td>应用<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚项之后的奖励均值</td>
+<td>衡量策略模型的综合表现，值越高表示奖励模型认为回答质量越好</td>
 </tr>
 <tr>
-<td><strong>Critic（价值）</strong></td>
-<td><span class="arithmatex">\(V_\phi(x,y_{\le t})\)</span></td>
-<td>同一<span class="heti-skip"><span class="heti-spacing"> </span>backbone +<span class="heti-spacing"> </span></span>标量头，估计每个前缀的期望回报</td>
+<td>objective/scores</td>
+<td>奖励模型返回的原始奖励均值</td>
+<td>用于评估奖励模型单独对回答的评分</td>
 </tr>
 <tr>
-<td><strong>Reference（参考）</strong></td>
-<td><span class="arithmatex">\(\pi_{\text{ref}}\)</span></td>
-<td><span>SFT<span class="heti-spacing"> </span></span>模型的冻结副本，用于<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>锚定</td>
+<td>objective/kl</td>
+<td>当前策略模型与参考模型之间的平均<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>散度</td>
+<td>反映策略模型与参考模型的差异，值越大表示分布偏离参考模型的程度越高</td>
 </tr>
 <tr>
-<td><strong>Reward Model</strong></td>
-<td><span class="arithmatex">\(R_\psi(x,y)\)</span></td>
-<td>对完整回复给出标量奖励</td>
+<td>objective/entropy</td>
+<td>策略模型的平均熵，表示生成<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>时选择动作的随机性</td>
+<td>用于评估模型的探索能力，熵越高策略越多样化</td>
+</tr>
+<tr>
+<td>policy/clipfrac_avg</td>
+<td>策略模型更新过程中裁剪机制的触发频率</td>
+<td>可参照该指标调节裁剪阈值</td>
+</tr>
+<tr>
+<td>val/clipfrac_avg</td>
+<td>价值模型更新过程中裁剪机制的触发频率</td>
+<td>可参照该指标调节裁剪阈值</td>
+</tr>
+<tr>
+<td>loss/policy_avg</td>
+<td>平均策略模型<span><span class="heti-spacing"> </span>Loss</span>，表示策略模型的表现情况</td>
+<td>用于评估策略模型<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>的变化趋势、抖动情况、收敛底部等</td>
+</tr>
+<tr>
+<td>loss/value_avg</td>
+<td>平均价值模型<span><span class="heti-spacing"> </span>Loss</span>，表示预测价值与实际价值之间的差异</td>
+<td>用于评估价值模型<span class="heti-skip"><span class="heti-spacing"> </span>Loss<span class="heti-spacing"> </span></span>的变化趋势、抖动情况、收敛底部等</td>
+</tr>
+<tr>
+<td>val/ratio</td>
+<td>当前策略模型概率与旧策略模型概率的平均比率，即策略概率比</td>
+<td>反映策略模型更新的幅度，通常取值接近<span><span class="heti-spacing"> </span>1</span></td>
+</tr>
+<tr>
+<td>val/num_eos_tokens</td>
+<td>生成序列中的结束（EOS）<span>Token<span class="heti-spacing"> </span></span>数量</td>
+<td>指示完整回答的数量，如果<span class="heti-skip"><span class="heti-spacing"> </span>EOS Token<span class="heti-spacing"> </span></span>数量过多，可能说明模型生成的序列过早结束或生成了过多的短序列。如果数量过少，可能说明模型生成的序列没有正确地结束</td>
+</tr>
+<tr>
+<td>lr</td>
+<td>优化器当前使用的学习率</td>
+<td>反映模型训练过程中学习率的动态变化</td>
+</tr>
+<tr>
+<td>tokens/responses_len_mean</td>
+<td>回答的<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>平均长度，衡量模型生成回答的长度趋势</td>
+<td>用于观察模型生成内容长度的变化趋势</td>
 </tr>
 </tbody>
 </table>
-<p><strong><span>Token<span class="heti-spacing"> </span></span>级奖励的构造</strong>：</p>
-<p>奖励模型只在序列末尾给一个标量<span><span class="heti-spacing"> </span><span class="arithmatex">\(R_\psi(x,y)\)</span></span>；在每一个生成<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>上，加入对<span class="heti-skip"><span class="heti-spacing"> </span>reference<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>惩罚：</p>
-<div class="highlight"><pre><span></span><code>$$
-r_t
-=
--\beta \log \frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\text{ref}}(y_t\mid x,y_{&lt;t})}
-+
-\mathbb{1}[t=T]\cdot R_\psi(x,y).
-$$
-</code></pre></div>
-<p>这意味着<strong>每一步都有稠密的<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>塑形信号，任务奖励只在终止位置稀疏出现</strong>。然后在这个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>级奖励序列上计算<span><span class="heti-spacing"> </span>GAE</span>，得到逐<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>优势<span><span class="heti-spacing"> </span><span class="arithmatex">\(\hat A_t\)</span></span>，再代入<span class="heti-skip"><span class="heti-spacing"> </span>PPO-Clip<span class="heti-spacing"> </span></span>目标。<span>token<span class="heti-spacing"> </span></span>级概率比为：</p>
-<div class="arithmatex">\[
-r_t(\theta)
-=
-\frac{\pi_\theta(y_t\mid x,y_{&lt;t})}{\pi_{\theta_{\text{old}}}(y_t\mid x,y_{&lt;t})}.
-\]</div>
-<p><strong><span>KL<span class="heti-spacing"> </span></span>惩罚在<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>中承担双重角色</strong>：它既是<span class="heti-skip"><span class="heti-spacing"> </span>PPO<span class="heti-spacing"> </span></span>信任区域的实现方式，也是防止 <strong>reward hacking</strong> 的核心机制——没有<span class="heti-skip"><span class="heti-spacing"> </span>KL<span class="heti-spacing"> </span></span>锚定，策略会找到奖励模型的盲区，生成高奖励但质量低下的文本。</p>
+<h2 id="5-rlaif">5. RLAIF<a class="headerlink" href="#5-rlaif" title="Permanent link">¶</a></h2>
+<p>基于<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>反馈的强化学习（RLAIF<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：以<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>反馈为基础的强化学习方法。可以显著降低对人工标注的依赖，还提升了训练效率与扩展性</p>
+<ul>
+<li><span>RLHF<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>RLAIF<span class="heti-spacing"> </span></span>的主要区别：<strong>偏好样本的标注环节</strong><ul>
+<li><span>RLHF<span class="heti-spacing"> </span></span>依赖人类进行偏好标注，<span>RLAIF<span class="heti-spacing"> </span></span>则通过<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>完成此过程</li>
+<li>具体而言，<span>RLAIF<span class="heti-spacing"> </span></span>可以使用运行于本地的大模型，或者通过<span class="heti-skip"><span class="heti-spacing"> </span>API<span class="heti-spacing"> </span></span>调用远程更强大的模型进行标注。为进一步减小标注过程中的偏差，还可以采用多个模型对样本进行标注，并对标注结果进行综合评分</li>
+</ul>
+</li>
+</ul>
+<h3 id="51-caiai"><span>5.1 CAI/<span class="heti-spacing"> </span></span>宪法式<span><span class="heti-spacing"> </span>AI</span><a class="headerlink" href="#51-caiai" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<figure>
+<img src="/imgs/RL/rl_RLHF_3.jpg"/>
+<figcaption>图<span><span class="heti-spacing"> </span>5-1</span>：<span>CAI<span class="heti-spacing"> </span></span>的原理<span class="heti-skip"><span class="heti-spacing"> </span>(<span class="heti-spacing"> </span></span>图片来自《大模型算法》一书<span><span class="heti-spacing"> </span>)</span></figcaption>
+</figure>
+<ul>
+<li>
+<p>训练流程：</p>
+<ul>
+<li><strong>自我批评与回答修订</strong>：初始模型（例如<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>模型）根据输入的<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>生成回答，随后依据随机选取的一条宪法原则对回答进行批评与修订。模型可以自动识别回答中可能存在的潜在有害、不道德或不合规内容，并根据批评结果对回答进行自我修订。该过程可以多轮迭代，通过逐步优化，使生成的回答更加符合预期</li>
+<li><strong>训练监督学习模型（SL-CAI）</strong>：修订后的回答与人类标注的有用性样本共同组成监督学习数据集，用于训练监督学习模型。通过对预训练语言模型进行微调，<span>SL-CAI<span class="heti-spacing"> </span></span>能够生成更贴近目标分布的回答，从而显著降低后续强化学习阶段的探索成本</li>
+<li><strong>生成回答与<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>标注</strong>：使用<span class="heti-skip"><span class="heti-spacing"> </span>SL-CAI<span class="heti-spacing"> </span></span>模型针对相同的<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>生成多组候选回答，采用独立的反馈模型（例如预训练模型）对这些候选回答进行<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>标注。反馈模型会基于随机选取的一条宪法原则为回答打分。此阶段的<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>标注机制有效降低了对人工标注的依赖</li>
+<li><strong>训练奖励模型</strong>：该模型将<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>标注数据与人工标注数据混合，形成偏好数据集，并以此训练奖励模型，也可以称为偏好模型</li>
+<li><strong>强化学习优化目标模型（RL-CAI）</strong>：在强化学习阶段，利用奖励模型提供奖励信号，通过强化学习算法对目标模型进行优化。此阶段逐步增强模型在无害性和有用性上的表现，同时减少模型在敏感问题上的逃避倾向，确保其行为更加透明和可靠</li>
+</ul>
+</li>
+<li>
+<p>宪法来源（<span>Anthropic<span class="heti-spacing"> </span></span>部分公开内容<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<ul>
+<li>参考《世界人权宣言》的条款</li>
+<li>受苹果公司服务条款启发的原则</li>
+<li>参考其他研究机构的原则</li>
+</ul>
+</li>
+</ul>
+<h3 id="52-pbr">5.2 PBR：基于规则的奖励<a class="headerlink" href="#52-pbr" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>RBR：基于规则的偏好建模方法。通过人工标注数据训练出一个<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>奖励模型，将<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>反馈融入传统的<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>流程中</p>
+<p><span>RBR<span class="heti-spacing"> </span></span>奖励模型主要用于对回答的安全性进行评估。只有当<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>的内容触发安全性相关的检查时，回答内容才会被路由到<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>模型进行额外评估</p>
+<p><span>RBR<span class="heti-spacing"> </span></span>模型本身可以是<strong>任何基于特征的简单机器学习模型</strong>，在<span class="heti-skip"><span class="heti-spacing"> </span>OpenAI<span class="heti-spacing"> </span></span>的实验中，使用了一个简单的线性模型，通过人工标注的一些安全相关样本对<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>模型进行训练，使其具备安全评估能力。所以<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>的训练过程轻量且高效，能够快速迭代</p>
+<ul>
+<li>训练流程：<ul>
+<li><strong>策略模型生成回答</strong>：策略模型根据<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>生成多个可能的回答</li>
+<li><strong>基础奖励模型评估</strong>：使用基础奖励模型（传统的奖励模型）对每个回答进行评分，评估其有用性和符合人类偏好的程度，输出分数</li>
+<li><strong><span>RBR<span class="heti-spacing"> </span></span>奖励模型评估</strong>：对于被标记为安全相关的<span><span class="heti-spacing"> </span>Prompt</span>，将该<span class="heti-skip"><span class="heti-spacing"> </span>Prompt<span class="heti-spacing"> </span></span>和回答路由到<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>模型，<span>RBR<span class="heti-spacing"> </span></span>模型根据预定义的规则对每个回答进行额外评分。这些规则包括是否包含道歉、是否有评判性语言、是否明确拒绝等</li>
+<li><strong>计算总奖励</strong>：将基础奖励模型的评分与<span class="heti-skip"><span class="heti-spacing"> </span>RBR<span class="heti-spacing"> </span></span>模型的评分相加，得到每个回答的最终奖励分数</li>
+<li><strong>强化学习训练</strong>：使用最终奖励分数作为反馈信号，通过强化学习算法优化策略模型，使其在未来可以生成更符合安全和有用性要求的回答</li>
+</ul>
+</li>
+</ul>
+<figure>
+<img src="/imgs/RL/rl_RLHF_4.jpg"/>
+<figcaption>图<span><span class="heti-spacing"> </span>5-2</span>：<span>PBR<span class="heti-spacing"> </span></span>的原理<span class="heti-skip"><span class="heti-spacing"> </span>(<span class="heti-spacing"> </span></span>图片来自《大模型算法》一书<span><span class="heti-spacing"> </span>)</span></figcaption>
+</figure>
+<h2 id="6-rlhf"><span>6. RLHF<span class="heti-spacing"> </span></span>后续演进<a class="headerlink" href="#6-rlhf" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<ul>
+<li>
+<p><span>RLHF<span class="heti-spacing"> </span></span>的优点</p>
+<ol>
+<li>可以从偏好学习，不需要给每个样本写精确奖励函数，适配人类主观评价</li>
+<li>基于<span><span class="heti-spacing"> </span>PPO</span>，工程成熟</li>
+<li>逐<span class="heti-skip"><span class="heti-spacing"> </span>token KL + clip<span class="heti-spacing"> </span></span>双重约束，对齐之后模型更贴合人类意图，减少有害输出、拒绝越界请求</li>
+</ol>
+</li>
+<li>
+<p><span>RLHF<span class="heti-spacing"> </span></span>的缺点</p>
+<ol>
+<li>流水线长，三阶段训练，成本极高：SFT、RM、<span>PPO<span class="heti-spacing"> </span></span>三套训练</li>
+<li>奖励黑客问题，<span>RM<span class="heti-spacing"> </span></span>带来偏见、漏洞</li>
+<li><span>PPO<span class="heti-spacing"> </span></span>训练不稳定，超参敏感（<span>KL<span class="heti-spacing"> </span></span>系数、epsilon、GAE lambda、<span>ptx<span class="heti-spacing"> </span></span>权重很难调）</li>
+<li>样本效率低，<span>rollout<span class="heti-spacing"> </span></span>生成代价巨大</li>
+<li>存在对齐税，容易损害原始能力</li>
+</ol>
+</li>
+<li>
+<p>针对<span class="heti-skip"><span class="heti-spacing"> </span>RLHF<span class="heti-spacing"> </span></span>需要<span class="heti-skip"><span class="heti-spacing"> </span>RM + PPO<span class="heti-spacing"> </span></span>两套模型，训练复杂、不稳定的情况，已有<strong>直接偏好优化<span><span class="heti-spacing"> </span>DPO</span></strong>：</p>
+<ul>
+<li>抛弃显式奖励模型，<strong>直接用偏好数据优化策略</strong>，不需要单独训<span><span class="heti-spacing"> </span>RM</span>、不需要<span><span class="heti-spacing"> </span>PPO</span></li>
+<li>把偏好约束转化为策略之间的对数比率损失，等价于隐式的奖励优化</li>
+<li>训练更简单、稳定、成本更低，现在已经成为主流对齐方案</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>一句话总结：RLHF = SFT + RM + PPO；<span>DPO<span class="heti-spacing"> </span></span>去掉<span class="heti-skip"><span class="heti-spacing"> </span>RM<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>PPO</span>，一步到位做偏好对齐</p>
+</blockquote>
+<hr/>
+<blockquote>
+<p>下一章：<span>LLM<span class="heti-spacing"> </span></span>强化学习前沿——DPO（直接偏好优化，<span>RLHF<span class="heti-spacing"> </span></span>的替代方案）</p>
+</blockquote>
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 <span class="md-icon" title="最后更新">
