@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="摸鱼喵的博客" name="description"/>
+<link href="https://fishedCat.github.io/CloudComputing/10-distributed-frameworks/" rel="canonical"/>
+<link href="../09-graph-computing/" rel="prev"/>
+<link href="../11-control-strategies/" rel="next"/>
+<link href="../../log.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.6.23" name="generator"/>
+<title>分布式处理框架 - 摸鱼喵的小站</title>
+<link href="../../assets/stylesheets/main.84d31ad4.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=LXGW+WenKai+Screen:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"LXGW WenKai Screen";--md-code-font:"JetBrains Mono"}</style>
+<link href="../../css/timeline.css" rel="stylesheet"/>
+<link href="../../css/heti.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="../../css/custom.css" rel="stylesheet"/>
+<link href="../../css/card.css" rel="stylesheet"/>
+<link href="../../css/tasklist.css" rel="stylesheet"/>
+<link href="../../css/flink.css" rel="stylesheet"/>
+<link href="../../css/more_changelog.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="brown" data-md-color-primary="brown" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#-">
+          跳转至
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="页眉" class="md-header__inner md-grid">
+<a aria-label="摸鱼喵的小站" class="md-header__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            摸鱼喵的小站
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              分布式处理框架
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="brown" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="brown" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="搜索" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="搜索" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="查找" class="md-search__options">
+<button aria-label="清空当前内容" class="md-search__icon md-icon" tabindex="-1" title="清空当前内容" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="标签" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../Summary/">
+          
+  
+  
+    
+  
+  理论总结
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../DL2LLM/">
+          
+  
+  
+    
+  
+  从深度学习到大模型
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../RL/">
+          
+  
+  
+    
+  
+  强化学习
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../">
+          
+  
+  
+    
+  
+  云计算技术及应用
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="导航栏" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="摸鱼喵的小站" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+    摸鱼喵的小站
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    Home
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            Home
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changelog/">
+<span class="md-ellipsis">
+    更新记录
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../link/">
+<span class="md-ellipsis">
+    友链
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../Summary/">
+<span class="md-ellipsis">
+    理论总结
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            理论总结
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/papereading/">
+<span class="md-ellipsis">
+    论文阅读方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/marxism/">
+<span class="md-ellipsis">
+    马克思主义基本原理
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/">
+<span class="md-ellipsis">
+    从深度学习到大模型
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            从深度学习到大模型
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    PyTorch学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_2">
+<span class="md-nav__icon md-icon"></span>
+            PyTorch学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs1/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    torch.nn
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_2_2">
+<span class="md-nav__icon md-icon"></span>
+            torch.nn
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.1/">
+<span class="md-ellipsis">
+    神经网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.2/">
+<span class="md-ellipsis">
+    损失和优化器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.3/">
+<span class="md-ellipsis">
+    hook
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs3/">
+<span class="md-ellipsis">
+    torch.utils
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+<span class="md-ellipsis">
+    LLM学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            LLM学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Norm/">
+<span class="md-ellipsis">
+    归一化Norm
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/PositionEnc/">
+<span class="md-ellipsis">
+    位置编码RoPE
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/YaRN/">
+<span class="md-ellipsis">
+    YaRN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FeedForward/">
+<span class="md-ellipsis">
+    前馈网络FFN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Attention/">
+<span class="md-ellipsis">
+    注意力机制
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FlashAttention/">
+<span class="md-ellipsis">
+    FlashAttention
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/KV-Cache/">
+<span class="md-ellipsis">
+    KV-Cache
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/MoE/">
+<span class="md-ellipsis">
+    混合专家MoE
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Python学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            Python学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/jichu/">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    数据结构
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_4_2">
+<span class="md-nav__icon md-icon"></span>
+            数据结构
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/string/">
+<span class="md-ellipsis">
+    字符串
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/list/">
+<span class="md-ellipsis">
+    列表
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/tuple/">
+<span class="md-ellipsis">
+    元组
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/set/">
+<span class="md-ellipsis">
+    集合
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/dict/">
+<span class="md-ellipsis">
+    字典
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/class/">
+<span class="md-ellipsis">
+    面向对象
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/multiprocess/">
+<span class="md-ellipsis">
+    多进程并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/re/">
+<span class="md-ellipsis">
+    正则表达式
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/">
+<span class="md-ellipsis">
+    Transformers学习
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_5">
+<span class="md-nav__icon md-icon"></span>
+            Transformers学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Common/">
+<span class="md-ellipsis">
+    公共接口
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Tokenizer/">
+<span class="md-ellipsis">
+    Tokenizer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Model/">
+<span class="md-ellipsis">
+    Model
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Generation/">
+<span class="md-ellipsis">
+    Generation
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Trainer/">
+<span class="md-ellipsis">
+    Trainer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/PostTraining/">
+<span class="md-ellipsis">
+    后训练
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Advanced/">
+<span class="md-ellipsis">
+    进阶与排错
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../RL/">
+<span class="md-ellipsis">
+    强化学习
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            强化学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/basic/">
+<span class="md-ellipsis">
+    基础概念
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dp/">
+<span class="md-ellipsis">
+    基于动态规划的算法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_mc_td/">
+<span class="md-ellipsis">
+    蒙特卡洛和时序差分
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_sarsa_ql/">
+<span class="md-ellipsis">
+    SARSA和Q-learning
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dqn/">
+<span class="md-ellipsis">
+    深度强化学习DQN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_policy/">
+<span class="md-ellipsis">
+    策略梯度方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_trpo_ppo/">
+<span class="md-ellipsis">
+    TRPO和PPO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_PPO_imple/">
+<span class="md-ellipsis">
+    PPO实现
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_rlhf/">
+<span class="md-ellipsis">
+    RLHF
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    云计算技术及应用
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            云计算技术及应用
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../exam-guide/">
+<span class="md-ellipsis">
+    考点速查
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-cloud-overview/">
+<span class="md-ellipsis">
+    初识云计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../02-cloud-services/">
+<span class="md-ellipsis">
+    云计算与服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../03-service-models/">
+<span class="md-ellipsis">
+    代表性云服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../04-virtualization/">
+<span class="md-ellipsis">
+    虚拟化技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../05-virtualization-tools/">
+<span class="md-ellipsis">
+    虚拟化资源管理工具
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-cloud-storage/">
+<span class="md-ellipsis">
+    云存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../07-batch-computing/">
+<span class="md-ellipsis">
+    批量计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-stream-computing/">
+<span class="md-ellipsis">
+    流式计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../09-graph-computing/">
+<span class="md-ellipsis">
+    图计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    分布式处理框架
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    分布式处理框架
+    
+  </span>
+</a>
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-hadoop">
+<span class="md-ellipsis">
+      1. Hadoop
+    </span>
+</a>
+<nav aria-label="1. Hadoop" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11">
+<span class="md-ellipsis">
+      1.1 由来
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-hdfs">
+<span class="md-ellipsis">
+      1.2 HDFS
+    </span>
+</a>
+<nav aria-label="1.2 HDFS" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      读文件流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      写文件流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      副本放置
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      节点距离
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-mapreduce">
+<span class="md-ellipsis">
+      1.3 MapReduce 实现过程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-hadoop">
+<span class="md-ellipsis">
+      2. Hadoop 生态扩展
+    </span>
+</a>
+<nav aria-label="2. Hadoop 生态扩展" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-yarn">
+<span class="md-ellipsis">
+      2.1 YARN
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-hbase">
+<span class="md-ellipsis">
+      2.2 HBase
+    </span>
+</a>
+<nav aria-label="2.2 HBase" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      数据模型
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      存储结构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      读写与容错
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-pig">
+<span class="md-ellipsis">
+      2.3 Pig
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#24-hive">
+<span class="md-ellipsis">
+      2.4 Hive
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-spark">
+<span class="md-ellipsis">
+      3. Spark
+    </span>
+</a>
+<nav aria-label="3. Spark" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31">
+<span class="md-ellipsis">
+      3.1 定位
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-rdd">
+<span class="md-ellipsis">
+      3.2 RDD
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33">
+<span class="md-ellipsis">
+      3.3 运行机制（补充）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#34">
+<span class="md-ellipsis">
+      3.4 组件
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-storm-flink">
+<span class="md-ellipsis">
+      4. Storm / Flink
+    </span>
+</a>
+<nav aria-label="4. Storm / Flink" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-storm">
+<span class="md-ellipsis">
+      4.1 Storm
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-flink">
+<span class="md-ellipsis">
+      4.2 Flink
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-kafka">
+<span class="md-ellipsis">
+      5. Kafka
+    </span>
+</a>
+<nav aria-label="5. Kafka" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 为什么需要消息系统
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-kafka">
+<span class="md-ellipsis">
+      5.2 Kafka 的定位与特点
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53">
+<span class="md-ellipsis">
+      5.3 核心概念
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#54">
+<span class="md-ellipsis">
+      5.4 发布、消费与存储
+    </span>
+</a>
+<nav aria-label="5.4 发布、消费与存储" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      发布流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      消费流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_10">
+<span class="md-ellipsis">
+      存储
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#55">
+<span class="md-ellipsis">
+      5.5 投递语义
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-pregel">
+<span class="md-ellipsis">
+      6. Pregel
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7">
+<span class="md-ellipsis">
+      7. 框架对比
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8">
+<span class="md-ellipsis">
+      8. 小结
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../11-control-strategies/">
+<span class="md-ellipsis">
+    控制策略与保障技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../12-serverless/">
+<span class="md-ellipsis">
+    Serverless
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../appendix-computing-practice/">
+<span class="md-ellipsis">
+    附录：计算模型练习
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-hadoop">
+<span class="md-ellipsis">
+      1. Hadoop
+    </span>
+</a>
+<nav aria-label="1. Hadoop" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11">
+<span class="md-ellipsis">
+      1.1 由来
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-hdfs">
+<span class="md-ellipsis">
+      1.2 HDFS
+    </span>
+</a>
+<nav aria-label="1.2 HDFS" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      读文件流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      写文件流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      副本放置
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      节点距离
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-mapreduce">
+<span class="md-ellipsis">
+      1.3 MapReduce 实现过程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-hadoop">
+<span class="md-ellipsis">
+      2. Hadoop 生态扩展
+    </span>
+</a>
+<nav aria-label="2. Hadoop 生态扩展" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-yarn">
+<span class="md-ellipsis">
+      2.1 YARN
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-hbase">
+<span class="md-ellipsis">
+      2.2 HBase
+    </span>
+</a>
+<nav aria-label="2.2 HBase" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      数据模型
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      存储结构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      读写与容错
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-pig">
+<span class="md-ellipsis">
+      2.3 Pig
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#24-hive">
+<span class="md-ellipsis">
+      2.4 Hive
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-spark">
+<span class="md-ellipsis">
+      3. Spark
+    </span>
+</a>
+<nav aria-label="3. Spark" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31">
+<span class="md-ellipsis">
+      3.1 定位
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-rdd">
+<span class="md-ellipsis">
+      3.2 RDD
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33">
+<span class="md-ellipsis">
+      3.3 运行机制（补充）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#34">
+<span class="md-ellipsis">
+      3.4 组件
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-storm-flink">
+<span class="md-ellipsis">
+      4. Storm / Flink
+    </span>
+</a>
+<nav aria-label="4. Storm / Flink" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-storm">
+<span class="md-ellipsis">
+      4.1 Storm
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-flink">
+<span class="md-ellipsis">
+      4.2 Flink
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-kafka">
+<span class="md-ellipsis">
+      5. Kafka
+    </span>
+</a>
+<nav aria-label="5. Kafka" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 为什么需要消息系统
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-kafka">
+<span class="md-ellipsis">
+      5.2 Kafka 的定位与特点
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53">
+<span class="md-ellipsis">
+      5.3 核心概念
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#54">
+<span class="md-ellipsis">
+      5.4 发布、消费与存储
+    </span>
+</a>
+<nav aria-label="5.4 发布、消费与存储" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      发布流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      消费流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_10">
+<span class="md-ellipsis">
+      存储
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#55">
+<span class="md-ellipsis">
+      5.5 投递语义
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-pregel">
+<span class="md-ellipsis">
+      6. Pregel
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7">
+<span class="md-ellipsis">
+      7. 框架对比
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8">
+<span class="md-ellipsis">
+      8. 小结
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="-">云计算<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>分布式处理框架<a class="headerlink" href="#-" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
+<div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>6099<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z"></path></svg></span> <span>21<span class="heti-spacing"> </span></span>行代码 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>21<span class="heti-spacing"> </span></span>分钟</p>
+</div>
+<blockquote>
+<p>本篇对应教材第<span class="heti-skip"><span class="heti-spacing"> </span>10<span class="heti-spacing"> </span></span>章：<span>Hadoop<span class="heti-spacing"> </span></span>生态、Spark、Storm/Flink、<span>Kafka<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>Pregel</span></p>
+<p>前两篇讲的是计算模型（MapReduce、流式拓扑、BSP<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，这一篇看这些模型如何被工程化成框架。学习框架时不要只记组件名，而要抓住每个框架<strong>解决了上一代框架的什么问题</strong>：<span>YARN<span class="heti-spacing"> </span></span>解决<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>的职责过重，<span>Spark<span class="heti-spacing"> </span></span>解决<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>的磁盘<span><span class="heti-spacing"> </span>I/O</span>，<span>Flink<span class="heti-spacing"> </span></span>解决<span class="heti-skip"><span class="heti-spacing"> </span>Storm<span class="heti-spacing"> </span></span>的状态与一致性，<span>Kafka<span class="heti-spacing"> </span></span>解决模块间的消息耦合。</p>
+</blockquote>
+<h2 id="1-hadoop">1. Hadoop<a class="headerlink" href="#1-hadoop" title="Permanent link">¶</a></h2>
+<h3 id="11"><span>1.1<span class="heti-spacing"> </span></span>由来<a class="headerlink" href="#11" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li>起源于开源的网络搜索引擎项目<span><span class="heti-spacing"> </span>Apache Nutch</span>，由<span class="heti-skip"><span class="heti-spacing"> </span>Apache Lucene<span class="heti-spacing"> </span></span>创始人<span class="heti-skip"><span class="heti-spacing"> </span>Doug Cutting<span class="heti-spacing"> </span></span>创建</li>
+<li><span>Lucene<span class="heti-spacing"> </span></span>是一个广泛使用的文本搜索系统库</li>
+<li><span>Hadoop<span class="heti-spacing"> </span></span>这个名字来自<span class="heti-skip"><span class="heti-spacing"> </span>Cutting<span class="heti-spacing"> </span></span>的孩子给一头吃饱了的棕黄色大象取的名字：简短、容易发音和拼写，没有太多含义，也不会被用于别处</li>
+<li><span>2002<span class="heti-spacing"> </span></span>年<span class="heti-skip"><span class="heti-spacing"> </span>Nutch<span class="heti-spacing"> </span></span>起源，是一个可运行的网页爬取工具和搜索引擎系统，但缺乏可扩展架构</li>
+<li>借鉴<span><span class="heti-spacing"> </span>GFS</span>，实现了一个开源的文件系统<span><span class="heti-spacing"> </span>NDFS</span></li>
+<li><span>2005<span class="heti-spacing"> </span></span>年在<span class="heti-skip"><span class="heti-spacing"> </span>Nutch<span class="heti-spacing"> </span></span>上实现<span><span class="heti-spacing"> </span>MapReduce</span>，同年完成<span class="heti-skip"><span class="heti-spacing"> </span>Nutch<span class="heti-spacing"> </span></span>主要算法的<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce + NDFS<span class="heti-spacing"> </span></span>移植</li>
+<li>人们发现<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce + NDFS<span class="heti-spacing"> </span></span>不只适用于搜索</li>
+<li><span>2006<span class="heti-spacing"> </span></span>年，这部分从<span class="heti-skip"><span class="heti-spacing"> </span>Nutch<span class="heti-spacing"> </span></span>中移出，成为<span class="heti-skip"><span class="heti-spacing"> </span>Apache<span class="heti-spacing"> </span></span>顶级项目<span><span class="heti-spacing"> </span>Hadoop</span></li>
+</ul>
+<p><span>Hadoop<span class="heti-spacing"> </span></span>后来成为一组相关项目的统称：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MapReduce</td>
+<td>分布式数据处理模型和执行环境</td>
+</tr>
+<tr>
+<td>HDFS</td>
+<td>分布式文件系统</td>
+</tr>
+<tr>
+<td>HBase</td>
+<td>分布式、按列存储的数据库</td>
+</tr>
+<tr>
+<td>ZooKeeper</td>
+<td>分布式、高可用性的协调服务</td>
+</tr>
+<tr>
+<td>Pig</td>
+<td>数据流语言和运行环境，用于检索非常大的数据集</td>
+</tr>
+<tr>
+<td>Hive</td>
+<td>分布式、按列存储的数据仓库</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-hdfs">1.2 HDFS<a class="headerlink" href="#12-hdfs" title="Permanent link">¶</a></h3>
+<p><span>HDFS<span class="heti-spacing"> </span></span>的主要概念：数据块、NameNode、DataNode、命令行接口、基本文件系统操作。</p>
+<p>体系结构可以直接对照<span><span class="heti-spacing"> </span>GFS</span>：</p>
+<ul>
+<li>NameNode ↔ GFS Master</li>
+<li>DataNode ↔ GFS Chunk Server</li>
+</ul>
+<p><span>HDFS<span class="heti-spacing"> </span></span>的主要特点：</p>
+<ul>
+<li>一主多辅：一个<span><span class="heti-spacing"> </span>NameNode</span>，多个<span><span class="heti-spacing"> </span>DataNode</span></li>
+<li>数据分块存储，默认<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>副本</li>
+<li>客户端直接与<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>读写数据，<span>NameNode<span class="heti-spacing"> </span></span>只提供元数据</li>
+<li>持久化存储，适合一次写入、多次读取</li>
+<li>通过副本和心跳实现冗余与容错</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p>选择题常问“哪个不属于<span class="heti-skip"><span class="heti-spacing"> </span>HDFS<span class="heti-spacing"> </span></span>的特点”，陷阱是“主节点写数据、辅节点读数据”——<span>HDFS<span class="heti-spacing"> </span></span>是客户端直接与<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>读写，<span>NameNode<span class="heti-spacing"> </span></span>不参与数据传输。另一类题是画<span class="heti-skip"><span class="heti-spacing"> </span>HDFS<span class="heti-spacing"> </span></span>架构并写读写流程，答题时把<span><span class="heti-spacing"> </span>NameNode</span>、DataNode、Client、副本、心跳都写上。</p>
+</div>
+<h4 id="_1">读文件流程<a class="headerlink" href="#_1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li>客户端调用 <code>DistributedFileSystem</code> 对象的 <code>open()</code> 方法</li>
+<li><code>DistributedFileSystem</code> 通过<span class="heti-skip"><span class="heti-spacing"> </span>RPC<span class="heti-spacing"> </span></span>联系<span><span class="heti-spacing"> </span>NameNode</span>，得到所有数据块信息；对每个数据块，<span>NameNode<span class="heti-spacing"> </span></span>返回存有该块副本的<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>地址，并按与客户端的距离排序</li>
+<li><code>DistributedFileSystem</code> 返回一个 <code>FSDataInputStream</code> 对象给客户端</li>
+<li>客户端对该对象调用 <code>read()</code> 读取数据</li>
+<li><code>FSDataInputStream</code> 连接距离最近的<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>读取；读完该块后关闭连接，再寻找下一个块的<span><span class="heti-spacing"> </span>DataNode</span></li>
+<li>可能并行读取多个<span><span class="heti-spacing"> </span>DataNode</span>；读取完成后调用 <code>close()</code></li>
+</ol>
+<h4 id="_2">写文件流程<a class="headerlink" href="#_2" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li>客户端调用 <code>DistributedFileSystem</code> 的 <code>create()</code> 创建文件</li>
+<li>通过<span class="heti-skip"><span class="heti-spacing"> </span>RPC<span class="heti-spacing"> </span></span>联系<span><span class="heti-spacing"> </span>NameNode</span>，<span>NameNode<span class="heti-spacing"> </span></span>检查文件是否已存在、客户端是否有权限</li>
+<li>检查通过则为新文件创建一条记录，否则抛出 <code>IOException</code></li>
+<li>返回 <code>FSDataOutputStream</code> 给客户端写数据</li>
+<li><code>FSDataOutputStream</code> 把数据分成数据包，写入内部队列 <code>dataqueue</code></li>
+<li><code>DataStreamer</code> 处理队列，根据<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>列表请求<span class="heti-skip"><span class="heti-spacing"> </span>NameNode<span class="heti-spacing"> </span></span>分配新块存储副本</li>
+<li><span>NameNode<span class="heti-spacing"> </span></span>分配的副本<span><span class="heti-spacing"> </span>DataNode</span>（通常<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>个）形成一个管线，数据包传给管线第一个节点，该节点存完后发给第二个，依此类推</li>
+</ol>
+<h4 id="_3">副本放置<a class="headerlink" href="#_3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p><span>Hadoop<span class="heti-spacing"> </span></span>默认的副本布局（<span>3<span class="heti-spacing"> </span></span>副本<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<ul>
+<li>第一个副本放在客户端所在节点</li>
+<li>第二个副本放在与第一个不同、且随机选择的机架中的节点</li>
+<li>第三个副本放在与第二个副本相同的机架、但随机选择的节点</li>
+<li>其他副本放在集群中随机选择的节点</li>
+</ul>
+<p>同时考虑节点的存储负载和访问负载。</p>
+<h4 id="_4">节点距离<a class="headerlink" href="#_4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p>衡量两个节点之间的带宽很难，<span>Hadoop<span class="heti-spacing"> </span></span>用网络拓扑结构来近似：</p>
+<ul>
+<li>把网络看成一棵树</li>
+<li>节点间距离<span class="heti-skip"><span class="heti-spacing"> </span>=<span class="heti-spacing"> </span></span>节点到它们最近的共同祖先的距离之和</li>
+</ul>
+<p>由近到远：</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>同一节点
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>同一机架上的不同节点
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>同一数据中心中不同机架的节点
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>不同数据中心的节点
+</code></pre></div>
+<blockquote>
+<p>副本放置和节点距离共同决定了“读最近副本”的策略：既提高读带宽，又避免跨机架<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>跨数据中心流量。</p>
+</blockquote>
+<h3 id="13-mapreduce"><span>1.3 MapReduce<span class="heti-spacing"> </span></span>实现过程<a class="headerlink" href="#13-mapreduce" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>术语：</p>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job</td>
+<td>一个完整的程序，是对一个数据集执行<span class="heti-skip"><span class="heti-spacing"> </span>Mapper<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>Reducer<span class="heti-spacing"> </span></span>的过程</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>在一个数据分片上执行一次<span class="heti-skip"><span class="heti-spacing"> </span>Mapper<span class="heti-spacing"> </span></span>或<span><span class="heti-spacing"> </span>Reducer</span></td>
+</tr>
+<tr>
+<td>Task Attempt</td>
+<td>在某台机器上尝试执行某个<span class="heti-skip"><span class="heti-spacing"> </span>Task<span class="heti-spacing"> </span></span>的一个具体实例</td>
+</tr>
+</tbody>
+</table>
+<p>进程模型：</p>
+<ul>
+<li><span>Master<span class="heti-spacing"> </span></span>节点运行<span><span class="heti-spacing"> </span>JobTracker</span>，接收客户端提交的<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>请求</li>
+<li><span>Slave<span class="heti-spacing"> </span></span>节点运行<span><span class="heti-spacing"> </span>TaskTracker</span></li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>为每个<span class="heti-skip"><span class="heti-spacing"> </span>Task<span class="heti-spacing"> </span></span>实例<span class="heti-skip"><span class="heti-spacing"> </span>fork<span class="heti-spacing"> </span></span>一个独立的<span class="heti-skip"><span class="heti-spacing"> </span>Java<span class="heti-spacing"> </span></span>进程</li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>周期性向<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>汇报工作状态（心跳，约每<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>秒<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，一级一级从下向上报告</li>
+</ul>
+<p>作业分发：</p>
+<ul>
+<li><span>MR<span class="heti-spacing"> </span></span>程序由一个<span class="heti-skip"><span class="heti-spacing"> </span>jar<span class="heti-spacing"> </span></span>文件和一个<span class="heti-skip"><span class="heti-spacing"> </span>XML<span class="heti-spacing"> </span></span>文件组成</li>
+<li><span>jar<span class="heti-spacing"> </span></span>包含<span class="heti-skip"><span class="heti-spacing"> </span>Java<span class="heti-spacing"> </span></span>程序代码，<span>XML<span class="heti-spacing"> </span></span>包含序列化的程序配置</li>
+<li><span>MR<span class="heti-spacing"> </span></span>程序被传送到数据所在<span class="heti-skip"><span class="heti-spacing"> </span>HDFS<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>DataNode<span class="heti-spacing"> </span></span>上运行</li>
+<li><span>Job<span class="heti-spacing"> </span></span>在执行之前就被序列化和分布式</li>
+<li>计算数据存储在<span class="heti-skip"><span class="heti-spacing"> </span>HDFS<span class="heti-spacing"> </span></span>上，<span>Mapper<span class="heti-spacing"> </span></span>被输送到数据节点，中间结果再输送给<span><span class="heti-spacing"> </span>Reducer</span>，最终结果分布式保存到<span><span class="heti-spacing"> </span>HDFS</span></li>
+</ul>
+<blockquote>
+<p>中间结果传输是<span class="heti-skip"><span class="heti-spacing"> </span>MR<span class="heti-spacing"> </span></span>计算的主要瓶颈，这也是<span class="heti-skip"><span class="heti-spacing"> </span>Spark<span class="heti-spacing"> </span></span>用内存保存中间结果来优化<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>的出发点。</p>
+</blockquote>
+<p>一个<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>的提交过程：</p>
+<ol>
+<li><span>jar<span class="heti-spacing"> </span></span>可以在任意节点提交，提交后生成<span><span class="heti-spacing"> </span>JobClient</span>，拿到<span><span class="heti-spacing"> </span>Job ID</span></li>
+<li>如果有配置型本地文件，会上传到一个临时空间；大数据量文件不适合，需要提前上传</li>
+<li><span>JobClient<span class="heti-spacing"> </span></span>把<span class="heti-skip"><span class="heti-spacing"> </span>jar/conf/input splits<span class="heti-spacing"> </span></span>发送到<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>文件系统中以<span class="heti-skip"><span class="heti-spacing"> </span>Job ID<span class="heti-spacing"> </span></span>命名的目录</li>
+<li><span>JobTracker<span class="heti-spacing"> </span></span>把<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>放入队列，由调度器处理，把<span class="heti-skip"><span class="heti-spacing"> </span>JobConf<span class="heti-spacing"> </span></span>序列化到共享位置</li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>周期性向<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>询问工作</li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>优先选择离数据近的节点，在独立的<span class="heti-skip"><span class="heti-spacing"> </span>JVM<span class="heti-spacing"> </span></span>中启动任务</li>
+<li>每个<span class="heti-skip"><span class="heti-spacing"> </span>TaskTracker<span class="heti-spacing"> </span></span>有固定数量的<span><span class="heti-spacing"> </span>map/reduce slot</span>，资源受限，<span>map<span class="heti-spacing"> </span></span>任务优先</li>
+</ol>
+<h2 id="2-hadoop"><span>2. Hadoop<span class="heti-spacing"> </span></span>生态扩展<a class="headerlink" href="#2-hadoop" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="21-yarn">2.1 YARN<a class="headerlink" href="#21-yarn" title="Permanent link">¶</a></h3>
+<blockquote>
+<p>低频，重点记“ResourceManager / ApplicationMaster / NodeManager / Container”四个词，以及它解决了老<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>单点和资源模型粗糙的问题。</p>
+</blockquote>
+<p>老<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>的问题：</p>
+<ul>
+<li><span>JobTracker<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>的集中处理点，存在单点故障</li>
+<li><span>JobTracker<span class="heti-spacing"> </span></span>完成了太多任务，资源消耗大；<span>Job<span class="heti-spacing"> </span></span>很多时内存开销大，增加<span class="heti-skip"><span class="heti-spacing"> </span>fail<span class="heti-spacing"> </span></span>风险；业界总结老<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>只能支持约<span class="heti-skip"><span class="heti-spacing"> </span>4000<span class="heti-spacing"> </span></span>节点</li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>端以<span class="heti-skip"><span class="heti-spacing"> </span>map/reduce task<span class="heti-spacing"> </span></span>数目表示资源过于简单，没有考虑<span class="heti-skip"><span class="heti-spacing"> </span>CPU/<span class="heti-spacing"> </span></span>内存占用，两个大内存任务调度到一起容易<span><span class="heti-spacing"> </span>OOM</span></li>
+<li><span>TaskTracker<span class="heti-spacing"> </span></span>端把资源强制划分为<span class="heti-skip"><span class="heti-spacing"> </span>map slot<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>reduce slot</span>，只有一种任务时会造成资源浪费</li>
+<li>代码层面一个<span class="heti-skip"><span class="heti-spacing"> </span>class<span class="heti-spacing"> </span></span>做太多事，代码量达<span class="heti-skip"><span class="heti-spacing"> </span>3000<span class="heti-spacing"> </span></span>多行，难维护</li>
+<li>任何重要或不重要的变化都强制系统级升级，所有客户端必须同时更新</li>
+</ul>
+<p><span>YARN<span class="heti-spacing"> </span></span>的改变：把<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>TaskTracker<span class="heti-spacing"> </span></span>拆分成三个部分。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ResourceManager</td>
+<td>中心服务，负责作业与资源调度；接收<span class="heti-skip"><span class="heti-spacing"> </span>JobSubmitter<span class="heti-spacing"> </span></span>提交的作业，根据上下文和<span class="heti-skip"><span class="heti-spacing"> </span>NodeManager<span class="heti-spacing"> </span></span>的状态信息启动调度，分配<span class="heti-skip"><span class="heti-spacing"> </span>Container<span class="heti-spacing"> </span></span>作为<span><span class="heti-spacing"> </span>ApplicationMaster</span></td>
+</tr>
+<tr>
+<td>ApplicationMaster</td>
+<td>负责一个<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>生命周期内的所有工作，包括<span class="heti-skip"><span class="heti-spacing"> </span>task<span class="heti-spacing"> </span></span>的监控、重启等；每个<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>一个，可以运行在<span class="heti-skip"><span class="heti-spacing"> </span>ResourceManager<span class="heti-spacing"> </span></span>以外的机器上</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>功能专一，负责<span class="heti-skip"><span class="heti-spacing"> </span>Container<span class="heti-spacing"> </span></span>状态的维护，并向<span class="heti-skip"><span class="heti-spacing"> </span>ResourceManager<span class="heti-spacing"> </span></span>保持心跳</td>
+</tr>
+</tbody>
+</table>
+<p><span>YARN<span class="heti-spacing"> </span></span>的优点：</p>
+<ul>
+<li>大大减小了<span class="heti-skip"><span class="heti-spacing"> </span>ResourceManager<span class="heti-spacing"> </span></span>的资源消耗</li>
+<li>把监测每个<span class="heti-skip"><span class="heti-spacing"> </span>Job<span class="heti-spacing"> </span></span>子任务状态的程序分布式化了，更安全、更优美</li>
+<li><span>ApplicationMaster<span class="heti-spacing"> </span></span>是可变更的部分，用户可以为不同的编程模型写自己的<span><span class="heti-spacing"> </span>ApplicationMaster</span>，让更多类型的编程模型跑在<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>集群中</li>
+<li>资源以内存为单位表示，比“剩余<span class="heti-skip"><span class="heti-spacing"> </span>slot<span class="heti-spacing"> </span></span>数目”更合理</li>
+<li><span>Container<span class="heti-spacing"> </span></span>为资源隔离而提出，避免了<span class="heti-skip"><span class="heti-spacing"> </span>map slot/reduce slot<span class="heti-spacing"> </span></span>分开造成的资源闲置</li>
+</ul>
+<h3 id="22-hbase">2.2 HBase<a class="headerlink" href="#22-hbase" title="Permanent link">¶</a></h3>
+<p>引入<span class="heti-skip"><span class="heti-spacing"> </span>HBase<span class="heti-spacing"> </span></span>的原因：</p>
+<ul>
+<li>数据库系统已无法适应大型分布式数据存储的需要</li>
+<li>改良的关系数据库（副本、分区等）难于安装与维护</li>
+<li>关系模型对数据的操作使数据存储变得复杂</li>
+<li>使用“表”的概念，但不同于关系数据库，不支持<span><span class="heti-spacing"> </span>SQL</span></li>
+<li>实质上是一张极大的、非常稀疏的、存储在分布式文件系统上的表</li>
+<li>类似<span class="heti-skip"><span class="heti-spacing"> </span>Bigtable<span class="heti-spacing"> </span></span>的开源实现，基于<span><span class="heti-spacing"> </span>HDFS</span>（<span>Bigtable<span class="heti-spacing"> </span></span>基于<span><span class="heti-spacing"> </span>GFS</span>）</li>
+</ul>
+<h4 id="_5">数据模型<a class="headerlink" href="#_5" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ul>
+<li>行（Row）<ul>
+<li>每行有一个可排序的关键字和任意列项</li>
+<li>字符串、整数、二进制串甚至序列化结构都可以作为行键</li>
+<li>表按行键的“逐字节排序”顺序对行进行有序化</li>
+<li>表内数据非常稀疏，不同行的列数可以大不相同</li>
+<li>可以只对一行上锁，对行的写操作始终是原子的</li>
+</ul>
+</li>
+<li>列（Column）<ul>
+<li>列必须用“族”（family）来定义</li>
+<li>任意一列的形式是 <code>族:标签</code>，族和标签都可以是任意字符串</li>
+<li>物理上同族数据存储在一起</li>
+<li>数据可以通过时间戳区分版本</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>Row Key        Time Stamp   Column Family:Qualifier        Contents
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>com.cnn.www    T9           anchor:cnnsi.com               CNN
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>               T8           anchor:my.look.ca              CNN.COM
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>               T6           contents                       &lt;html&gt;...
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>               T5           mime                           text/html
+</code></pre></div>
+<h4 id="_6">存储结构<a class="headerlink" href="#_6" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ul>
+<li>表按“水平”方式划分成一个或多个“区域”（region）</li>
+<li>每个区域包含一个随机<span><span class="heti-spacing"> </span>id</span>，区域内的行按行键有序</li>
+<li>最初每张表包含一个区域，表增大超过阈值后，区域自动分割成两个相同大小的区域</li>
+<li>区域分布式地分布在集群内</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Region Server</td>
+<td>为区域访问提供服务，直接服务用户；维护区域分割；负责数据持久化</td>
+</tr>
+<tr>
+<td>Master Server</td>
+<td>管理<span><span class="heti-spacing"> </span>Region Server</span>；指派<span class="heti-skip"><span class="heti-spacing"> </span>Region Server<span class="heti-spacing"> </span></span>服务特定区域；恢复失效的<span><span class="heti-spacing"> </span>Region Server</span></td>
+</tr>
+</tbody>
+</table>
+<p>特殊目录数据：</p>
+<ul>
+<li><span>META<span class="heti-spacing"> </span></span>表：保存全部用户区域的属性数据，包括区域数据起止行、在线状态、<span>Region Server<span class="heti-spacing"> </span></span>地址</li>
+<li><span>ROOT<span class="heti-spacing"> </span></span>表：只包含一个区域，把元数据中的区域映射到<span><span class="heti-spacing"> </span>Region Server</span></li>
+</ul>
+<h4 id="_7">读写与容错<a class="headerlink" href="#_7" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p>写：</p>
+<ol>
+<li>数据首先写入“预写”日志（WAL）</li>
+<li>对一个<span class="heti-skip"><span class="heti-spacing"> </span>Region Server<span class="heti-spacing"> </span></span>而言，其服务的所有区域的写日志存在同一个日志中</li>
+<li>数据不直接写文件系统，而是先缓存（MemStore<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，达到一定数量再批量写入</li>
+<li>写入完成后在日志中做标记</li>
+</ol>
+<p>读：</p>
+<ol>
+<li>先在内存缓存中查找，命中则直接服务</li>
+<li>如果存在多个版本，按从最新到最老返回</li>
+</ol>
+<p>失效恢复：</p>
+<ul>
+<li><span>Master<span class="heti-spacing"> </span></span>通过心跳检测<span class="heti-skip"><span class="heti-spacing"> </span>Region Server<span class="heti-spacing"> </span></span>失效</li>
+<li>把失效服务器服务的区域重新分配给其他<span><span class="heti-spacing"> </span>Region Server</span></li>
+<li>原失效服务器的<span class="heti-skip"><span class="heti-spacing"> </span>WAL<span class="heti-spacing"> </span></span>由<span class="heti-skip"><span class="heti-spacing"> </span>Master<span class="heti-spacing"> </span></span>分割并派送给新的<span><span class="heti-spacing"> </span>Region Server</span></li>
+</ul>
+<h3 id="23-pig">2.3 Pig<a class="headerlink" href="#23-pig" title="Permanent link">¶</a></h3>
+<blockquote>
+<p>低频内容，了解“<span>Pig Latin<span class="heti-spacing"> </span></span>是数据流语言，用来简化<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>编程”即可。</p>
+</blockquote>
+<p>定位：<span>HDFS<span class="heti-spacing"> </span></span>存储海量数据，<span>Pig<span class="heti-spacing"> </span></span>提供数据流语言和运行环境，用于检索非常大的数据集。可以类比“数据库与<span><span class="heti-spacing"> </span>SQL</span>”的关系。</p>
+<ul>
+<li>名字来源：Pigs eat anything，什么数据都能处理</li>
+<li>两部分：Pig Latin（描述数据流的语言）<span>+<span class="heti-spacing"> </span></span>执行环境</li>
+<li>Pig Latin vs SQL：<span>Pig Latin<span class="heti-spacing"> </span></span>是数据流编程语言，是对输入的一步步操作；<span>SQL<span class="heti-spacing"> </span></span>是描述性语言，是一个约束集合，定义输出</li>
+</ul>
+<p>示例：计算年度最高气温</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>records<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">LOAD</span><span class="w"> </span><span class="s">'input/ncdc/micro-tab/sample.txt'</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>year:<span class="kt">chararray</span><span class="o">,</span><span class="w"> </span>temperature:<span class="kt">int</span><span class="o">,</span><span class="w"> </span>quality:<span class="kt">int</span><span class="p">);</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>filtered_records<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span>records<span class="w"> </span><span class="k">BY</span><span class="w"> </span>temperature<span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">9999</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span>quality<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span>quality<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span>quality<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span>quality<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span>quality<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">);</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>grouped_records<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span>filtered_records<span class="w"> </span><span class="k">BY</span><span class="w"> </span>year;
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>max_temp<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">FOREACH</span><span class="w"> </span>grouped_records<span class="w"> </span><span class="k">GENERATE</span><span class="w"> </span><span class="k">group</span><span class="o">,</span><span class="w"> </span><span class="nb">MAX</span><span class="p">(</span>filtered_records.temperature<span class="p">);</span>
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="k">DUMP</span><span class="w"> </span>max_temp;
+</code></pre></div>
+<p>常用操作：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加载与存储</td>
+<td>LOAD、STORE、DUMP</td>
+</tr>
+<tr>
+<td>过滤</td>
+<td>FILTER、DISTINCT、FOREACH...GENERATE、STREAM、SAMPLE</td>
+</tr>
+<tr>
+<td>分组与连接</td>
+<td>JOIN、COGROUP、GROUP、CROSS</td>
+</tr>
+<tr>
+<td>排序</td>
+<td>ORDER、LIMIT</td>
+</tr>
+<tr>
+<td>合并与分割</td>
+<td>UNION、SPLIT</td>
+</tr>
+</tbody>
+</table>
+<p><span>Pig<span class="heti-spacing"> </span></span>可以设置并行数目，例如 <code>GROUP records BY year PARALLEL 30</code>。</p>
+<h3 id="24-hive">2.4 Hive<a class="headerlink" href="#24-hive" title="Permanent link">¶</a></h3>
+<blockquote>
+<p>低频内容，重点记“<span>Hive<span class="heti-spacing"> </span></span>把<span class="heti-skip"><span class="heti-spacing"> </span>SQL<span class="heti-spacing"> </span></span>转成<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>作业”“<span>HiveQL<span class="heti-spacing"> </span></span>不支持事务和索引”“分区<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>桶”三点。</p>
+</blockquote>
+<p>定位：把<span class="heti-skip"><span class="heti-spacing"> </span>SQL<span class="heti-spacing"> </span></span>查询转换成一系列在<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>集群上的<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>作业，把数据组织成表，通过<span class="heti-skip"><span class="heti-spacing"> </span>HiveQL<span class="heti-spacing"> </span></span>执行。</p>
+<p><span>HiveQL<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>SQL<span class="heti-spacing"> </span></span>的差异：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>SQL</th>
+<th>HiveQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更新</td>
+<td>UPDATE、INSERT、DELETE</td>
+<td>INSERT/OVERWRITE TABLE</td>
+</tr>
+<tr>
+<td>事务</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>索引</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>多表插入</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>多表、多视图<span><span class="heti-spacing"> </span>FROM</span></td>
+<td>只能一个表或视图</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>连接</td>
+<td><span>FROM<span class="heti-spacing"> </span></span>连接<span class="heti-skip"><span class="heti-spacing"> </span>+ WHERE<span class="heti-spacing"> </span></span>条件</td>
+<td>内连接、外连接、映射连接、半连接</td>
+</tr>
+<tr>
+<td>子查询</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>视图</td>
+<td>可更新、可物化</td>
+<td>只读，不支持物化视图</td>
+</tr>
+<tr>
+<td>扩展点</td>
+<td>用户定义函数、存储过程</td>
+<td>用户定义函数、<span>MapReduce<span class="heti-spacing"> </span></span>脚本</td>
+</tr>
+</tbody>
+</table>
+<p>分区与桶：</p>
+<ul>
+<li>分区（partition<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：对表的进一步划分，如日志按日期分区，同一天记录放在同一分区，缩小处理范围</li>
+<li>桶（bucket<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：分区可以进一步分为桶，为数据提供额外结构，获得更高效的处理，如按车牌尾号除以<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>的余数分成<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>个桶</li>
+</ul>
+<p>多表插入示例：</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="k">FROM</span><span class="w"> </span><span class="n">records2</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="n">OVERWRITE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">records_by_year</span>
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">year</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">year</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="k">INSERT</span><span class="w"> </span><span class="n">OVERWRITE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">good_records_by_year</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">year</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">9999</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">year</span><span class="p">;</span>
+</code></pre></div>
+<p>只需要遍历一遍源表，就能统计出两份结果，无需查询多次。</p>
+<h2 id="3-spark">3. Spark<a class="headerlink" href="#3-spark" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>低频，重点记“<span>RDD<span class="heti-spacing"> </span></span>不可变、分区、内存缓存、血缘”，以及“适合迭代计算、不适合异步细粒度更新”。</p>
+</blockquote>
+<h3 id="31"><span>3.1<span class="heti-spacing"> </span></span>定位<a class="headerlink" href="#31" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li><span>UC Berkeley<span class="heti-spacing"> </span></span>的研究项目，开源集群计算环境</li>
+<li>类<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop MapReduce<span class="heti-spacing"> </span></span>的通用并行框架</li>
+<li>适合大规模特定数据集上的<strong>迭代运算或重复查询检索</strong></li>
+<li>批处理，与<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>类似</li>
+<li>核心是<span><span class="heti-spacing"> </span>RDD</span>（分区的分布式数据集<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，实现中间结果的内存存储</li>
+</ul>
+<p>适用场景：</p>
+<ul>
+<li>适用于反复迭代运算：机器学习、数据挖掘</li>
+<li>不适用于异步细粒度更新状态的应用：增量爬虫、索引</li>
+</ul>
+<h3 id="32-rdd">3.2 RDD<a class="headerlink" href="#32-rdd" title="Permanent link">¶</a></h3>
+<p>RDD（Resilient Distributed Dataset）是分布式数据集在内存中的抽象实现：</p>
+<ul>
+<li>集群节点上不可变的、已分区的集合对象</li>
+<li>只读、不可修改</li>
+<li>允许降级，写入磁盘</li>
+<li>通过血缘（lineage）记录依赖关系，分区丢失时可以重算</li>
+</ul>
+<p><span>RDD<span class="heti-spacing"> </span></span>的两种操作（补充<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<ul>
+<li>转换（transformation<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：<code>map</code>、<code>filter</code>、<code>join</code>、<code>groupByKey</code> 等，惰性执行，只记录依赖</li>
+<li>行动（action<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：<code>count</code>、<code>collect</code>、<code>reduce</code>、<code>saveAsTextFile</code> 等，触发真正计算</li>
+</ul>
+<h3 id="33"><span>3.3<span class="heti-spacing"> </span></span>运行机制（补充）<a class="headerlink" href="#33" title="Permanent link">¶</a></h3>
+<ul>
+<li><span>Driver<span class="heti-spacing"> </span></span>解析用户程序，构建<span><span class="heti-spacing"> </span>DAG</span></li>
+<li><span>DAG<span class="heti-spacing"> </span></span>按<span class="heti-skip"><span class="heti-spacing"> </span>shuffle<span class="heti-spacing"> </span></span>边界划分成多个<span><span class="heti-spacing"> </span>Stage</span></li>
+<li>窄依赖（如<span><span class="heti-spacing"> </span>map</span>、filter）可以在同一个<span class="heti-skip"><span class="heti-spacing"> </span>Stage<span class="heti-spacing"> </span></span>内流水线执行</li>
+<li>宽依赖（如<span><span class="heti-spacing"> </span>groupByKey</span>、join）需要<span><span class="heti-spacing"> </span>shuffle</span>，是<span class="heti-skip"><span class="heti-spacing"> </span>Stage<span class="heti-spacing"> </span></span>的边界</li>
+<li><span>Task<span class="heti-spacing"> </span></span>被分发到<span class="heti-skip"><span class="heti-spacing"> </span>Executor<span class="heti-spacing"> </span></span>执行，<span>Executor<span class="heti-spacing"> </span></span>缓存<span class="heti-skip"><span class="heti-spacing"> </span>RDD<span class="heti-spacing"> </span></span>分区</li>
+</ul>
+<blockquote>
+<p><span>Spark<span class="heti-spacing"> </span></span>相对<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>的最大改进是<strong>减少落盘</strong>：<span>MapReduce<span class="heti-spacing"> </span></span>每个阶段都要读写<span><span class="heti-spacing"> </span>HDFS</span>，<span>Spark<span class="heti-spacing"> </span></span>把中间结果缓存在内存，迭代计算时优势明显。</p>
+</blockquote>
+<h3 id="34"><span>3.4<span class="heti-spacing"> </span></span>组件<a class="headerlink" href="#34" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spark Core</td>
+<td>任务调度、内存管理、容错、RDD</td>
+</tr>
+<tr>
+<td>Spark SQL</td>
+<td>结构化数据查询，支持<span><span class="heti-spacing"> </span>SQL</span></td>
+</tr>
+<tr>
+<td>Spark Streaming</td>
+<td>流处理，按小批次切分</td>
+</tr>
+<tr>
+<td>MLlib</td>
+<td>机器学习库</td>
+</tr>
+<tr>
+<td>GraphX</td>
+<td>图计算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-storm-flink">4. Storm / Flink<a class="headerlink" href="#4-storm-flink" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>低频，重点记<span class="heti-skip"><span class="heti-spacing"> </span>Storm<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Topology/Spout/Bolt<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>Flink<span class="heti-spacing"> </span></span>的原生流、状态、Checkpoint、Exactly-Once。</p>
+</blockquote>
+<h3 id="41-storm">4.1 Storm<a class="headerlink" href="#41-storm" title="Permanent link">¶</a></h3>
+<p>定位：分布式流处理框架，实时数据处理，由一个主节点<span class="heti-skip"><span class="heti-spacing"> </span>master<span class="heti-spacing"> </span></span>和一群工作节点<span class="heti-skip"><span class="heti-spacing"> </span>worker<span class="heti-spacing"> </span></span>组成，通过<span class="heti-skip"><span class="heti-spacing"> </span>ZooKeeper<span class="heti-spacing"> </span></span>集群协调。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nimbus（主节点后台程序）</td>
+<td>响应集群节点，分配任务和故障检测</td>
+</tr>
+<tr>
+<td>Supervisor（工作节点后台程序）</td>
+<td>收听工作指派，运行工作进程</td>
+</tr>
+<tr>
+<td>ZooKeeper</td>
+<td>协调集群状态</td>
+</tr>
+</tbody>
+</table>
+<p>核心概念：</p>
+<ul>
+<li>流（Stream<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：从最初输入到最终输出的数据流</li>
+<li>拓扑（Topology<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：每个流构成一个拓扑，对应<span class="heti-skip"><span class="heti-spacing"> </span>Hadoop<span class="heti-spacing"> </span></span>里的<span><span class="heti-spacing"> </span>Job</span></li>
+<li>Spout：产生源数据流的组件，只发不收</li>
+<li>Bolt：接收并处理数据的组件，必收，可发可不发</li>
+<li>Tuple：一次消息传递的基本单元</li>
+<li>Task：拓扑中的每一步（spout/bolt）是一个任务</li>
+</ul>
+<p>消息分组方法：</p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shuffle grouping</td>
+<td>随机分发<span class="heti-skip"><span class="heti-spacing"> </span>tuple<span class="heti-spacing"> </span></span>到<span class="heti-skip"><span class="heti-spacing"> </span>bolt<span class="heti-spacing"> </span></span>的任务，保证每个任务获得相等数量</td>
+</tr>
+<tr>
+<td>field grouping</td>
+<td>根据指定字段分割数据流并分组，如按<span class="heti-skip"><span class="heti-spacing"> </span>word<span class="heti-spacing"> </span></span>分组做<span><span class="heti-spacing"> </span>word count</span></td>
+</tr>
+<tr>
+<td>all grouping</td>
+<td><span>tuple<span class="heti-spacing"> </span></span>被复制到<span class="heti-skip"><span class="heti-spacing"> </span>bolt<span class="heti-spacing"> </span></span>的所有任务</td>
+</tr>
+<tr>
+<td>global grouping</td>
+<td>全部流分配到<span class="heti-skip"><span class="heti-spacing"> </span>bolt<span class="heti-spacing"> </span></span>的一个任务（最小<span><span class="heti-spacing"> </span>ID</span>）</td>
+</tr>
+<tr>
+<td>none grouping</td>
+<td>不指定</td>
+</tr>
+<tr>
+<td>direct grouping</td>
+<td>由上游决定下游任务</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-flink">4.2 Flink<a class="headerlink" href="#42-flink" title="Permanent link">¶</a></h3>
+<p>定位：<span>Apache Flink<span class="heti-spacing"> </span></span>是开源分布式、面向有状态数据流的计算引擎。</p>
+<p>框架对比：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storm</td>
+<td>第一代流引擎，弱状态、难保证一致性</td>
+</tr>
+<tr>
+<td>Spark Streaming</td>
+<td>原生状态、乱序事件时间、单次处理（微批）</td>
+</tr>
+<tr>
+<td>Flink</td>
+<td>原生流驱动，低延迟<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>强状态<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>准确的时间语义<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>稳定的一致性</td>
+</tr>
+</tbody>
+</table>
+<p>核心定位：</p>
+<ul>
+<li>原生流驱动：事件逐条处理，而不是攒成小批量</li>
+<li>有状态计算：算子可以保存并访问历史数据</li>
+<li>事件时间语义：按数据发生时间处理，可应对乱序</li>
+<li>精确一次语义：<span>Checkpoint<span class="heti-spacing"> </span></span>保证故障后不丢不重</li>
+<li>低延迟：毫秒到亚秒级逐条处理</li>
+</ul>
+<p>架构：</p>
+<ul>
+<li><span>Client<span class="heti-spacing"> </span></span>提交<span><span class="heti-spacing"> </span>JobGraph</span></li>
+<li>JobManager（Master<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：Dispatcher、JobMaster、ResourceManager<ul>
+<li>调度执行图、协调<span><span class="heti-spacing"> </span>Checkpoint</span>、故障恢复</li>
+</ul>
+</li>
+<li>TaskManager：执行<span><span class="heti-spacing"> </span>Task</span>，持有<span class="heti-skip"><span class="heti-spacing"> </span>Slot<span class="heti-spacing"> </span></span>与本地<span><span class="heti-spacing"> </span>State</span></li>
+</ul>
+<p>部署形态：Standalone、YARN、Kubernetes；状态后端：堆内存、RocksDB。</p>
+<p>三层<span><span class="heti-spacing"> </span>API</span>：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>API</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最高层</td>
+<td>Table API &amp; SQL</td>
+<td>声明式，适合分析和报表</td>
+</tr>
+<tr>
+<td>中层</td>
+<td>DataStream / DataSet API</td>
+<td>命令式，适合自定义流处理逻辑</td>
+</tr>
+<tr>
+<td>最底层</td>
+<td>Stateful Stream Processing</td>
+<td>直接操作状态、时间、窗口</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><span>Storm<span class="heti-spacing"> </span></span>的拓扑是“静态接线”，<span>Flink<span class="heti-spacing"> </span></span>的作业是“有状态的流图”。<span>Flink<span class="heti-spacing"> </span></span>用<span class="heti-skip"><span class="heti-spacing"> </span>Checkpoint<span class="heti-spacing"> </span></span>把状态和消息位置一起持久化，从而在故障恢复后做到精确一次。</p>
+</blockquote>
+<h2 id="5-kafka">5. Kafka<a class="headerlink" href="#5-kafka" title="Permanent link">¶</a></h2>
+<h3 id="51"><span>5.1<span class="heti-spacing"> </span></span>为什么需要消息系统<a class="headerlink" href="#51" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>IT<span class="heti-spacing"> </span></span>系统的基本特征是模块化、多模块集成（紧耦合<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>松耦合<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。各模块集成的本质是消息传递：</p>
+<ul>
+<li>接收由其他模块产生的信息</li>
+<li>模块内部处理数据</li>
+<li>把信息传递出去</li>
+</ul>
+<p>两种传递机制：</p>
+<ul>
+<li>指向性传递：模块之间直接调用，类似网络的全连接，连接数随模块数平方增长</li>
+<li>订阅<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>发布：通过消息总线，模块只与总线交互，类似现实中的快递业</li>
+</ul>
+<p>消息系统的优点：</p>
+<table>
+<thead>
+<tr>
+<th>优点</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解耦</td>
+<td>通过统一的数据接口屏蔽数据产生和处理的差异</td>
+</tr>
+<tr>
+<td>冗余</td>
+<td>数据持久化直到被确认完全处理，规避丢失风险</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>方便扩展消息入队、处理节点和转发节点</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>消息处理解耦，便于调整业务流程和处理逻辑</td>
+</tr>
+<tr>
+<td>峰值处理</td>
+<td>帮助关键模块顶住突发访问压力，避免过载崩溃</td>
+</tr>
+<tr>
+<td>可恢复性</td>
+<td>部分组件失效不影响系统，恢复后可继续处理</td>
+</tr>
+<tr>
+<td>顺序保障</td>
+<td>消息队列通常有序，保证按特定顺序处理</td>
+</tr>
+<tr>
+<td>缓冲</td>
+<td>控制和优化数据流经过系统的速度</td>
+</tr>
+<tr>
+<td>异步通信</td>
+<td>数据不需要立刻处理，可以在需要时处理</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-kafka"><span>5.2 Kafka<span class="heti-spacing"> </span></span>的定位与特点<a class="headerlink" href="#52-kafka" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li><span>LinkedIn<span class="heti-spacing"> </span></span>开发的分布式消息系统，<span>Scala<span class="heti-spacing"> </span></span>编写</li>
+<li>可水平扩展，高吞吐率</li>
+<li>适用于单位信息量较小但传递频繁的领域：社交网络、传感器<span class="heti-skip"><span class="heti-spacing"> </span>IOT<span class="heti-spacing"> </span></span>数据（非视频类<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、日志</li>
+<li>广泛用于活动流数据（PV、查看内容、搜索内容）和运营数据（CPU、IO、请求时间、服务日志）分析的基础架构</li>
+</ul>
+<p>特点：</p>
+<ul>
+<li>高吞吐量：每秒可生产约<span class="heti-skip"><span class="heti-spacing"> </span>25<span class="heti-spacing"> </span></span>万消息，每秒处理约<span class="heti-skip"><span class="heti-spacing"> </span>55<span class="heti-spacing"> </span></span>万消息</li>
+<li>可持久化：消息持久化到磁盘，防止数据丢失</li>
+<li>分布式：producer、broker、<span>consumer<span class="heti-spacing"> </span></span>都可以有多个，无需停机即可扩展</li>
+<li>消息被处理的状态由<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>端维护，而不是<span class="heti-skip"><span class="heti-spacing"> </span>server<span class="heti-spacing"> </span></span>端，失败时能自动平衡</li>
+<li>支持<span class="heti-skip"><span class="heti-spacing"> </span>online<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>offline<span class="heti-spacing"> </span></span>场景</li>
+</ul>
+<h3 id="53"><span>5.3<span class="heti-spacing"> </span></span>核心概念<a class="headerlink" href="#53" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topic</td>
+<td>消息类别；物理上不同<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的消息分开存储，逻辑上一个<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的消息可以保存于一个或多个<span><span class="heti-spacing"> </span>broker</span>，用户只需指定<span><span class="heti-spacing"> </span>topic</span></td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>每个<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>包含一个或多个<span><span class="heti-spacing"> </span>partition</span>；每个<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>对应一个文件夹，存储该<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>的数据和索引文件</td>
+</tr>
+<tr>
+<td>Consumer Group</td>
+<td>每个<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>属于一个特定的<span><span class="heti-spacing"> </span>group</span>；同一<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的一条消息只能被同一个<span class="heti-skip"><span class="heti-spacing"> </span>group<span class="heti-spacing"> </span></span>内的一个<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>消费，多个<span class="heti-skip"><span class="heti-spacing"> </span>group<span class="heti-spacing"> </span></span>可以同时消费这条消息</td>
+</tr>
+</tbody>
+</table>
+<p>消息传递机制：</p>
+<ul>
+<li><span>Producer<span class="heti-spacing"> </span></span>通过<span class="heti-skip"><span class="heti-spacing"> </span>push<span class="heti-spacing"> </span></span>方式向<span class="heti-skip"><span class="heti-spacing"> </span>Kafka<span class="heti-spacing"> </span></span>发布消息</li>
+<li><span>Consumer<span class="heti-spacing"> </span></span>通过<span class="heti-skip"><span class="heti-spacing"> </span>pull<span class="heti-spacing"> </span></span>方式从<span class="heti-skip"><span class="heti-spacing"> </span>Kafka<span class="heti-spacing"> </span></span>获取消息</li>
+</ul>
+<blockquote>
+<p>为什么是<span><span class="heti-spacing"> </span>push + pull</span>：<span>Producer push<span class="heti-spacing"> </span></span>可以尽快写入，由<span class="heti-skip"><span class="heti-spacing"> </span>broker<span class="heti-spacing"> </span></span>控制背压；<span>Consumer pull<span class="heti-spacing"> </span></span>可以自己控制消费速率、批量大小和回溯位置，避免被<span class="heti-skip"><span class="heti-spacing"> </span>broker<span class="heti-spacing"> </span></span>推垮。</p>
+</blockquote>
+<h3 id="54"><span>5.4<span class="heti-spacing"> </span></span>发布、消费与存储<a class="headerlink" href="#54" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<h4 id="_8">发布流程<a class="headerlink" href="#_8" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li><span>Producer<span class="heti-spacing"> </span></span>指定要发布的<span><span class="heti-spacing"> </span>topic</span></li>
+<li>根据消息<span class="heti-skip"><span class="heti-spacing"> </span>key<span class="heti-spacing"> </span></span>的哈希（或轮询）选择<span><span class="heti-spacing"> </span>partition</span>；没有<span class="heti-skip"><span class="heti-spacing"> </span>key<span class="heti-spacing"> </span></span>时轮询</li>
+<li>找到该<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>leader broker</span>，通过<span class="heti-skip"><span class="heti-spacing"> </span>push<span class="heti-spacing"> </span></span>发送消息</li>
+<li><span>leader<span class="heti-spacing"> </span></span>把消息追加到<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>日志，并同步给<span class="heti-skip"><span class="heti-spacing"> </span>follower<span class="heti-spacing"> </span></span>副本</li>
+<li>按配置的<span class="heti-skip"><span class="heti-spacing"> </span>acks<span class="heti-spacing"> </span></span>决定何时向<span class="heti-skip"><span class="heti-spacing"> </span>Producer<span class="heti-spacing"> </span></span>确认（0/1/all）</li>
+</ol>
+<h4 id="_9">消费流程<a class="headerlink" href="#_9" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ol>
+<li><span>Consumer<span class="heti-spacing"> </span></span>指定<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>consumer group</span></li>
+<li>加入<span><span class="heti-spacing"> </span>group</span>，由<span class="heti-skip"><span class="heti-spacing"> </span>group coordinator<span class="heti-spacing"> </span></span>分配<span><span class="heti-spacing"> </span>partition</span></li>
+<li><span>Consumer<span class="heti-spacing"> </span></span>通过<span class="heti-skip"><span class="heti-spacing"> </span>pull<span class="heti-spacing"> </span></span>按<span class="heti-skip"><span class="heti-spacing"> </span>offset<span class="heti-spacing"> </span></span>拉取一批消息</li>
+<li>处理完后提交<span><span class="heti-spacing"> </span>offset</span>（自动或手动）</li>
+<li>组内某个<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>失效时触发<span><span class="heti-spacing"> </span>rebalance</span>，重新分配<span><span class="heti-spacing"> </span>partition</span></li>
+</ol>
+<p>消费规则：</p>
+<ul>
+<li>一个<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>里的每条消息只能被一个<span class="heti-skip"><span class="heti-spacing"> </span>group<span class="heti-spacing"> </span></span>中的一个<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>消费</li>
+<li>不同<span class="heti-skip"><span class="heti-spacing"> </span>group<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>可以共同消费同一<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的相同消息（组内单播、组间广播）</li>
+<li><span>group<span class="heti-spacing"> </span></span>内的<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>按<span class="heti-skip"><span class="heti-spacing"> </span>id<span class="heti-spacing"> </span></span>顺序分配；<span>partition<span class="heti-spacing"> </span></span>数比<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>少时，多出的<span class="heti-skip"><span class="heti-spacing"> </span>consumer<span class="heti-spacing"> </span></span>空闲</li>
+</ul>
+<h4 id="_10">存储<a class="headerlink" href="#_10" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ul>
+<li>消息在<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>上顺序写磁盘，通过偏移量访问</li>
+<li>消息被持久化，被访问过后不删除</li>
+<li>通过配置保存时长和<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>文件大小控制删除</li>
+</ul>
+<p><span>Kafka<span class="heti-spacing"> </span></span>对传统发布<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>订阅的改进：</p>
+<ul>
+<li>传统发布订阅只需要<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>consumer</span></li>
+<li>增加<span><span class="heti-spacing"> </span>partition</span>：增加消息发布效率，相当于把<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的存储机器分布式化</li>
+<li>增加<span><span class="heti-spacing"> </span>consumer group</span>：增加消息消费效率，相当于把<span class="heti-skip"><span class="heti-spacing"> </span>topic<span class="heti-spacing"> </span></span>的消费者分布式化</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p>2021、2023、<span>2025<span class="heti-spacing"> </span></span>都考了<span class="heti-skip"><span class="heti-spacing"> </span>Kafka<span class="heti-spacing"> </span></span>的发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>消费机制。答题模板：<strong><span>Producer<span class="heti-spacing"> </span></span>指定<span><span class="heti-spacing"> </span>topic</span> → 按<span class="heti-skip"><span class="heti-spacing"> </span>key<span class="heti-spacing"> </span></span>哈希选<span><span class="heti-spacing"> </span>partition</span> → <span>push<span class="heti-spacing"> </span></span>给<span><span class="heti-spacing"> </span>leader</span> → 副本同步；<span>Consumer<span class="heti-spacing"> </span></span>加入<span><span class="heti-spacing"> </span>group</span> → <span>coordinator<span class="heti-spacing"> </span></span>分配<span><span class="heti-spacing"> </span>partition</span> → <span>pull<span class="heti-spacing"> </span></span>按<span class="heti-skip"><span class="heti-spacing"> </span>offset<span class="heti-spacing"> </span></span>消费 → 提交<span><span class="heti-spacing"> </span>offset</span>；组内单播、组间广播</strong>。别忘了<span class="heti-skip"><span class="heti-spacing"> </span>partition<span class="heti-spacing"> </span></span>提高发布并行度、<span>consumer group<span class="heti-spacing"> </span></span>提高消费并行度。</p>
+</div>
+<h3 id="55"><span>5.5<span class="heti-spacing"> </span></span>投递语义<a class="headerlink" href="#55" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>语义</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At most once</td>
+<td>消息可能丢，但绝不会重复传输</td>
+</tr>
+<tr>
+<td>At least one</td>
+<td>消息绝不会丢，但可能重复传输</td>
+</tr>
+<tr>
+<td>Exactly once</td>
+<td>每条消息肯定会被传输一次且仅一次</td>
+</tr>
+</tbody>
+</table>
+<p><span>Kafka<span class="heti-spacing"> </span></span>默认保证<span><span class="heti-spacing"> </span>At least once</span>；可以通过<span class="heti-skip"><span class="heti-spacing"> </span>Producer<span class="heti-spacing"> </span></span>异步提交实现<span><span class="heti-spacing"> </span>At most once</span>；可以通过<span class="heti-skip"><span class="heti-spacing"> </span>offset<span class="heti-spacing"> </span></span>与外部存储系统协作实现<span><span class="heti-spacing"> </span>Exactly once</span>。</p>
+<h2 id="6-pregel">6. Pregel<a class="headerlink" href="#6-pregel" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>低频，重点记“<span>BSP +<span class="heti-spacing"> </span></span>主从<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>边切分<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>活跃<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>不活跃状态”。</p>
+</blockquote>
+<ul>
+<li><span>Google<span class="heti-spacing"> </span></span>提出的大规模分布式图计算平台</li>
+<li>用于解决大规模分布式图计算问题</li>
+<li>采用<span class="heti-skip"><span class="heti-spacing"> </span>BSP<span class="heti-spacing"> </span></span>模型</li>
+</ul>
+<p>架构：</p>
+<ul>
+<li>主从结构，一主多从</li>
+<li>切边法分割子图</li>
+<li>主节点负责管理工作，不参与具体计算</li>
+<li>从节点负责每步的计算</li>
+<li>从节点之间相互传递消息</li>
+</ul>
+<p>节点状态：</p>
+<ul>
+<li><span>Step 0<span class="heti-spacing"> </span></span>时每个节点均活跃</li>
+<li>执行之后进入不活动状态</li>
+<li>接收消息则转入激活</li>
+<li>没有活动节点和消息时，整个算法结束</li>
+</ul>
+<blockquote>
+<p><span>Pregel<span class="heti-spacing"> </span></span>的“活跃<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>不活跃”机制是图计算的重要优化：只有收到新消息的顶点才需要重算，避免每轮全图重算。这也是<a href="../09-graph-computing/">图计算</a><span class="heti-skip"><span class="heti-spacing"> </span>BSP<span class="heti-spacing"> </span></span>最短路径例子里“节点全部变黑后终止”的工程化实现。</p>
+</blockquote>
+<h2 id="7"><span>7.<span class="heti-spacing"> </span></span>框架对比<a class="headerlink" href="#7" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>计算模型</th>
+<th>数据形态</th>
+<th>实时性</th>
+<th>核心抽象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hadoop MapReduce</td>
+<td>批量</td>
+<td>有界、静态</td>
+<td>低</td>
+<td>Job / Map / Reduce</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>批量<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>微批流</td>
+<td>有界<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>无界</td>
+<td>中</td>
+<td>RDD / DAG</td>
+</tr>
+<tr>
+<td>Storm</td>
+<td>流式</td>
+<td>无界</td>
+<td>高</td>
+<td>Topology / Spout / Bolt</td>
+</tr>
+<tr>
+<td>Flink</td>
+<td>原生流</td>
+<td>无界</td>
+<td>高</td>
+<td>有状态流<span><span class="heti-spacing"> </span>/ Checkpoint</span></td>
+</tr>
+<tr>
+<td>Kafka</td>
+<td>消息</td>
+<td>持续消息流</td>
+<td>高</td>
+<td>Topic / Partition / Consumer Group</td>
+</tr>
+<tr>
+<td>Pregel</td>
+<td>图</td>
+<td>图结构</td>
+<td>中</td>
+<td>顶点<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>边<span><span class="heti-spacing"> </span>/ Superstep</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8"><span>8.<span class="heti-spacing"> </span></span>小结<a class="headerlink" href="#8" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<ul>
+<li><span>Hadoop<span class="heti-spacing"> </span></span>用<span class="heti-skip"><span class="heti-spacing"> </span>HDFS<span class="heti-spacing"> </span></span>解决“存”，用<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>解决“算”，但<span class="heti-skip"><span class="heti-spacing"> </span>JobTracker<span class="heti-spacing"> </span></span>职责过重，于是拆分出<span><span class="heti-spacing"> </span>YARN</span></li>
+<li><span>HBase<span class="heti-spacing"> </span></span>把“元数据与数据分离”的思想用到列式存储，适合稀疏、按行键有序的大表</li>
+<li><span>Pig<span class="heti-spacing"> </span></span>提供数据流语言，<span>Hive<span class="heti-spacing"> </span></span>提供类<span class="heti-skip"><span class="heti-spacing"> </span>SQL<span class="heti-spacing"> </span></span>接口，都是为了让不写<span class="heti-skip"><span class="heti-spacing"> </span>MapReduce<span class="heti-spacing"> </span></span>的人也能用<span><span class="heti-spacing"> </span>Hadoop</span></li>
+<li><span>Spark<span class="heti-spacing"> </span></span>用<span class="heti-skip"><span class="heti-spacing"> </span>RDD<span class="heti-spacing"> </span></span>把中间结果放在内存，适合迭代计算；<span>Storm/Flink<span class="heti-spacing"> </span></span>面向无界流；<span>Kafka<span class="heti-spacing"> </span></span>做消息总线；<span>Pregel<span class="heti-spacing"> </span></span>做图计算</li>
+<li>框架演进的共同方向：<strong>降低使用门槛、减少落盘、提高资源利用率、增强状态与一致性保障</strong></li>
+</ul>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="最后更新">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月9日 15:59:37 CST">2026年12月9日 15:59:37</span>
+</span>
+</aside>
+<!-- Giscus -->
+<h2 id="__comments">评论</h2>
+<!-- 这里改成你的Giscus代码 -->
+<script async="" crossorigin="anonymous" data-category="General" data-category-id="DIC_kwDOQ48d-s4C05yJ" data-emit-metadata="0" data-input-position="bottom" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="fishedCat/fishedCat.github.io" data-repo-id="R_kgDOQ48d-g" data-strict="0" data-theme="light" src="https://giscus.app/client.js">
+</script>
+<!-- Reload on palette change -->
+<script>
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object")
+        if (palette.color.scheme === "slate") {
+            var giscus = document.querySelector("script[src*=giscus]")
+            giscus.setAttribute("data-theme", "dark")
+        }
+
+    /* Register event handlers after documented loaded */
+    document.addEventListener("DOMContentLoaded", function () {
+        var ref = document.querySelector("[data-md-component=palette]")
+        ref.addEventListener("change", function () {
+            var palette = __md_get("__palette")
+            if (palette && typeof palette.color === "object") {
+                var theme = palette.color.scheme === "slate" ? "dark" : "light"
+
+                /* Instruct Giscus to change theme */
+                var frame = document.querySelector(".giscus-frame")
+                frame.contentWindow.postMessage(
+                    { giscus: { setConfig: { theme } } },
+                    "https://giscus.app"
+                )
+            }
+        })
+    })
+</script>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 <a href="https://github.com/fishedCat" rel="noopener" target="_blank">fishedCat</a>
+</div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/fishedCat/" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "../..", "features": ["content.code.annotate", "navigation.tracking", "navigation.tabs", "navigation.indexes", "navigation.top"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+<script src="../../js/baidu-tongji.js"></script>
+<script src="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+<script src="../../js/katex.js"></script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="../../js/mathjax.js"></script>
+</body>
+</html>

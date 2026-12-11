@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d6e63"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="398" rx="12" fill="#fdf9f5" stroke="#e0cfc3"/>
+  <text x="30" y="38" font-size="20" fill="#5d4037">BSP 模型：超步、栅栏与整体同步</text>
+
+  <text x="245" y="66" font-size="12" fill="#8a5a3b" text-anchor="middle">Superstep k</text>
+  <text x="485" y="66" font-size="12" fill="#8a5a3b" text-anchor="middle">Superstep k+1</text>
+  <text x="725" y="66" font-size="12" fill="#8a5a3b" text-anchor="middle">Superstep k+2</text>
+
+  <rect x="20" y="85" width="90" height="52" rx="8" fill="#f3e9e2" stroke="#a1887f"/>
+  <text x="65" y="117" font-size="13" font-weight="bold" fill="#4e342e" text-anchor="middle">Worker 0</text>
+  <rect x="20" y="155" width="90" height="52" rx="8" fill="#f3e9e2" stroke="#a1887f"/>
+  <text x="65" y="187" font-size="13" font-weight="bold" fill="#4e342e" text-anchor="middle">Worker 1</text>
+  <rect x="20" y="225" width="90" height="52" rx="8" fill="#f3e9e2" stroke="#a1887f"/>
+  <text x="65" y="257" font-size="13" font-weight="bold" fill="#4e342e" text-anchor="middle">Worker 2</text>
+
+  <rect x="125" y="85" width="725" height="52" rx="6" fill="#ffffff" stroke="#e3d5cb"/>
+  <rect x="125" y="155" width="725" height="52" rx="6" fill="#ffffff" stroke="#e3d5cb"/>
+  <rect x="125" y="225" width="725" height="52" rx="6" fill="#ffffff" stroke="#e3d5cb"/>
+
+  <text x="245" y="117" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="485" y="117" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="725" y="117" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="245" y="187" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="485" y="187" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="725" y="187" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="245" y="257" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="485" y="257" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+  <text x="725" y="257" font-size="12" fill="#6d5a50" text-anchor="middle">计算 → 发消息</text>
+
+  <line x1="365" y1="70" x2="365" y2="298" stroke="#a3563a" stroke-width="2.2"/>
+  <line x1="605" y1="70" x2="605" y2="298" stroke="#a3563a" stroke-width="2.2"/>
+  <line x1="845" y1="70" x2="845" y2="298" stroke="#a3563a" stroke-width="2.2"/>
+  <text x="365" y="316" font-size="11" fill="#a3563a" text-anchor="middle">barrier</text>
+  <text x="605" y="316" font-size="11" fill="#a3563a" text-anchor="middle">barrier</text>
+  <text x="845" y="316" font-size="11" fill="#a3563a" text-anchor="middle">barrier</text>
+
+  <line x1="125" y1="344" x2="856" y2="344" stroke="#8d6e63" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="868" y="348" font-size="12" fill="#6d5a50">时间</text>
+  <text x="125" y="378" font-size="12.5" fill="#6d5a50">每个超步内并行计算；栅栏处等待所有计算完成、消息送达后，才进入下一轮。同步开销来自“等最慢的节点”。</text>
+</svg>
