@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="摸鱼喵的博客" name="description"/>
+<link href="https://fishedCat.github.io/Infra/" rel="canonical"/>
+<link href="../DL2LLM/Transformers/Advanced/" rel="prev"/>
+<link href="01-prerequisites/" rel="next"/>
+<link href="../log.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.6.23" name="generator"/>
+<title>AI Infra - 总览 - 摸鱼喵的小站</title>
+<link href="../assets/stylesheets/main.84d31ad4.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=LXGW+WenKai+Screen:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"LXGW WenKai Screen";--md-code-font:"JetBrains Mono"}</style>
+<link href="../css/timeline.css" rel="stylesheet"/>
+<link href="../css/heti.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="../css/custom.css" rel="stylesheet"/>
+<link href="../css/card.css" rel="stylesheet"/>
+<link href="../css/tasklist.css" rel="stylesheet"/>
+<link href="../css/flink.css" rel="stylesheet"/>
+<link href="../css/more_changelog.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="brown" data-md-color-primary="brown" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#ai-infra-">
+          跳转至
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="页眉" class="md-header__inner md-grid">
+<a aria-label="摸鱼喵的小站" class="md-header__button md-logo" data-md-component="logo" href=".." title="摸鱼喵的小站">
+<img alt="logo" src="../log.ico"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            摸鱼喵的小站
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              AI Infra - 总览
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="brown" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="brown" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="搜索" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="搜索" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="查找" class="md-search__options">
+<button aria-label="清空当前内容" class="md-search__icon md-icon" tabindex="-1" title="清空当前内容" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="标签" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="..">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../Summary/">
+          
+  
+  
+    
+  
+  理论总结
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../DL2LLM/">
+          
+  
+  
+    
+  
+  从深度学习到大模型
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="./">
+          
+  
+  
+    
+  
+  AI Infra(草稿)
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../RL/">
+          
+  
+  
+    
+  
+  强化学习
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../CloudComputing/">
+          
+  
+  
+    
+  
+  云计算技术及应用(草稿)
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="导航栏" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="摸鱼喵的小站" class="md-nav__button md-logo" data-md-component="logo" href=".." title="摸鱼喵的小站">
+<img alt="logo" src="../log.ico"/>
+</a>
+    摸鱼喵的小站
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    Home
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            Home
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../changelog/">
+<span class="md-ellipsis">
+    更新记录
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../link/">
+<span class="md-ellipsis">
+    友链
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../Summary/">
+<span class="md-ellipsis">
+    理论总结
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            理论总结
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Summary/papereading/">
+<span class="md-ellipsis">
+    论文阅读方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Summary/marxism/">
+<span class="md-ellipsis">
+    马克思主义基本原理
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../DL2LLM/">
+<span class="md-ellipsis">
+    从深度学习到大模型
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            从深度学习到大模型
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    PyTorch学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_2">
+<span class="md-nav__icon md-icon"></span>
+            PyTorch学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs1/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    torch.nn
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_2_2">
+<span class="md-nav__icon md-icon"></span>
+            torch.nn
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs2/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs2.1/">
+<span class="md-ellipsis">
+    神经网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs2.2/">
+<span class="md-ellipsis">
+    损失和优化器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs2.3/">
+<span class="md-ellipsis">
+    hook
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/PytorchDocs3/">
+<span class="md-ellipsis">
+    torch.utils
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+<span class="md-ellipsis">
+    LLM学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            LLM学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/Norm/">
+<span class="md-ellipsis">
+    归一化Norm
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/PositionEnc/">
+<span class="md-ellipsis">
+    位置编码RoPE
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/YaRN/">
+<span class="md-ellipsis">
+    YaRN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/FeedForward/">
+<span class="md-ellipsis">
+    前馈网络FFN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/Attention/">
+<span class="md-ellipsis">
+    注意力机制
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/FlashAttention/">
+<span class="md-ellipsis">
+    FlashAttention
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/KV-Cache/">
+<span class="md-ellipsis">
+    KV-Cache
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/MiniMind/MoE/">
+<span class="md-ellipsis">
+    混合专家MoE
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Python学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            Python学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/jichu/">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    数据结构
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_4_2">
+<span class="md-nav__icon md-icon"></span>
+            数据结构
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/string/">
+<span class="md-ellipsis">
+    字符串
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/list/">
+<span class="md-ellipsis">
+    列表
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/tuple/">
+<span class="md-ellipsis">
+    元组
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/set/">
+<span class="md-ellipsis">
+    集合
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/dict/">
+<span class="md-ellipsis">
+    字典
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/class/">
+<span class="md-ellipsis">
+    面向对象
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/multiprocess/">
+<span class="md-ellipsis">
+    多进程并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/re/">
+<span class="md-ellipsis">
+    正则表达式
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+<span class="md-ellipsis">
+    Infra Python/C++学习(草稿)
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_5">
+<span class="md-nav__icon md-icon"></span>
+            Infra Python/C++学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/cpp/">
+<span class="md-ellipsis">
+    内存管理与构建
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../Basis/python-advanced/">
+<span class="md-ellipsis">
+    工程化与性能
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../DL2LLM/Transformers/">
+<span class="md-ellipsis">
+    Transformers学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            Transformers学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Common/">
+<span class="md-ellipsis">
+    公共接口
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Tokenizer/">
+<span class="md-ellipsis">
+    Tokenizer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Model/">
+<span class="md-ellipsis">
+    Model
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Generation/">
+<span class="md-ellipsis">
+    Generation
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Trainer/">
+<span class="md-ellipsis">
+    Trainer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/PostTraining/">
+<span class="md-ellipsis">
+    后训练
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../DL2LLM/Transformers/Advanced/">
+<span class="md-ellipsis">
+    进阶与排错
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    AI Infra(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link md-nav__link--active" for="__nav_4" id="__nav_4_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="01-prerequisites/">
+<span class="md-ellipsis">
+    数学与数值基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="02-hardware/">
+<span class="md-ellipsis">
+    硬件与性能模型
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+<span class="md-ellipsis">
+    编程与算子
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_3">
+<span class="md-nav__icon md-icon"></span>
+            编程与算子
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="03-cuda/">
+<span class="md-ellipsis">
+    CUDA 编程
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="04-kernels/">
+<span class="md-ellipsis">
+    经典算子优化
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="05-triton-compiler/">
+<span class="md-ellipsis">
+    Triton 与 AI 编译器
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    单机推理
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_4">
+<span class="md-nav__icon md-icon"></span>
+            单机推理
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="06-inference-basics/">
+<span class="md-ellipsis">
+    推理基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="07-engine-core/">
+<span class="md-ellipsis">
+    引擎与调度
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="08-quantization/">
+<span class="md-ellipsis">
+    量化
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="09-speculative/">
+<span class="md-ellipsis">
+    投机解码
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+<span class="md-ellipsis">
+    分布式
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_5">
+<span class="md-nav__icon md-icon"></span>
+            分布式
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="10-collectives/">
+<span class="md-ellipsis">
+    集合通信
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="11-training-parallel/">
+<span class="md-ellipsis">
+    训练并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="12-inference-parallel/">
+<span class="md-ellipsis">
+    推理并行与集群
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+<span class="md-ellipsis">
+    工程实践
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_6">
+<span class="md-nav__icon md-icon"></span>
+            工程实践
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="13-serving-ops/">
+<span class="md-ellipsis">
+    部署与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="14-engines/">
+<span class="md-ellipsis">
+    推理引擎
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="15-porting/">
+<span class="md-ellipsis">
+    芯模适配
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../RL/">
+<span class="md-ellipsis">
+    强化学习
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            强化学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/basic/">
+<span class="md-ellipsis">
+    基础概念
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_dp/">
+<span class="md-ellipsis">
+    基于动态规划的算法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_mc_td/">
+<span class="md-ellipsis">
+    蒙特卡洛和时序差分
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_sarsa_ql/">
+<span class="md-ellipsis">
+    SARSA和Q-learning
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_dqn/">
+<span class="md-ellipsis">
+    深度强化学习DQN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_policy/">
+<span class="md-ellipsis">
+    策略梯度方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_trpo_ppo/">
+<span class="md-ellipsis">
+    TRPO和PPO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_PPO_imple/">
+<span class="md-ellipsis">
+    PPO实现
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../RL/rl_rlhf/">
+<span class="md-ellipsis">
+    RLHF
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../CloudComputing/">
+<span class="md-ellipsis">
+    云计算技术及应用(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            云计算技术及应用(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/exam-guide/">
+<span class="md-ellipsis">
+    考点速查
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/01-cloud-overview/">
+<span class="md-ellipsis">
+    初识云计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/02-cloud-services/">
+<span class="md-ellipsis">
+    云计算与服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/03-service-models/">
+<span class="md-ellipsis">
+    代表性云服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/04-virtualization/">
+<span class="md-ellipsis">
+    虚拟化技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/05-virtualization-tools/">
+<span class="md-ellipsis">
+    虚拟化资源管理工具
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/06-cloud-storage/">
+<span class="md-ellipsis">
+    云存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/07-batch-computing/">
+<span class="md-ellipsis">
+    批量计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/08-stream-computing/">
+<span class="md-ellipsis">
+    流式计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/09-graph-computing/">
+<span class="md-ellipsis">
+    图计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/10-distributed-frameworks/">
+<span class="md-ellipsis">
+    分布式处理框架
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/11-control-strategies/">
+<span class="md-ellipsis">
+    控制策略与保障技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/12-serverless/">
+<span class="md-ellipsis">
+    Serverless
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/appendix-computing-practice/">
+<span class="md-ellipsis">
+    附录：计算模型练习
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../CloudComputing/k8s/">
+<span class="md-ellipsis">
+    Kubernetes 学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_6_16" id="__nav_6_16_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_16">
+<span class="md-nav__icon md-icon"></span>
+            Kubernetes 学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_2" id="__nav_6_16_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/01-architecture/">
+<span class="md-ellipsis">
+    架构与对象模型
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/02-pod/">
+<span class="md-ellipsis">
+    Pod 与容器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/03-workloads/">
+<span class="md-ellipsis">
+    工作负载
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_3" id="__nav_6_16_3_label" tabindex="0">
+<span class="md-ellipsis">
+    平台机制
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_3">
+<span class="md-nav__icon md-icon"></span>
+            平台机制
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/04-network/">
+<span class="md-ellipsis">
+    网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/05-config-storage/">
+<span class="md-ellipsis">
+    配置与存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/06-scheduling/">
+<span class="md-ellipsis">
+    调度与资源
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/07-extension/">
+<span class="md-ellipsis">
+    扩展机制
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_4" id="__nav_6_16_4_label" tabindex="0">
+<span class="md-ellipsis">
+    AI Infra 与实战
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_4">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra 与实战
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/08-gpu-ai-infra/">
+<span class="md-ellipsis">
+    GPU 与 AI 负载
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/09-operations/">
+<span class="md-ellipsis">
+    集群与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../CloudComputing/k8s/10-practice/">
+<span class="md-ellipsis">
+    动手实践
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-ai-infra">
+<span class="md-ellipsis">
+      1. AI Infra 到底在做什么
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2">
+<span class="md-ellipsis">
+      2. 技术栈分层
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3">
+<span class="md-ellipsis">
+      3. 十五篇导读
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4">
+<span class="md-ellipsis">
+      4. 三条阅读路线
+    </span>
+</a>
+<nav aria-label="4. 三条阅读路线" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      路线一：从零建立体系（推荐顺序读）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      路线二：按问题查（工具书用法）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      路线三：面试冲刺
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5">
+<span class="md-ellipsis">
+      5. 术语速查
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6">
+<span class="md-ellipsis">
+      6. 写法约定
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7">
+<span class="md-ellipsis">
+      7. 一次请求的完整路径
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8">
+<span class="md-ellipsis">
+      8. 学之前需要的东西
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      本篇小结
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="ai-infra-"><span>AI Infra -<span class="heti-spacing"> </span></span>总览<a class="headerlink" href="#ai-infra-" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
+<div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>2235<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z"></path></svg></span> <span>45<span class="heti-spacing"> </span></span>行代码 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>分钟</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Abstract</p>
+<p>资料来源：</p>
+<ul>
+<li>AI-Infra-Handbook：第<span><span class="heti-spacing"> </span>1</span>–<span>153<span class="heti-spacing"> </span></span>讲（从点积、<span>GPU<span class="heti-spacing"> </span></span>架构到推理引擎源码与异构硬件适配）</li>
+<li>AIInfraGuide：模块一至模块四（前置知识、算子与编译、训练、推理与部署）</li>
+</ul>
+<p>这是我从零学<span class="heti-skip"><span class="heti-spacing"> </span>AI Infra<span class="heti-spacing"> </span></span>的笔记。它同时当两样东西用：<strong>教程</strong>——按顺序读能建立完整的机制认识；<strong>工具书</strong>——遇到具体问题能按目录直接翻到对应章节，查公式、查参数、查代码。默认读者会<span class="heti-skip"><span class="heti-spacing"> </span>Python<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>基础，训练过小模型，但没写过<span><span class="heti-spacing"> </span>CUDA</span>、没部署过推理服务。</p>
+</div>
+<h2 id="1-ai-infra"><span>1. AI Infra<span class="heti-spacing"> </span></span>到底在做什么<a class="headerlink" href="#1-ai-infra" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>模型结构是算法的事，<span>AI Infra<span class="heti-spacing"> </span></span>解决的是另一个问题：<strong>怎么让这套计算在真实硬件上又快又省地跑起来</strong>。</p>
+<ul>
+<li>一个<span class="heti-skip"><span class="heti-spacing"> </span>8B<span class="heti-spacing"> </span></span>模型在<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>里 <code>model.generate()</code> 也能出结果，但一张<span class="heti-skip"><span class="heti-spacing"> </span>H100<span class="heti-spacing"> </span></span>只能服务一两个人，每百万<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>成本几美元</li>
+<li>换成<span><span class="heti-spacing"> </span>vLLM</span>、加上分页<span><span class="heti-spacing"> </span>KV Cache</span>、连续批处理、<span>FP8<span class="heti-spacing"> </span></span>权重，同一张卡能服务上百并发，成本降到几十分之一</li>
+<li>再往上，<span>70B<span class="heti-spacing"> </span></span>模型要切到<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>张卡上（张量并行<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，跨机要<span><span class="heti-spacing"> </span>All-Reduce</span>，集群要调度、要监控、要灰度</li>
+</ul>
+<p>这中间涉及的每一层——硬件、算子、编译器、显存管理、调度、分布式通信、部署运维——就是<span><span class="heti-spacing"> </span>AI Infra</span>。它的核心矛盾始终是同一个：</p>
+<div class="arithmatex">\[
+\text{算力} \gg \text{显存带宽} \gg \text{互联带宽}
+\]</div>
+<p><span>H100<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Tensor Core<span class="heti-spacing"> </span></span>每秒能算<span class="heti-skip"><span class="heti-spacing"> </span>989<span class="heti-spacing"> </span></span>万亿次，但显存每秒只送<span class="heti-skip"><span class="heti-spacing"> </span>3.35 TB<span class="heti-spacing"> </span></span>数据，机间网络更是只有每卡<span><span class="heti-spacing"> </span>50 GB/s</span>。<strong>大部分优化，本质上都是在<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>少搬数据<span><span class="heti-spacing"> </span>"</span></strong>：量化是少搬字节，<span>KV Cache<span class="heti-spacing"> </span></span>是少算一遍，批处理是把一次搬运摊给更多请求，算子融合是少落一次显存。</p>
+<h2 id="2"><span>2.<span class="heti-spacing"> </span></span>技术栈分层<a class="headerlink" href="#2" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>┌──────────────────────────────────────────────────────────┐
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>│ 应用层    ChatGPT 类产品、Agent、RAG、业务 API            │
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>│ 服务层    网关 / 路由 / 限流 / 鉴权 / 计量 / 灰度          │
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>│ 引擎层    vLLM、SGLang、TensorRT-LLM、LMDeploy            │
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>│           调度器、KV 块管理、连续批处理、PD 分离           │
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>│ 框架层    PyTorch、torch.compile、分布式训练（DDP/FSDP）   │
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>│ 算子层    cuBLAS、cuDNN、FlashAttention、Triton kernel     │
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>│ 编译层    NVCC、Triton、TVM、MLIR、图优化                  │
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>│ 通信层    NCCL、RCCL、HCCL；NVLink、InfiniBand、RoCE       │
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>│ 运行时    CUDA Runtime / Driver、ROCm、CANN、DTK           │
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>├──────────────────────────────────────────────────────────┤
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>│ 硬件层    GPU / NPU / DCU、HBM、SM、Tensor Core、互联       │
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>└──────────────────────────────────────────────────────────┘
+</code></pre></div>
+<p>越往下越接近硬件，越难改、越通用；越往上越贴近业务，越好改、收益越直接。实际工作里<span class="heti-skip"><span class="heti-spacing"> </span>80%<span class="heti-spacing"> </span></span>的性能问题出在<strong>显存和带宽</strong>，而不是算力不够。</p>
+<h2 id="3"><span>3.<span class="heti-spacing"> </span></span>十五篇导读<a class="headerlink" href="#3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>篇目</th>
+<th>一句话内容</th>
+<th>关键问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-prerequisites/">数学与数值基础</a></td>
+<td>形状、FLOPs、精度、<span>softmax<span class="heti-spacing"> </span></span>稳定性</td>
+<td>这个算子要算多少次？会不会溢出？</td>
+</tr>
+<tr>
+<td><a href="02-hardware/">硬件与性能模型</a></td>
+<td>SM/Tensor Core、存储层级、Roofline、互联</td>
+<td>卡算力还是卡带宽？</td>
+</tr>
+<tr>
+<td><a href="03-cuda/"><span>CUDA<span class="heti-spacing"> </span></span>编程</a></td>
+<td>线程层次、共享内存、合并访存、归约与<span><span class="heti-spacing"> </span>GEMM</span></td>
+<td><span>kernel<span class="heti-spacing"> </span></span>怎么写、怎么调？</td>
+</tr>
+<tr>
+<td><a href="04-kernels/">经典算子优化</a></td>
+<td>softmax、layernorm、GEMM、<span>attention<span class="heti-spacing"> </span></span>的优化套路</td>
+<td><span>FlashAttention<span class="heti-spacing"> </span></span>为什么快？</td>
+</tr>
+<tr>
+<td><a href="05-triton-compiler/"><span>Triton<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>编译器</a></td>
+<td><span>Triton<span class="heti-spacing"> </span></span>编程模型、autotune、图优化与算子融合</td>
+<td>不写<span class="heti-skip"><span class="heti-spacing"> </span>CUDA<span class="heti-spacing"> </span></span>能不能写出好<span><span class="heti-spacing"> </span>kernel</span>？</td>
+</tr>
+<tr>
+<td><a href="06-inference-basics/">推理基础</a></td>
+<td>prefill/decode、KV Cache、TTFT/TPOT、显存账本、成本</td>
+<td>一张卡能服务多少人？</td>
+</tr>
+<tr>
+<td><a href="07-engine-core/">引擎与调度</a></td>
+<td>分页<span><span class="heti-spacing"> </span>KV</span>、连续批处理、chunked prefill、前缀缓存、抢占</td>
+<td>引擎怎么把卡塞满？</td>
+</tr>
+<tr>
+<td><a href="08-quantization/">量化</a></td>
+<td>INT8/FP8/INT4、GPTQ/AWQ/SmoothQuant、<span>KV<span class="heti-spacing"> </span></span>量化</td>
+<td>精度掉多少、快多少？</td>
+</tr>
+<tr>
+<td><a href="09-speculative/">投机解码</a></td>
+<td><span>draft<span class="heti-spacing"> </span></span>模型、Medusa、EAGLE、n-gram、接受率</td>
+<td>怎么用小模型换大模型的速度？</td>
+</tr>
+<tr>
+<td><a href="10-collectives/">集合通信</a></td>
+<td>All-Reduce/All-Gather/All-to-All、环<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>树算法、NCCL</td>
+<td>多卡怎么同步、通信要多久？</td>
+</tr>
+<tr>
+<td><a href="11-training-parallel/">训练并行</a></td>
+<td>DP/TP/PP/EP/SP、ZeRO、FSDP、显存账本</td>
+<td>大模型怎么切到多卡上训？</td>
+</tr>
+<tr>
+<td><a href="12-inference-parallel/">推理并行与集群</a></td>
+<td>推理侧<span><span class="heti-spacing"> </span>TP/PP/EP</span>、<span>PD<span class="heti-spacing"> </span></span>分离、<span>KV<span class="heti-spacing"> </span></span>分层存储、容量规划</td>
+<td>一个集群怎么撑住线上流量？</td>
+</tr>
+<tr>
+<td><a href="13-serving-ops/">部署与运维</a></td>
+<td>上线流程、冷启动、流式、监控、扩缩容、压测</td>
+<td>服务怎么上线、怎么排障？</td>
+</tr>
+<tr>
+<td><a href="14-engines/">推理引擎</a></td>
+<td><span>mini<span class="heti-spacing"> </span></span>引擎演化、nano-vllm、<span>vLLM/SGLang<span class="heti-spacing"> </span></span>架构、选型</td>
+<td>引擎内部到底怎么跑？</td>
+</tr>
+<tr>
+<td><a href="15-porting/">芯模适配</a></td>
+<td>软件栈分层、<span>HIP<span class="heti-spacing"> </span></span>迁移、算子补齐、精度对齐</td>
+<td>模型怎么跑到国产卡上？</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4"><span>4.<span class="heti-spacing"> </span></span>三条阅读路线<a class="headerlink" href="#4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="_1">路线一：从零建立体系（推荐顺序读）<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>01 数学与数值
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>   └─&gt; 02 硬件与性能模型  ←── 全系列的地基，后面的估算都靠它
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>         ├─&gt; 03 CUDA 编程 ──&gt; 04 经典算子 ──&gt; 05 Triton 与编译器
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>         └─&gt; 06 推理基础 ──&gt; 07 引擎与调度 ──&gt; 08 量化 ──&gt; 09 投机解码
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>                                └─&gt; 14 推理引擎（回头看源码）
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>         └─&gt; 10 集合通信 ──&gt; 11 训练并行
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>                                └─&gt; 12 推理并行与集群 ──&gt; 13 部署与运维
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a>                                                              └─&gt; 15 芯模适配
+</code></pre></div>
+<ul>
+<li>只想搞懂<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>为什么慢<span><span class="heti-spacing"> </span>"</span>：01 → 02 → 06，三篇就够</li>
+<li>想做推理优化：02 → 06 → 07 → 08 → 12</li>
+<li>想做训练：02 → 10 → 11</li>
+<li>想读引擎源码：06 → 07 → 14</li>
+<li>想去芯片<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>适配方向：02 → 03 → 05 → 15</li>
+</ul>
+<h3 id="_2">路线二：按问题查（工具书用法）<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>我遇到的问题</th>
+<th>翻哪篇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这个<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>该优化算力还是带宽</td>
+<td><a href="02-hardware/"><span>02<span class="heti-spacing"> </span></span></a>的<span class="heti-skip"><span class="heti-spacing"> </span>Roofline<span class="heti-spacing"> </span></span>与算术强度</td>
+</tr>
+<tr>
+<td>显存放不下<span><span class="heti-spacing"> </span>/ OOM</span></td>
+<td><a href="06-inference-basics/"><span>06<span class="heti-spacing"> </span></span></a>显存账本、<a href="11-training-parallel/"><span>11<span class="heti-spacing"> </span></span></a>训练显存账本</td>
+</tr>
+<tr>
+<td>首<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>太慢</td>
+<td><a href="06-inference-basics/"><span>06<span class="heti-spacing"> </span></span></a><span>TTFT<span class="heti-spacing"> </span></span>拆解、<a href="07-engine-core/">07</a> chunked prefill</td>
+</tr>
+<tr>
+<td>吞吐上不去、<span>GPU<span class="heti-spacing"> </span></span>利用率低</td>
+<td><a href="07-engine-core/"><span>07<span class="heti-spacing"> </span></span></a>批处理与抢占、<a href="13-serving-ops/"><span>13<span class="heti-spacing"> </span></span></a>压测</td>
+</tr>
+<tr>
+<td>想省钱</td>
+<td><a href="08-quantization/"><span>08<span class="heti-spacing"> </span></span></a>量化、<a href="12-inference-parallel/"><span>12<span class="heti-spacing"> </span></span></a>容量规划与成本</td>
+</tr>
+<tr>
+<td>多卡训练报<span class="heti-skip"><span class="heti-spacing"> </span>NCCL<span class="heti-spacing"> </span></span>错</td>
+<td><a href="10-collectives/"><span>10<span class="heti-spacing"> </span></span></a>通信原语与拓扑</td>
+</tr>
+<tr>
+<td>长上下文吃显存</td>
+<td><a href="06-inference-basics/"><span>06<span class="heti-spacing"> </span></span></a><span>KV<span class="heti-spacing"> </span></span>公式、<a href="12-inference-parallel/"><span>12<span class="heti-spacing"> </span></span></a><span>KV<span class="heti-spacing"> </span></span>分层存储</td>
+</tr>
+<tr>
+<td>模型要上国产卡</td>
+<td><a href="15-porting/">15</a></td>
+</tr>
+<tr>
+<td>服务要怎么监控、怎么扩容</td>
+<td><a href="13-serving-ops/">13</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">路线三：面试冲刺<a class="headerlink" href="#_3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>高频主题</th>
+<th>必须能讲清的三件事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推理两阶段</td>
+<td><span>prefill<span class="heti-spacing"> </span></span>卡算力、<span>decode<span class="heti-spacing"> </span></span>卡带宽、为什么<span class="heti-skip"><span class="heti-spacing"> </span>decode<span class="heti-spacing"> </span></span>利用率低</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>显存公式、<span>GQA<span class="heti-spacing"> </span></span>为什么省、分页解决什么</td>
+</tr>
+<tr>
+<td>PagedAttention</td>
+<td>逻辑块到物理块的映射、碎片从哪来</td>
+</tr>
+<tr>
+<td>连续批处理</td>
+<td>和静态批处理的区别、<span>chunked prefill<span class="heti-spacing"> </span></span>解决什么</td>
+</tr>
+<tr>
+<td>量化</td>
+<td><span>weight-only<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>W8A8<span class="heti-spacing"> </span></span>的区别、谁省带宽谁省算力</td>
+</tr>
+<tr>
+<td>投机解码</td>
+<td>为什么能保持分布不变、接受率决定加速比</td>
+</tr>
+<tr>
+<td>并行策略</td>
+<td><span>DP/TP/PP/EP<span class="heti-spacing"> </span></span>各切什么、通信量量级、训练和推理的取舍差异</td>
+</tr>
+<tr>
+<td>集合通信</td>
+<td><span>Ring All-Reduce<span class="heti-spacing"> </span></span>的两个阶段、为什么是<span><span class="heti-spacing"> </span>2(N-1)/N</span></td>
+</tr>
+<tr>
+<td><span>PD<span class="heti-spacing"> </span></span>分离</td>
+<td>混部时互相干扰的机制、<span>KV<span class="heti-spacing"> </span></span>怎么传</td>
+</tr>
+<tr>
+<td>显存账本</td>
+<td>权重<span class="heti-skip"><span class="heti-spacing"> </span>+ KV +<span class="heti-spacing"> </span></span>激活<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>其他，怎么估一张卡能放多少并发</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5"><span>5.<span class="heti-spacing"> </span></span>术语速查<a class="headerlink" href="#5" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT</td>
+<td>Time To First Token</td>
+<td>首<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>延迟，由排队<span class="heti-skip"><span class="heti-spacing"> </span>+ prefill<span class="heti-spacing"> </span></span>决定</td>
+</tr>
+<tr>
+<td>TPOT</td>
+<td>Time Per Output Token</td>
+<td>后续每个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>的间隔，由<span class="heti-skip"><span class="heti-spacing"> </span>decode<span class="heti-spacing"> </span></span>一步决定</td>
+</tr>
+<tr>
+<td>ITL</td>
+<td>Inter-Token Latency</td>
+<td>与<span class="heti-skip"><span class="heti-spacing"> </span>TPOT<span class="heti-spacing"> </span></span>基本同义</td>
+</tr>
+<tr>
+<td>goodput</td>
+<td>—</td>
+<td>满足<span class="heti-skip"><span class="heti-spacing"> </span>SLO<span class="heti-spacing"> </span></span>的那部分吞吐</td>
+</tr>
+<tr>
+<td>SLO</td>
+<td>Service Level Objective</td>
+<td>服务等级目标，如<span><span class="heti-spacing"> </span>P99 TTFT &lt; 500 ms</span></td>
+</tr>
+<tr>
+<td>FLOPs</td>
+<td>Floating Point Operations</td>
+<td>浮点运算次数；规格表上的<span class="heti-skip"><span class="heti-spacing"> </span>TFLOPS<span class="heti-spacing"> </span></span>是每秒次数</td>
+</tr>
+<tr>
+<td>MFU</td>
+<td>Model FLOPs Utilization</td>
+<td>实际算力<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>峰值算力</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>High Bandwidth Memory</td>
+<td>显卡上的显存</td>
+</tr>
+<tr>
+<td>SM</td>
+<td>Streaming Multiprocessor</td>
+<td><span>GPU<span class="heti-spacing"> </span></span>的基本计算单元</td>
+</tr>
+<tr>
+<td>GQA</td>
+<td>Grouped-Query Attention</td>
+<td>多个查询头共享一组<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>头，省<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>显存</td>
+</tr>
+<tr>
+<td>MLA</td>
+<td>Multi-head Latent Attention</td>
+<td>把<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>压成低秩隐向量，<span>DeepSeek<span class="heti-spacing"> </span></span>用</td>
+</tr>
+<tr>
+<td>TP / PP / DP / EP</td>
+<td>Tensor / Pipeline / Data / Expert Parallel</td>
+<td>四种并行切分方式</td>
+</tr>
+<tr>
+<td>MoE</td>
+<td>Mixture of Experts</td>
+<td>稀疏激活的专家网络</td>
+</tr>
+<tr>
+<td><span>PD<span class="heti-spacing"> </span></span>分离</td>
+<td>Prefill-Decode Disaggregation</td>
+<td>两个阶段拆到不同实例上跑</td>
+</tr>
+<tr>
+<td>CUDA Graph</td>
+<td>—</td>
+<td>把一串<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>录制成图，回放时省掉发射开销</td>
+</tr>
+<tr>
+<td>NCCL</td>
+<td>NVIDIA Collective Communications Library</td>
+<td>多卡集合通信库</td>
+</tr>
+<tr>
+<td>RDMA</td>
+<td>Remote Direct Memory Access</td>
+<td>网卡直接读写远端内存，不惊动对方<span><span class="heti-spacing"> </span>CPU</span></td>
+</tr>
+<tr>
+<td>SLO / HPA</td>
+<td>— / Horizontal Pod Autoscaler</td>
+<td>服务目标<span class="heti-skip"><span class="heti-spacing"> </span>/ K8s<span class="heti-spacing"> </span></span>水平扩容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6"><span>6.<span class="heti-spacing"> </span></span>写法约定<a class="headerlink" href="#6" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<ul>
+<li><strong>数字有出处</strong>：硬件规格、性能数字来自两份教程或公开规格表，自己估算的会标注<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>示意<span><span class="heti-spacing"> </span>"</span>。</li>
+<li><strong><span>GB<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>GiB</span></strong>：显卡标称容量是十进制（<span>80 GB = <span class="arithmatex">\(80\times10^9\)</span><span class="heti-spacing"> </span></span>字节 ≈ 74.5 GiB<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，引擎日志多用二进制。算显存账前先统一单位，差<span><span class="heti-spacing"> </span>7%</span>。</li>
+<li><strong>带宽与算力</strong>：网络习惯用比特（400 Gb/s = 50 GB/s<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，显存用字节。<span>TFLOPS<span class="heti-spacing"> </span></span>一律指稠密算力，不含<span class="heti-skip"><span class="heti-spacing"> </span>2:4<span class="heti-spacing"> </span></span>稀疏。</li>
+<li><strong>公式只用得上加减乘除</strong>：推导尽量给出算式而不是结论，方便代自己的数复算。</li>
+<li><strong>每篇结构固定</strong><heti-adjacent class="heti-adjacent-half">：</heti-adjacent><code>Abstract</code>（出处与定位）→ 机制 → 算例与代码 → 小结表 → Q&amp;A。可以先读小结和<span class="heti-skip"><span class="heti-spacing"> </span>Q&amp;A<span class="heti-spacing"> </span></span>判断这篇要不要细看。</li>
+<li><strong>不重复已有笔记</strong>：<span>Transformer<span class="heti-spacing"> </span></span>结构见 <a href="../DL2LLM/MiniMind/Attention/">注意力机制</a>、<a href="../DL2LLM/MiniMind/KV-Cache/">KV-Cache</a>、<a href="../DL2LLM/MiniMind/MoE/">MoE</a>；<span>PyTorch<span class="heti-spacing"> </span></span>用法见<a href="../DL2LLM/PytorchDocs1/"><span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>概述</a>；<span>Python<span class="heti-spacing"> </span></span>工程化见 <a href="../Basis/python-advanced/">工程化与性能</a>；<span>C++<span class="heti-spacing"> </span></span>与构建见 <a href="../Basis/cpp/">内存管理与构建</a>；<span>K8s<span class="heti-spacing"> </span></span>部署见<a href="../CloudComputing/k8s/"><span class="heti-skip"><span class="heti-spacing"> </span>K8s<span class="heti-spacing"> </span></span>学习</a>。</li>
+</ul>
+<h2 id="7"><span>7.<span class="heti-spacing"> </span></span>一次请求的完整路径<a class="headerlink" href="#7" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>把后面的所有内容串起来，一次推理请求会经过这些环节，每一环都有专门的优化手段：</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>用户请求
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  │  ① 网关：鉴权、限流、路由到有前缀缓存的实例          → 13 篇
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  ▼
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>Tokenizer（CPU，几毫秒）
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>  │  ② 入队：调度器按优先级与显存余量排序                → 07 篇
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>  ▼
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>Prefill：整段提示跑一遍，卡算力                        → 06、04 篇
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>  │  ③ 写 KV Cache 到分页块，可能命中前缀缓存             → 07 篇
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>  ▼
+<a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>Decode 循环：每步 1 个 token，卡带宽                    → 02、06 篇
+<a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>  │  ④ 连续批处理把新请求塞进当前批次；满了就抢占          → 07 篇
+<a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>  │  ⑤ 每层 TP 的 All-Reduce / MoE 的 All-to-All          → 10、12 篇
+<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>  ▼
+<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>采样（top-p / 温度），流式回传（SSE）                   → 06、13 篇
+<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>  │
+<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>  ▼
+<a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>请求结束，KV 块释放（或写入二级缓存）                   → 12 篇
+</code></pre></div>
+<p>全程伴随：<span>GPU<span class="heti-spacing"> </span></span>指标与请求指标上报（<span>13<span class="heti-spacing"> </span></span>篇<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、可能的量化计算（<span>08<span class="heti-spacing"> </span></span>篇<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、投机解码加速（<span>09<span class="heti-spacing"> </span></span>篇<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<h2 id="8"><span>8.<span class="heti-spacing"> </span></span>学之前需要的东西<a class="headerlink" href="#8" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>需要</th>
+<th>到什么程度</th>
+<th>缺了去哪补</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>能读懂类、装饰器、多进程</td>
+<td><a href="../Basis/jichu/"><span>Python<span class="heti-spacing"> </span></span>学习</a></td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>会写 <code>nn.Module</code>、跑通训练循环</td>
+<td><a href="../DL2LLM/PytorchDocs1/"><span>PyTorch<span class="heti-spacing"> </span></span>学习</a></td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>知道<span><span class="heti-spacing"> </span>attention</span>、FFN、残差怎么连</td>
+<td><a href="../DL2LLM/MiniMind/Attention/"><span>LLM<span class="heti-spacing"> </span></span>学习</a></td>
+</tr>
+<tr>
+<td><span>Linux<span class="heti-spacing"> </span></span>命令</td>
+<td><code>nvidia-smi</code>、<code>ps</code>、<code>grep</code>、看日志</td>
+<td>边用边查</td>
+</tr>
+<tr>
+<td>概率与线代</td>
+<td>知道矩阵乘、softmax、期望</td>
+<td><a href="01-prerequisites/">数学与数值基础</a></td>
+</tr>
+</tbody>
+</table>
+<p>不需要提前会<span><span class="heti-spacing"> </span>CUDA</span>、不需要买卡——所有算例都可以手算或用公式复现，代码块主要是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>看得懂、改得动<span><span class="heti-spacing"> </span>"</span>，不是<span class="heti-skip"><span class="heti-spacing"> </span>"<span class="heti-spacing"> </span></span>必须跑通<span><span class="heti-spacing"> </span>"</span>。</p>
+<h2 id="_4">本篇小结<a class="headerlink" href="#_4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span>AI Infra<span class="heti-spacing"> </span></span>解决什么</td>
+<td>让模型计算在真实硬件上又快又省，核心是少搬数据</td>
+</tr>
+<tr>
+<td>最重要的地基</td>
+<td>硬件与性能模型：算力、带宽、互联三者的数量级关系</td>
+</tr>
+<tr>
+<td>怎么读</td>
+<td>原理线顺序读；工具书按问题查表；面试看高频主题表</td>
+</tr>
+<tr>
+<td>判断优化方向</td>
+<td>先算算术强度，看卡算力还是卡带宽</td>
+</tr>
+<tr>
+<td>本篇之后</td>
+<td>从 <a href="01-prerequisites/">数学与数值基础</a> 开始，或直接跳到关心的问题</td>
+</tr>
+</tbody>
+</table>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="最后更新">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月13日 12:12:06 CST">2026年12月13日 12:12:06</span>
+</span>
+</aside>
+<!-- Giscus -->
+<h2 id="__comments">评论</h2>
+<!-- 这里改成你的Giscus代码 -->
+<script async="" crossorigin="anonymous" data-category="General" data-category-id="DIC_kwDOQ48d-s4C05yJ" data-emit-metadata="0" data-input-position="bottom" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="fishedCat/fishedCat.github.io" data-repo-id="R_kgDOQ48d-g" data-strict="0" data-theme="light" src="https://giscus.app/client.js">
+</script>
+<!-- Reload on palette change -->
+<script>
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object")
+        if (palette.color.scheme === "slate") {
+            var giscus = document.querySelector("script[src*=giscus]")
+            giscus.setAttribute("data-theme", "dark")
+        }
+
+    /* Register event handlers after documented loaded */
+    document.addEventListener("DOMContentLoaded", function () {
+        var ref = document.querySelector("[data-md-component=palette]")
+        ref.addEventListener("change", function () {
+            var palette = __md_get("__palette")
+            if (palette && typeof palette.color === "object") {
+                var theme = palette.color.scheme === "slate" ? "dark" : "light"
+
+                /* Instruct Giscus to change theme */
+                var frame = document.querySelector(".giscus-frame")
+                frame.contentWindow.postMessage(
+                    { giscus: { setConfig: { theme } } },
+                    "https://giscus.app"
+                )
+            }
+        })
+    })
+</script>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 <a href="https://github.com/fishedCat" rel="noopener" target="_blank">fishedCat</a>
+</div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/fishedCat/" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "..", "features": ["content.code.annotate", "navigation.tracking", "navigation.tabs", "navigation.indexes", "navigation.top"], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.f55a23d4.min.js"></script>
+<script src="../js/baidu-tongji.js"></script>
+<script src="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+<script src="../js/katex.js"></script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="../js/mathjax.js"></script>
+</body>
+</html>

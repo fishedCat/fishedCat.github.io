@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d6e63"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="498" rx="12" fill="#fdf9f5" stroke="#e0cfc3"/>
+  <text x="30" y="38" font-size="20" fill="#5d4037">Pod 内部结构</text>
+
+  <rect x="40" y="60" width="860" height="310" rx="10" fill="#f7f3ee" stroke="#c9a58e" stroke-dasharray="5 4"/>
+  <text x="60" y="85" font-size="13" font-weight="bold" fill="#8a5a3b">工作节点 Node</text>
+
+  <rect x="100" y="105" width="520" height="225" rx="10" fill="#fff7f0" stroke="#d7b8a3"/>
+  <text x="120" y="130" font-size="13" font-weight="bold" fill="#8a5a3b">Pod（最小调度单元，共享网络命名空间）</text>
+
+  <rect x="125" y="150" width="145" height="80" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="197" y="176" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">pause 容器</text>
+  <text x="197" y="197" font-size="11" fill="#6d5a50" text-anchor="middle">持有 netns</text>
+  <text x="197" y="215" font-size="11" fill="#6d5a50" text-anchor="middle">Pod IP 属于它</text>
+
+  <rect x="295" y="150" width="145" height="80" rx="8" fill="#eef5ef" stroke="#7aa189"/>
+  <text x="367" y="176" font-size="12.5" font-weight="bold" fill="#2e6b4f" text-anchor="middle">业务容器</text>
+  <text x="367" y="197" font-size="11" fill="#3f6b55" text-anchor="middle">app:8080</text>
+  <text x="367" y="215" font-size="11" fill="#3f6b55" text-anchor="middle">通过 CRI 启动</text>
+
+  <rect x="465" y="150" width="130" height="80" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="530" y="176" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">sidecar</text>
+  <text x="530" y="197" font-size="11" fill="#6d5a50" text-anchor="middle">initContainer +</text>
+  <text x="530" y="215" font-size="11" fill="#6d5a50" text-anchor="middle">restartPolicy: Always</text>
+
+  <rect x="125" y="250" width="470" height="44" rx="8" fill="#f3e9e2" stroke="#c9a58e"/>
+  <text x="360" y="277" font-size="11.5" fill="#6d5a50" text-anchor="middle">共享 IP / 端口空间 / localhost / Volume</text>
+
+  <rect x="680" y="110" width="190" height="85" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="775" y="136" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">Volume</text>
+  <text x="775" y="157" font-size="11" fill="#6d5a50" text-anchor="middle">emptyDir / ConfigMap</text>
+  <text x="775" y="176" font-size="11" fill="#6d5a50" text-anchor="middle">Secret / PVC</text>
+
+  <line x1="676" y1="165" x2="626" y2="195" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="680" y="230" width="190" height="60" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="775" y="255" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kubelet</text>
+  <text x="775" y="275" font-size="11" fill="#6d5a50" text-anchor="middle">调 CRI / CNI / CSI</text>
+
+  <line x1="676" y1="260" x2="624" y2="260" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="60" y="408" font-size="12.5" fill="#6d5a50">· 同 Pod 内容器共享 IP，不能监听同一端口；不同 Pod 之间不要依赖 Pod IP</text>
+  <text x="60" y="434" font-size="12.5" fill="#6d5a50">· init 容器按顺序执行，全部成功后才启动主容器；原生 sidecar 随主容器生灭（1.33+）</text>
+  <text x="60" y="460" font-size="12.5" fill="#6d5a50">· Pod 被重建后 IP 会变，稳定访问要靠 Service</text>
+</svg>

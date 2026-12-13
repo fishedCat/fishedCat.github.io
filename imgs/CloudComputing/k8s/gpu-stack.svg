@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="550" viewBox="0 0 940 550" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d6e63"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="548" rx="12" fill="#fdf9f5" stroke="#e0cfc3"/>
+  <text x="30" y="38" font-size="20" fill="#5d4037">GPU 在 Kubernetes 中的技术栈</text>
+
+  <rect x="180" y="70" width="520" height="45" rx="8" fill="#eef5ef" stroke="#7aa189"/>
+  <text x="440" y="97" font-size="12.5" font-weight="bold" fill="#2e6b4f" text-anchor="middle">Pod 容器：nvidia-smi 可见 · CUDA 可用</text>
+
+  <rect x="180" y="140" width="520" height="45" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="440" y="167" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">调度器（nvidia.com/gpu）+ kubelet（Allocate）</text>
+
+  <rect x="180" y="210" width="520" height="45" rx="8" fill="#f3e9e2" stroke="#8d6e63"/>
+  <text x="440" y="237" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">Device Plugin / DRA 驱动：注册设备、分配设备</text>
+
+  <rect x="180" y="280" width="520" height="45" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="440" y="307" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">NVIDIA Container Toolkit：容器运行时 Hook</text>
+
+  <rect x="180" y="350" width="520" height="45" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="440" y="377" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">NVIDIA Driver：宿主机驱动与设备节点 /dev/nvidia*</text>
+
+  <rect x="180" y="420" width="520" height="45" rx="8" fill="#f7f3ee" stroke="#c9a58e"/>
+  <text x="440" y="447" font-size="12.5" font-weight="bold" fill="#5d4037" text-anchor="middle">GPU 硬件：HBM · NVLink / NVSwitch · PCIe · NUMA</text>
+
+  <line x1="440" y1="416" x2="440" y2="400" stroke="#8d6e63" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="440" y1="346" x2="440" y2="330" stroke="#8d6e63" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="440" y1="276" x2="440" y2="260" stroke="#8d6e63" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="440" y1="206" x2="440" y2="190" stroke="#8d6e63" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="440" y1="136" x2="440" y2="120" stroke="#8d6e63" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <path d="M 714 210 L 736 210 L 736 465 L 714 465" fill="none" stroke="#a3563a" stroke-width="1.6"/>
+  <text x="752" y="240" font-size="12" font-weight="bold" fill="#a3563a">GPU Operator</text>
+  <text x="752" y="264" font-size="10.5" fill="#8a5a3b">统一托管：</text>
+  <text x="752" y="286" font-size="10.5" fill="#8a5a3b">驱动 / 工具链</text>
+  <text x="752" y="308" font-size="10.5" fill="#8a5a3b">Device Plugin</text>
+  <text x="752" y="330" font-size="10.5" fill="#8a5a3b">GFD / DCGM</text>
+  <text x="752" y="352" font-size="10.5" fill="#8a5a3b">MIG Manager</text>
+  <text x="752" y="374" font-size="10.5" fill="#8a5a3b">NFD / 节点标签</text>
+
+  <text x="30" y="502" font-size="12.5" fill="#6d5a50">· Pod 只声明 nvidia.com/gpu: 1，具体的设备挂载由 kubelet 与 Device Plugin 完成</text>
+  <text x="30" y="528" font-size="12.5" fill="#6d5a50">· DRA 让设备可以按属性（型号、显存、拓扑）申请，而不是只按个数申请</text>
+</svg>

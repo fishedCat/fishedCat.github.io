@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d6e63"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="448" rx="12" fill="#fdf9f5" stroke="#e0cfc3"/>
+  <text x="30" y="38" font-size="20" fill="#5d4037">调度流程：Filter → Score → Bind</text>
+
+  <rect x="30" y="90" width="160" height="80" rx="8" fill="#fff7f0" stroke="#8d6e63"/>
+  <text x="110" y="118" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">未调度的 Pod</text>
+  <text x="110" y="139" font-size="11" fill="#6d5a50" text-anchor="middle">nodeName 为空</text>
+  <text x="110" y="157" font-size="11" fill="#6d5a50" text-anchor="middle">进入调度队列</text>
+
+  <rect x="240" y="90" width="170" height="80" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="325" y="118" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">Filter 过滤</text>
+  <text x="325" y="139" font-size="11" fill="#6d5a50" text-anchor="middle">资源 / 污点 / 亲和</text>
+  <text x="325" y="157" font-size="11" fill="#6d5a50" text-anchor="middle">端口 / 卷拓扑</text>
+
+  <rect x="460" y="90" width="170" height="80" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="545" y="118" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">Score 打分</text>
+  <text x="545" y="139" font-size="11" fill="#6d5a50" text-anchor="middle">资源均衡 / 镜像本地</text>
+  <text x="545" y="157" font-size="11" fill="#6d5a50" text-anchor="middle">拓扑分布 / 亲和权重</text>
+
+  <rect x="680" y="90" width="170" height="80" rx="8" fill="#eef5ef" stroke="#7aa189"/>
+  <text x="765" y="118" font-size="12.5" font-weight="bold" fill="#2e6b4f" text-anchor="middle">Bind 绑定</text>
+  <text x="765" y="139" font-size="11" fill="#3f6b55" text-anchor="middle">写入 spec.nodeName</text>
+  <text x="765" y="157" font-size="11" fill="#3f6b55" text-anchor="middle">由 kubelet 接管</text>
+
+  <line x1="194" y1="130" x2="236" y2="130" stroke="#8d6e63" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="414" y1="130" x2="456" y2="130" stroke="#8d6e63" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="634" y1="130" x2="676" y2="130" stroke="#8d6e63" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="240" y="240" width="170" height="95" rx="8" fill="#f3e9e2" stroke="#c9a58e"/>
+  <text x="325" y="265" font-size="11.5" font-weight="bold" fill="#8a5a3b" text-anchor="middle">被排除的节点</text>
+  <text x="325" y="287" font-size="10.5" fill="#6d5a50" text-anchor="middle">CPU/GPU 不足</text>
+  <text x="325" y="306" font-size="10.5" fill="#6d5a50" text-anchor="middle">污点不容忍</text>
+  <text x="325" y="325" font-size="10.5" fill="#6d5a50" text-anchor="middle">标签 / 反亲和冲突</text>
+
+  <rect x="460" y="240" width="170" height="95" rx="8" fill="#f3e9e2" stroke="#c9a58e"/>
+  <text x="545" y="265" font-size="11.5" font-weight="bold" fill="#8a5a3b" text-anchor="middle">候选节点排序</text>
+  <text x="545" y="287" font-size="10.5" fill="#6d5a50" text-anchor="middle">得分最高者胜出</text>
+  <text x="545" y="306" font-size="10.5" fill="#6d5a50" text-anchor="middle">多个插件加权求和</text>
+  <text x="545" y="325" font-size="10.5" fill="#6d5a50" text-anchor="middle">无节点则触发抢占</text>
+
+  <rect x="680" y="240" width="170" height="95" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="765" y="265" font-size="11.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kubelet 启动</text>
+  <text x="765" y="287" font-size="10.5" fill="#6d5a50" text-anchor="middle">CRI 拉镜像起容器</text>
+  <text x="765" y="306" font-size="10.5" fill="#6d5a50" text-anchor="middle">CNI 配网络</text>
+  <text x="765" y="325" font-size="10.5" fill="#6d5a50" text-anchor="middle">CSI 挂存储</text>
+
+  <line x1="325" y1="174" x2="325" y2="236" stroke="#c9a58e" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <line x1="545" y1="174" x2="545" y2="236" stroke="#c9a58e" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <line x1="765" y1="174" x2="765" y2="236" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="30" y="380" font-size="12.5" fill="#6d5a50">· 调度只看 requests，不看实际使用率；节点数据来自缓存，启动时资源可能已被别人占走</text>
+  <text x="30" y="406" font-size="12.5" fill="#6d5a50">· GPU 是整数扩展资源，requests 必须等于 limits，不能超卖；多机训练还需要 gang 调度</text>
+  <text x="30" y="432" font-size="12.5" fill="#6d5a50">· 没有节点满足条件时，PostFilter 阶段按优先级尝试驱逐低优先级 Pod（抢占）</text>
+</svg>

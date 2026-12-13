@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d6e63"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="518" rx="12" fill="#fdf9f5" stroke="#e0cfc3"/>
+  <text x="30" y="38" font-size="20" fill="#5d4037">Kubernetes 集群架构</text>
+
+  <rect x="20" y="60" width="150" height="56" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="95" y="84" font-size="13" font-weight="bold" fill="#4e342e" text-anchor="middle">kubectl / CI</text>
+  <text x="95" y="103" font-size="11.5" fill="#6d5a50" text-anchor="middle">提交 YAML</text>
+
+  <line x1="174" y1="88" x2="196" y2="88" stroke="#8d6e63" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="60" width="360" height="330" rx="10" fill="#fff7f0" stroke="#d7b8a3" stroke-dasharray="5 4"/>
+  <text x="220" y="85" font-size="13" font-weight="bold" fill="#8a5a3b">控制面 Control Plane</text>
+
+  <rect x="220" y="100" width="150" height="60" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="295" y="124" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kube-apiserver</text>
+  <text x="295" y="144" font-size="11" fill="#6d5a50" text-anchor="middle">唯一入口 · 认证/授权/准入</text>
+
+  <rect x="390" y="100" width="150" height="60" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="465" y="124" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">etcd</text>
+  <text x="465" y="144" font-size="11" fill="#6d5a50" text-anchor="middle">唯一数据源 · 需备份</text>
+
+  <line x1="370" y1="130" x2="386" y2="130" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="190" width="150" height="55" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="295" y="212" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kube-scheduler</text>
+  <text x="295" y="231" font-size="11" fill="#6d5a50" text-anchor="middle">只写 nodeName</text>
+
+  <rect x="390" y="190" width="150" height="55" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="465" y="211" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">controller-manager</text>
+  <text x="465" y="230" font-size="11" fill="#6d5a50" text-anchor="middle">副本/节点/端点/Job</text>
+
+  <rect x="220" y="270" width="320" height="45" rx="8" fill="#f3e9e2" stroke="#c9a58e"/>
+  <text x="380" y="298" font-size="11.5" fill="#6d5a50" text-anchor="middle">cloud-controller-manager（对接云厂商，可选）</text>
+
+  <rect x="610" y="60" width="310" height="330" rx="10" fill="#f7f3ee" stroke="#c9a58e" stroke-dasharray="5 4"/>
+  <text x="630" y="85" font-size="13" font-weight="bold" fill="#8a5a3b">工作节点 Node</text>
+
+  <rect x="630" y="100" width="130" height="60" rx="8" fill="#ffffff" stroke="#8d6e63"/>
+  <text x="695" y="124" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kubelet</text>
+  <text x="695" y="144" font-size="11" fill="#6d5a50" text-anchor="middle">管理本节点 Pod</text>
+
+  <rect x="780" y="100" width="120" height="60" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="840" y="124" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">kube-proxy</text>
+  <text x="840" y="144" font-size="11" fill="#6d5a50" text-anchor="middle">Service 转发</text>
+
+  <rect x="630" y="190" width="130" height="55" rx="8" fill="#ffffff" stroke="#a1887f"/>
+  <text x="695" y="212" font-size="12.5" font-weight="bold" fill="#4e342e" text-anchor="middle">containerd</text>
+  <text x="695" y="231" font-size="11" fill="#6d5a50" text-anchor="middle">CRI 运行时</text>
+
+  <rect x="780" y="190" width="120" height="120" rx="8" fill="#eef5ef" stroke="#7aa189"/>
+  <text x="840" y="216" font-size="12.5" font-weight="bold" fill="#2e6b4f" text-anchor="middle">Pod</text>
+  <text x="840" y="238" font-size="11" fill="#3f6b55" text-anchor="middle">容器 + 卷</text>
+  <text x="840" y="258" font-size="11" fill="#3f6b55" text-anchor="middle">共享网络命名空间</text>
+
+  <line x1="370" y1="130" x2="626" y2="130" stroke="#8d6e63" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="575" y="122" font-size="10.5" fill="#8a5a3b" text-anchor="middle">watch</text>
+
+  <line x1="695" y1="160" x2="695" y2="186" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="760" y1="217" x2="776" y2="217" stroke="#8d6e63" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="630" y="340" font-size="11" fill="#6d5a50">节点插件：CNI · CSI · Device Plugin / DRA</text>
+  <text x="630" y="362" font-size="11" fill="#6d5a50">GPU 节点额外运行 Device Plugin 与 DCGM</text>
+
+  <text x="30" y="404" font-size="12.5" fill="#6d5a50">· kubelet watch 分配给本节点的 Pod，并持续把容器状态写回 API Server</text>
+  <text x="30" y="430" font-size="12.5" fill="#6d5a50">· 所有组件只与 API Server 交互，etcd 只由 API Server 直接读写</text>
+  <text x="30" y="456" font-size="12.5" fill="#6d5a50">· Scheduler 只决定“去哪”，kubelet 才真正拉镜像、起容器</text>
+  <text x="30" y="482" font-size="12.5" fill="#6d5a50">· 运行时用 CRI，网络用 CNI，存储用 CSI，设备用 Device Plugin / DRA</text>
+</svg>

@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="摸鱼喵的博客" name="description"/>
+<link href="https://fishedCat.github.io/Infra/04-kernels/" rel="canonical"/>
+<link href="../03-cuda/" rel="prev"/>
+<link href="../05-triton-compiler/" rel="next"/>
+<link href="../../log.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.6.23" name="generator"/>
+<title>经典算子优化 - 摸鱼喵的小站</title>
+<link href="../../assets/stylesheets/main.84d31ad4.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=LXGW+WenKai+Screen:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"LXGW WenKai Screen";--md-code-font:"JetBrains Mono"}</style>
+<link href="../../css/timeline.css" rel="stylesheet"/>
+<link href="../../css/heti.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="../../css/custom.css" rel="stylesheet"/>
+<link href="../../css/card.css" rel="stylesheet"/>
+<link href="../../css/tasklist.css" rel="stylesheet"/>
+<link href="../../css/flink.css" rel="stylesheet"/>
+<link href="../../css/more_changelog.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="brown" data-md-color-primary="brown" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#_1">
+          跳转至
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="页眉" class="md-header__inner md-grid">
+<a aria-label="摸鱼喵的小站" class="md-header__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            摸鱼喵的小站
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              经典算子优化
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="brown" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="brown" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="搜索" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="搜索" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="查找" class="md-search__options">
+<button aria-label="清空当前内容" class="md-search__icon md-icon" tabindex="-1" title="清空当前内容" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="标签" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../Summary/">
+          
+  
+  
+    
+  
+  理论总结
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../DL2LLM/">
+          
+  
+  
+    
+  
+  从深度学习到大模型
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../">
+          
+  
+  
+    
+  
+  AI Infra(草稿)
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../RL/">
+          
+  
+  
+    
+  
+  强化学习
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../CloudComputing/">
+          
+  
+  
+    
+  
+  云计算技术及应用(草稿)
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="导航栏" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="摸鱼喵的小站" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+    摸鱼喵的小站
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    Home
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            Home
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changelog/">
+<span class="md-ellipsis">
+    更新记录
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../link/">
+<span class="md-ellipsis">
+    友链
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../Summary/">
+<span class="md-ellipsis">
+    理论总结
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            理论总结
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/papereading/">
+<span class="md-ellipsis">
+    论文阅读方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/marxism/">
+<span class="md-ellipsis">
+    马克思主义基本原理
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/">
+<span class="md-ellipsis">
+    从深度学习到大模型
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            从深度学习到大模型
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    PyTorch学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_2">
+<span class="md-nav__icon md-icon"></span>
+            PyTorch学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs1/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    torch.nn
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_2_2">
+<span class="md-nav__icon md-icon"></span>
+            torch.nn
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.1/">
+<span class="md-ellipsis">
+    神经网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.2/">
+<span class="md-ellipsis">
+    损失和优化器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.3/">
+<span class="md-ellipsis">
+    hook
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs3/">
+<span class="md-ellipsis">
+    torch.utils
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+<span class="md-ellipsis">
+    LLM学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            LLM学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Norm/">
+<span class="md-ellipsis">
+    归一化Norm
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/PositionEnc/">
+<span class="md-ellipsis">
+    位置编码RoPE
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/YaRN/">
+<span class="md-ellipsis">
+    YaRN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FeedForward/">
+<span class="md-ellipsis">
+    前馈网络FFN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Attention/">
+<span class="md-ellipsis">
+    注意力机制
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FlashAttention/">
+<span class="md-ellipsis">
+    FlashAttention
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/KV-Cache/">
+<span class="md-ellipsis">
+    KV-Cache
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/MoE/">
+<span class="md-ellipsis">
+    混合专家MoE
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Python学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            Python学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/jichu/">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    数据结构
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_4_2">
+<span class="md-nav__icon md-icon"></span>
+            数据结构
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/string/">
+<span class="md-ellipsis">
+    字符串
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/list/">
+<span class="md-ellipsis">
+    列表
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/tuple/">
+<span class="md-ellipsis">
+    元组
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/set/">
+<span class="md-ellipsis">
+    集合
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/dict/">
+<span class="md-ellipsis">
+    字典
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/class/">
+<span class="md-ellipsis">
+    面向对象
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/multiprocess/">
+<span class="md-ellipsis">
+    多进程并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/re/">
+<span class="md-ellipsis">
+    正则表达式
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+<span class="md-ellipsis">
+    Infra Python/C++学习(草稿)
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_5">
+<span class="md-nav__icon md-icon"></span>
+            Infra Python/C++学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/cpp/">
+<span class="md-ellipsis">
+    内存管理与构建
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/python-advanced/">
+<span class="md-ellipsis">
+    工程化与性能
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/">
+<span class="md-ellipsis">
+    Transformers学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            Transformers学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Common/">
+<span class="md-ellipsis">
+    公共接口
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Tokenizer/">
+<span class="md-ellipsis">
+    Tokenizer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Model/">
+<span class="md-ellipsis">
+    Model
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Generation/">
+<span class="md-ellipsis">
+    Generation
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Trainer/">
+<span class="md-ellipsis">
+    Trainer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/PostTraining/">
+<span class="md-ellipsis">
+    后训练
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Advanced/">
+<span class="md-ellipsis">
+    进阶与排错
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    AI Infra(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-prerequisites/">
+<span class="md-ellipsis">
+    数学与数值基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../02-hardware/">
+<span class="md-ellipsis">
+    硬件与性能模型
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+<span class="md-ellipsis">
+    编程与算子
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_3">
+<span class="md-nav__icon md-icon"></span>
+            编程与算子
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../03-cuda/">
+<span class="md-ellipsis">
+    CUDA 编程
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    经典算子优化
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    经典算子优化
+    
+  </span>
+</a>
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      算子融合：为什么少搬一次数据就快
+    </span>
+</a>
+<nav aria-label="算子融合：为什么少搬一次数据就快" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      数一数读写了几遍
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      融合的四种典型模式
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      编译器还是手
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reduce">
+<span class="md-ellipsis">
+      Reduce：从朴素到接近带宽上限
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#gemm-tiling-tensor-core">
+<span class="md-ellipsis">
+      GEMM：三级 tiling 到 Tensor Core
+    </span>
+</a>
+<nav aria-label="GEMM：三级 tiling 到 Tensor Core" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      三层分块对应三级存储
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bank-conflict">
+<span class="md-ellipsis">
+      向量化、bank conflict 与流水
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cublas">
+<span class="md-ellipsis">
+      与 cuBLAS 的差距
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      波次悬崖
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#softmax">
+<span class="md-ellipsis">
+      Softmax：从三遍到一遍
+    </span>
+</a>
+<nav aria-label="Softmax：从三遍到一遍" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#safe-softmax">
+<span class="md-ellipsis">
+      safe softmax 的三遍扫描
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#online-softmax-max-sum">
+<span class="md-ellipsis">
+      online softmax：一遍算完 max 和 sum
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flashattention-v1-v2">
+<span class="md-ellipsis">
+      FlashAttention v1 / v2
+    </span>
+</a>
+<nav aria-label="FlashAttention v1 / v2" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#io">
+<span class="md-ellipsis">
+      IO 复杂度
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#v1-softmax">
+<span class="md-ellipsis">
+      v1：分块 + 在线 softmax
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#v2">
+<span class="md-ellipsis">
+      v2 的三个改进
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#decode-kernel">
+<span class="md-ellipsis">
+      Decode 阶段的注意力 kernel
+    </span>
+</a>
+<nav aria-label="Decode 阶段的注意力 kernel" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#gemv">
+<span class="md-ellipsis">
+      为什么退化成 GEMV
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#block-table-kv">
+<span class="md-ellipsis">
+      按 block table 读 KV
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flashdecoding-split-k">
+<span class="md-ellipsis">
+      并行度：FlashDecoding 与 split-K
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pagedattention-kernel">
+<span class="md-ellipsis">
+      PagedAttention 的 kernel 视角
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      如何判断优化是否有效
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      本篇小结
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#qa">
+<span class="md-ellipsis">
+      Q&amp;A
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../05-triton-compiler/">
+<span class="md-ellipsis">
+    Triton 与 AI 编译器
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    单机推理
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_4">
+<span class="md-nav__icon md-icon"></span>
+            单机推理
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-inference-basics/">
+<span class="md-ellipsis">
+    推理基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../07-engine-core/">
+<span class="md-ellipsis">
+    引擎与调度
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-quantization/">
+<span class="md-ellipsis">
+    量化
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../09-speculative/">
+<span class="md-ellipsis">
+    投机解码
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+<span class="md-ellipsis">
+    分布式
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_5">
+<span class="md-nav__icon md-icon"></span>
+            分布式
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../10-collectives/">
+<span class="md-ellipsis">
+    集合通信
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../11-training-parallel/">
+<span class="md-ellipsis">
+    训练并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../12-inference-parallel/">
+<span class="md-ellipsis">
+    推理并行与集群
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+<span class="md-ellipsis">
+    工程实践
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_6">
+<span class="md-nav__icon md-icon"></span>
+            工程实践
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../13-serving-ops/">
+<span class="md-ellipsis">
+    部署与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../14-engines/">
+<span class="md-ellipsis">
+    推理引擎
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../15-porting/">
+<span class="md-ellipsis">
+    芯模适配
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../RL/">
+<span class="md-ellipsis">
+    强化学习
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            强化学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/basic/">
+<span class="md-ellipsis">
+    基础概念
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dp/">
+<span class="md-ellipsis">
+    基于动态规划的算法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_mc_td/">
+<span class="md-ellipsis">
+    蒙特卡洛和时序差分
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_sarsa_ql/">
+<span class="md-ellipsis">
+    SARSA和Q-learning
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dqn/">
+<span class="md-ellipsis">
+    深度强化学习DQN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_policy/">
+<span class="md-ellipsis">
+    策略梯度方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_trpo_ppo/">
+<span class="md-ellipsis">
+    TRPO和PPO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_PPO_imple/">
+<span class="md-ellipsis">
+    PPO实现
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_rlhf/">
+<span class="md-ellipsis">
+    RLHF
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../CloudComputing/">
+<span class="md-ellipsis">
+    云计算技术及应用(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            云计算技术及应用(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/exam-guide/">
+<span class="md-ellipsis">
+    考点速查
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/01-cloud-overview/">
+<span class="md-ellipsis">
+    初识云计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/02-cloud-services/">
+<span class="md-ellipsis">
+    云计算与服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/03-service-models/">
+<span class="md-ellipsis">
+    代表性云服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/04-virtualization/">
+<span class="md-ellipsis">
+    虚拟化技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/05-virtualization-tools/">
+<span class="md-ellipsis">
+    虚拟化资源管理工具
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/06-cloud-storage/">
+<span class="md-ellipsis">
+    云存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/07-batch-computing/">
+<span class="md-ellipsis">
+    批量计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/08-stream-computing/">
+<span class="md-ellipsis">
+    流式计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/09-graph-computing/">
+<span class="md-ellipsis">
+    图计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/10-distributed-frameworks/">
+<span class="md-ellipsis">
+    分布式处理框架
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/11-control-strategies/">
+<span class="md-ellipsis">
+    控制策略与保障技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/12-serverless/">
+<span class="md-ellipsis">
+    Serverless
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/appendix-computing-practice/">
+<span class="md-ellipsis">
+    附录：计算模型练习
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../CloudComputing/k8s/">
+<span class="md-ellipsis">
+    Kubernetes 学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_6_16" id="__nav_6_16_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_16">
+<span class="md-nav__icon md-icon"></span>
+            Kubernetes 学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_2" id="__nav_6_16_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/01-architecture/">
+<span class="md-ellipsis">
+    架构与对象模型
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/02-pod/">
+<span class="md-ellipsis">
+    Pod 与容器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/03-workloads/">
+<span class="md-ellipsis">
+    工作负载
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_3" id="__nav_6_16_3_label" tabindex="0">
+<span class="md-ellipsis">
+    平台机制
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_3">
+<span class="md-nav__icon md-icon"></span>
+            平台机制
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/04-network/">
+<span class="md-ellipsis">
+    网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/05-config-storage/">
+<span class="md-ellipsis">
+    配置与存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/06-scheduling/">
+<span class="md-ellipsis">
+    调度与资源
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/07-extension/">
+<span class="md-ellipsis">
+    扩展机制
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_16_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_16_4" id="__nav_6_16_4_label" tabindex="0">
+<span class="md-ellipsis">
+    AI Infra 与实战
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_16_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_16_4">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra 与实战
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/08-gpu-ai-infra/">
+<span class="md-ellipsis">
+    GPU 与 AI 负载
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/09-operations/">
+<span class="md-ellipsis">
+    集群与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/10-practice/">
+<span class="md-ellipsis">
+    动手实践
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      算子融合：为什么少搬一次数据就快
+    </span>
+</a>
+<nav aria-label="算子融合：为什么少搬一次数据就快" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      数一数读写了几遍
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      融合的四种典型模式
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      编译器还是手
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reduce">
+<span class="md-ellipsis">
+      Reduce：从朴素到接近带宽上限
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#gemm-tiling-tensor-core">
+<span class="md-ellipsis">
+      GEMM：三级 tiling 到 Tensor Core
+    </span>
+</a>
+<nav aria-label="GEMM：三级 tiling 到 Tensor Core" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      三层分块对应三级存储
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#bank-conflict">
+<span class="md-ellipsis">
+      向量化、bank conflict 与流水
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cublas">
+<span class="md-ellipsis">
+      与 cuBLAS 的差距
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      波次悬崖
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#softmax">
+<span class="md-ellipsis">
+      Softmax：从三遍到一遍
+    </span>
+</a>
+<nav aria-label="Softmax：从三遍到一遍" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#safe-softmax">
+<span class="md-ellipsis">
+      safe softmax 的三遍扫描
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#online-softmax-max-sum">
+<span class="md-ellipsis">
+      online softmax：一遍算完 max 和 sum
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flashattention-v1-v2">
+<span class="md-ellipsis">
+      FlashAttention v1 / v2
+    </span>
+</a>
+<nav aria-label="FlashAttention v1 / v2" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#io">
+<span class="md-ellipsis">
+      IO 复杂度
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#v1-softmax">
+<span class="md-ellipsis">
+      v1：分块 + 在线 softmax
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#v2">
+<span class="md-ellipsis">
+      v2 的三个改进
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#decode-kernel">
+<span class="md-ellipsis">
+      Decode 阶段的注意力 kernel
+    </span>
+</a>
+<nav aria-label="Decode 阶段的注意力 kernel" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#gemv">
+<span class="md-ellipsis">
+      为什么退化成 GEMV
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#block-table-kv">
+<span class="md-ellipsis">
+      按 block table 读 KV
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#flashdecoding-split-k">
+<span class="md-ellipsis">
+      并行度：FlashDecoding 与 split-K
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pagedattention-kernel">
+<span class="md-ellipsis">
+      PagedAttention 的 kernel 视角
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_8">
+<span class="md-ellipsis">
+      如何判断优化是否有效
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_9">
+<span class="md-ellipsis">
+      本篇小结
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#qa">
+<span class="md-ellipsis">
+      Q&amp;A
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="_1">经典算子优化<a class="headerlink" href="#_1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
+<div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>5202<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z"></path></svg></span> <span>76<span class="heti-spacing"> </span></span>行代码 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>18<span class="heti-spacing"> </span></span>分钟</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Abstract</p>
+<p>资料来源：</p>
+<ul>
+<li><span>AIInfraGuide<span class="heti-spacing"> </span></span>模块二：<span>3.1 Reduce<span class="heti-spacing"> </span></span>算子优化、<span>4.1 CUDA GEMM<span class="heti-spacing"> </span></span>算子性能优化、<span>5.1 Softmax<span class="heti-spacing"> </span></span>朴素实现优化、<span>5.2 Online Softmax<span class="heti-spacing"> </span></span>实现、6.1 / 6.2 FlashAttention V1 / V2</li>
+<li>AI-Infra-Handbook：第<span class="heti-skip"><span class="heti-spacing"> </span>83<span class="heti-spacing"> </span></span>讲（算子融合<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<span>84<span class="heti-spacing"> </span></span>讲（FlashAttention<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<span>85<span class="heti-spacing"> </span></span>讲（<span>Decode<span class="heti-spacing"> </span></span>阶段的注意力<span><span class="heti-spacing"> </span>Kernel</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<span>87<span class="heti-spacing"> </span></span>讲（矩阵乘法<span class="heti-skip"><span class="heti-spacing"> </span>Kernel<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>Tensor Core</span>）</li>
+</ul>
+<p>这一篇讲<span class="heti-skip"><span class="heti-spacing"> </span>GPU<span class="heti-spacing"> </span></span>上最关键的几个<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>怎么从“能跑”优化到接近硬件上限。数字沿用教程原文：<span>Reduce<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Softmax<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>A100<span class="heti-spacing"> </span></span>实测带宽利用率，<span>GEMM<span class="heti-spacing"> </span></span>是相对<span class="heti-skip"><span class="heti-spacing"> </span>cuBLAS<span class="heti-spacing"> </span></span>的比例，<span>FlashAttention<span class="heti-spacing"> </span></span>取论文与实测对比。硬件参数与<span class="heti-skip"><span class="heti-spacing"> </span>Roofline<span class="heti-spacing"> </span></span>的定义见 <a href="../02-hardware/">硬件与性能模型</a>，这些算子各自算什么见<a href="../../DL2LLM/MiniMind/Attention/"><span><span class="heti-spacing"> </span>Attention</span></a>，入门版笔记见<a href="../../DL2LLM/MiniMind/FlashAttention/"><span><span class="heti-spacing"> </span>FlashAttention</span></a>。</p>
+</div>
+<h2 id="_2">算子融合：为什么少搬一次数据就快<a class="headerlink" href="#_2" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p><span>PyTorch<span class="heti-spacing"> </span></span>里每个算子一般对应一个<span><span class="heti-spacing"> </span>kernel</span>，流程是：从显存读输入 → 在片上算 → 把输出写回显存。<span>kernel<span class="heti-spacing"> </span></span>结束后片上数据不保留，<strong>两个<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>之间交换数据只能经过显存</strong>。而逐元素运算每个元素只做几次运算，算术强度不到<span><span class="heti-spacing"> </span>1</span>（<span>H100<span class="heti-spacing"> </span></span>屋脊点<span><span class="heti-spacing"> </span>295 FLOPs/Byte</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，所以<span><span class="heti-spacing"> </span><span class="arithmatex">\(T \approx \text{读写字节数} \div \text{带宽}\)</span></span>——算得再快也没用，唯一变快的办法是少读写几遍显存。</p>
+<h3 id="_3">数一数读写了几遍<a class="headerlink" href="#_3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>Llama-3-8B<span class="heti-spacing"> </span></span>一层、prefill 4096 token、BF16：</p>
+<table>
+<thead>
+<tr>
+<th>运算</th>
+<th>张量</th>
+<th>不融合</th>
+<th>融合后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span>SwiGLU<span class="heti-spacing"> </span></span>激活</td>
+<td>117 MB</td>
+<td><span>3<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>kernel</span>，读写<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>遍，约<span><span class="heti-spacing"> </span>280 μs</span></td>
+<td><span>1<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>kernel</span>，读写<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>遍，约<span><span class="heti-spacing"> </span>105 μs</span></td>
+</tr>
+<tr>
+<td>残差相加<span><span class="heti-spacing"> </span>+ RMSNorm</span></td>
+<td>34 MB</td>
+<td><span>7<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>kernel</span>，读写<span class="heti-skip"><span class="heti-spacing"> </span>10<span class="heti-spacing"> </span></span>遍，约<span><span class="heti-spacing"> </span>100 μs</span></td>
+<td><span>1<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>kernel</span>，读写<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>遍，约<span><span class="heti-spacing"> </span>40 μs</span></td>
+</tr>
+</tbody>
+</table>
+<p>一层里<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>次<span class="heti-skip"><span class="heti-spacing"> </span>SwiGLU + 2<span class="heti-spacing"> </span></span>次<span><span class="heti-spacing"> </span>RMSNorm</span>：<span>481 μs<span class="heti-spacing"> </span></span>降到<span><span class="heti-spacing"> </span>185 μs</span>，而同一层的矩阵乘法约<span><span class="heti-spacing"> </span>1812 μs</span>。不融合时这些“不起眼”的逐元素运算要吃掉矩阵乘法四分之一以上的时间；对一个<span class="heti-skip"><span class="heti-spacing"> </span>32<span class="heti-spacing"> </span></span>层模型，<span>prefill<span class="heti-spacing"> </span></span>一次能省约<span><span class="heti-spacing"> </span>9 ms</span>。</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># Llama-3-8B 一层、prefill 4096 token、BF16，H100 带宽 3.35 TB/s</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">T</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">dff</span><span class="p">,</span> <span class="n">BW</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">14336</span><span class="p">,</span> <span class="mf">3.35e12</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">n_e</span><span class="p">,</span> <span class="n">n_f</span><span class="p">,</span> <span class="n">cnt</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SwiGLU"</span><span class="p">,</span> <span class="n">T</span><span class="o">*</span><span class="n">dff</span><span class="o">*</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Add+RMSNorm"</span><span class="p">,</span> <span class="n">T</span><span class="o">*</span><span class="n">d</span><span class="o">*</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]:</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="n">te</span><span class="p">,</span> <span class="n">tf</span> <span class="o">=</span> <span class="n">n_e</span> <span class="o">*</span> <span class="n">size</span> <span class="o">/</span> <span class="n">BW</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">n_f</span> <span class="o">*</span> <span class="n">size</span> <span class="o">/</span> <span class="n">BW</span> <span class="o">*</span> <span class="mf">1e6</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12s</span><span class="si">}{</span><span class="n">size</span><span class="o">/</span><span class="mf">1e6</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2"> MB  </span><span class="si">{</span><span class="n">n_e</span><span class="si">}</span><span class="s2"> 遍 ≈ </span><span class="si">{</span><span class="n">te</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> μs  →  </span><span class="si">{</span><span class="n">n_f</span><span class="si">}</span><span class="s2"> 遍 ≈ </span><span class="si">{</span><span class="n">tf</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2"> μs（一层 </span><span class="si">{</span><span class="n">cnt</span><span class="si">}</span><span class="s2"> 次）"</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>融合不减少计算量，只减少数据搬运。它只对<strong>带宽受限</strong>的运算有大用；矩阵乘法本身是计算受限的，融合省的是它前后的读写，不是它自己的时间。</p>
+</div>
+<h3 id="_4">融合的四种典型模式<a class="headerlink" href="#_4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>例子</th>
+<th>省掉什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐元素链</td>
+<td><code>silu_and_mul</code>、<code>fused_add_rms_norm</code>、RoPE</td>
+<td>中间张量的写出与读回</td>
+</tr>
+<tr>
+<td>尾部融合</td>
+<td><span>GEMM<span class="heti-spacing"> </span></span>结果还在片上时加<span><span class="heti-spacing"> </span>bias</span>、激活、残差、量化</td>
+<td><span>GEMM<span class="heti-spacing"> </span></span>结果走出去再读回来那一遍</td>
+</tr>
+<tr>
+<td>多个<span class="heti-skip"><span class="heti-spacing"> </span>GEMM<span class="heti-spacing"> </span></span>合并</td>
+<td><span>QKV<span class="heti-spacing"> </span></span>拼成 <code>qkv_proj</code>，<span>gate/up<span class="heti-spacing"> </span></span>拼成 <code>gate_up_proj</code></td>
+<td><span>x<span class="heti-spacing"> </span></span>只读一次，<span>kernel<span class="heti-spacing"> </span></span>更少、矩阵更大</td>
+</tr>
+<tr>
+<td>整个注意力</td>
+<td>FlashAttention</td>
+<td><span><span class="arithmatex">\(s \times s\)</span><span class="heti-spacing"> </span></span>打分矩阵的反复读写</td>
+</tr>
+</tbody>
+</table>
+<p>融合的边界有两条：遇到<strong>需要整行或整个张量</strong>的运算（<span>softmax<span class="heti-spacing"> </span></span>分母、整行共用<span><span class="heti-spacing"> </span>scale</span>、下一个矩阵乘）就接不下去，要么换成能逐块计算的算法，要么在这里断开；片上的寄存器与共享内存有限，融合太多放不下。</p>
+<h3 id="_5">编译器还是手<a class="headerlink" href="#_5" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>优点</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.compile</code></td>
+<td>自动融合相邻的逐元素与归约，改动为零</td>
+<td>首次编译开销、动态形状触发重编译、<span>graph break<span class="heti-spacing"> </span></span>退化成<span><span class="heti-spacing"> </span>eager</span></td>
+</tr>
+<tr>
+<td>手写<span><span class="heti-spacing"> </span>Triton / CUDA</span></td>
+<td>几十行写出热点融合，能精细控制共享内存、流水与<span class="heti-skip"><span class="heti-spacing"> </span>Tensor Core<span class="heti-spacing"> </span></span>指令</td>
+<td>仍要自己定分块、<span>grid<span class="heti-spacing"> </span></span>与流水，<span>CUDA<span class="heti-spacing"> </span></span>版上千行、维护成本高</td>
+</tr>
+</tbody>
+</table>
+<p>工程取舍：先让 <code>torch.compile</code> 吃掉零散的逐元素与归一化，再用<span class="heti-skip"><span class="heti-spacing"> </span>Profiler<span class="heti-spacing"> </span></span>找大头，只对热点手写。<span>decode<span class="heti-spacing"> </span></span>时还有一层收益容易被忽略——真正的开销常是 <strong><span>kernel<span class="heti-spacing"> </span></span>的数量</strong>（每个几微秒启动开销<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，融合减少<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>数，小<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>下同样有效。</p>
+<h2 id="reduce">Reduce：从朴素到接近带宽上限<a class="headerlink" href="#reduce" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>求和每元素读一次、加一次，算术强度<span><span class="heti-spacing"> </span><span class="arithmatex">\(1/4 = 0.25\)</span></span>，纯访存受限。A100（标称<span><span class="heti-spacing"> </span>2039 GB/s</span>）上<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(N = 2^{27}\)</span><span class="heti-spacing"> </span></span>的八个版本：</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>核心改动</th>
+<th>带宽利用率</th>
+<th>相对速度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span>V0<span class="heti-spacing"> </span></span>朴素树形</td>
+<td><code>if (tid % (2*s) == 0)</code>，每轮都<span class="heti-skip"><span class="heti-spacing"> </span>Warp<span class="heti-spacing"> </span></span>分化</td>
+<td>15%</td>
+<td>1.0x</td>
+</tr>
+<tr>
+<td><span>V1<span class="heti-spacing"> </span></span>交错寻址</td>
+<td><code>index = tid * 2 * s</code>，整<span class="heti-skip"><span class="heti-spacing"> </span>Warp<span class="heti-spacing"> </span></span>进<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>退</td>
+<td>32%</td>
+<td>2.1x</td>
+</tr>
+<tr>
+<td><span>V2<span class="heti-spacing"> </span></span>步长反转</td>
+<td>从 <code>blockDim/2</code> 递减，同时消除分化与<span><span class="heti-spacing"> </span>bank conflict</span></td>
+<td>40%</td>
+<td>2.7x</td>
+</tr>
+<tr>
+<td><span>V3<span class="heti-spacing"> </span></span>双元素</td>
+<td>每线程读<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>个先相加，<span>Block<span class="heti-spacing"> </span></span>数减半</td>
+<td>45%</td>
+<td>3.0x</td>
+</tr>
+<tr>
+<td><span>V4<span class="heti-spacing"> </span></span>展开末尾<span><span class="heti-spacing"> </span>Warp</span></td>
+<td>只剩<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>Warp<span class="heti-spacing"> </span></span>时省掉 <code>__syncthreads()</code></td>
+<td>52%</td>
+<td>3.5x</td>
+</tr>
+<tr>
+<td><span>V5<span class="heti-spacing"> </span></span>编译期展开</td>
+<td>模板参数让循环消失，生成直线代码</td>
+<td>62%</td>
+<td>4.1x</td>
+</tr>
+<tr>
+<td>V6 Warp Shuffle</td>
+<td>寄存器直通替代共享内存</td>
+<td>72%</td>
+<td>4.8x</td>
+</tr>
+<tr>
+<td>V7 float4 + Grid Stride</td>
+<td>向量化加载<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>固定<span><span class="heti-spacing"> </span>grid</span></td>
+<td>85%</td>
+<td>5.7x</td>
+</tr>
+</tbody>
+</table>
+<p>四类瓶颈对应四组手法：<strong><span>Warp<span class="heti-spacing"> </span></span>分化</strong>（分支让<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>内线程走不同路径，吞吐减半<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<strong>bank conflict</strong>（同一<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>访问同<span class="heti-skip"><span class="heti-spacing"> </span>bank<span class="heti-spacing"> </span></span>的不同地址，访问串行化<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<strong>同步开销</strong>（只剩一个<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>还在干活时 <code>__syncthreads()</code> 纯属浪费<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、<strong>访存效率</strong>（逐元素<span class="heti-skip"><span class="heti-spacing"> </span>load<span class="heti-spacing"> </span></span>的指令数太多<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">// 步长递减消除冲突 + shuffle 做 warp 内规约 + float4 加载 + Grid Stride</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">reduce_fast</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="n">wid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float4</span><span class="o">*</span><span class="w"> </span><span class="n">in4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reinterpret_cast</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="kt">float4</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">in</span><span class="p">);</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.f</span><span class="p">;</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tid</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nb">gridDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">        </span><span class="kt">float4</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in4</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">                              </span><span class="c1">// 一次搬 16 字节，指令数降为 1/4</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">        </span><span class="n">val</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">w</span><span class="p">;</span>
+<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">    </span><span class="p">}</span>
+<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">              </span><span class="c1">// 第一级：warp 内，无冲突、无 syncthreads</span>
+<a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">        </span><span class="n">val</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">__shfl_down_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">off</span><span class="p">);</span>
+<a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">    </span><span class="kt">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">warp_sum</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lane</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">warp_sum</span><span class="p">[</span><span class="n">wid</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="nf">__syncthreads</span><span class="p">();</span>
+<a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">wid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                     </span><span class="c1">// 第二级：warp 0 收口</span>
+<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">nw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="w">        </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">lane</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nw</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">warp_sum</span><span class="p">[</span><span class="n">lane</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0.f</span><span class="p">;</span>
+<a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">__shfl_down_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">off</span><span class="p">);</span>
+<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="w">    </span><span class="p">}</span>
+<a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="nb">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><span>85%<span class="heti-spacing"> </span></span>已接近实际可达上限（ECC、时钟波动要吃几个点<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。生产环境直接用 <code>cub::DeviceReduce::Sum</code>，通常能到<span class="heti-skip"><span class="heti-spacing"> </span>90%<span class="heti-spacing"> </span></span>以上。学这套手法的意义在于它几乎能照搬到所有访存受限的<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>上。</p>
+</div>
+<h2 id="gemm-tiling-tensor-core">GEMM：三级<span class="heti-skip"><span class="heti-spacing"> </span>tiling<span class="heti-spacing"> </span></span>到<span><span class="heti-spacing"> </span>Tensor Core</span><a class="headerlink" href="#gemm-tiling-tensor-core" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="_6">三层分块对应三级存储<a class="headerlink" href="#_6" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>谁负责</th>
+<th>数据放在</th>
+<th><span>A100<span class="heti-spacing"> </span></span>上的常见形状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线程块级</td>
+<td>一个<span><span class="heti-spacing"> </span>Block</span></td>
+<td>共享内存</td>
+<td><span>C<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>128 × 128</span>，沿<span class="heti-skip"><span class="heti-spacing"> </span>K<span class="heti-spacing"> </span></span>每次搬<span><span class="heti-spacing"> </span><span class="arithmatex">\(BK=8\)</span></span></td>
+</tr>
+<tr>
+<td><span>warp<span class="heti-spacing"> </span></span>级</td>
+<td><span>32<span class="heti-spacing"> </span></span>个线程</td>
+<td>寄存器</td>
+<td><span>4 × 8<span class="heti-spacing"> </span></span>布局，每<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>算<span><span class="heti-spacing"> </span>32 × 64</span></td>
+</tr>
+<tr>
+<td>指令级</td>
+<td>Tensor Core</td>
+<td>寄存器<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>共享内存</td>
+<td><code>mma.m16n8k16</code>：一次<span class="heti-skip"><span class="heti-spacing"> </span>16 × 8<span class="heti-spacing"> </span></span>输出，<span>K<span class="heti-spacing"> </span></span>走<span><span class="heti-spacing"> </span>16</span></td>
+</tr>
+</tbody>
+</table>
+<p>算术强度随分块提升：</p>
+<div class="arithmatex">\[
+I_{\text{block}} = \frac{BM \cdot BN \cdot 2 \cdot BK}{(BM \cdot BK + BK \cdot BN)\cdot 4} = \frac{BM \cdot BN}{2(BM + BN)}
+\]</div>
+<p>朴素版<span><span class="heti-spacing"> </span>0.25</span>，<span><span class="arithmatex">\(BM = BN = 128\)</span><span class="heti-spacing"> </span></span>时是<span><span class="heti-spacing"> </span>32</span>，已超过<span class="heti-skip"><span class="heti-spacing"> </span>V100<span class="heti-spacing"> </span></span>的拐点<span><span class="heti-spacing"> </span>17.4</span>（<span>A100<span class="heti-spacing"> </span></span>约<span><span class="heti-spacing"> </span>153</span>、<span>H100<span class="heti-spacing"> </span></span>约<span><span class="heti-spacing"> </span>295</span>，见 <a href="../02-hardware/">硬件与性能模型</a><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。均值不等式说明：<span class="arithmatex">\(BM + BN\)</span>（共享内存占用）固定时，<span><span class="arithmatex">\(BM\)</span><span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(BN\)</span><span class="heti-spacing"> </span></span>越接近，强度越大。线程级再下沉一层，用<strong>外积</strong>代替内积：每轮<span class="heti-skip"><span class="heti-spacing"> </span>k<span class="heti-spacing"> </span></span>只从共享内存读<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(TM + TN\)</span><span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>float</span>，却做<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(TM \times TN\)</span><span class="heti-spacing"> </span></span>次<span><span class="heti-spacing"> </span>FMA</span>，比值<span><span class="heti-spacing"> </span><span class="arithmatex">\(TM \cdot TN / 2(TM+TN)\)</span></span>，<span><span class="arithmatex">\(TM = TN = 8\)</span><span class="heti-spacing"> </span></span>时比内积高<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>倍。此时寄存器占<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(8+8+64 = 80\)</span><span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>float</span>（约<span><span class="heti-spacing"> </span>110</span>–<span>128<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>线程<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，刚好保住<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>Block/SM</span>；取<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>会让 <code>c_frag</code> 独吞<span class="heti-skip"><span class="heti-spacing"> </span>256<span class="heti-spacing"> </span></span>个寄存器而溢出到<span><span class="heti-spacing"> </span>Local Memory</span>。</p>
+<h3 id="bank-conflict">向量化、<span>bank conflict<span class="heti-spacing"> </span></span>与流水<a class="headerlink" href="#bank-conflict" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li><strong>float4</strong>：每条 <code>ld.global.v4.f32</code> 搬<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>字节，指令数降为<span><span class="heti-spacing"> </span>¼</span>，实测<span><span class="heti-spacing"> </span>15%</span>–<span>30%<span class="heti-spacing"> </span></span>提升。代价是<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>要做转置存储（<code>As[BK][BM]</code><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，否则列访问用不了向量指令。</li>
+<li><strong>bank conflict</strong>：共享内存<span class="heti-skip"><span class="heti-spacing"> </span>32<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>bank</span>、每个<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>字节，恰好等于一个<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>的线程数（每条<span class="heti-skip"><span class="heti-spacing"> </span>bank<span class="heti-spacing"> </span></span>是单车道，<span>32<span class="heti-spacing"> </span></span>条并行刚好服务一个<span><span class="heti-spacing"> </span>warp</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。<span>float4<span class="heti-spacing"> </span></span>访问拆成<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>transaction</span>，冲突只在<span><span class="heti-spacing"> </span>quarter-warp</span>（<span>8<span class="heti-spacing"> </span></span>线程）内判定：行主序<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(4\times8\)</span><span class="heti-spacing"> </span></span>下<span class="heti-skip"><span class="heti-spacing"> </span>tileA<span class="heti-spacing"> </span></span>只要<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>transaction</span>，<span>tileB<span class="heti-spacing"> </span></span>因<span class="heti-skip"><span class="heti-spacing"> </span>lane 0<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>lane 4<span class="heti-spacing"> </span></span>起点相差<span><span class="heti-spacing"> </span>32 float</span>（一个<span><span class="heti-spacing"> </span>bank layer</span>）产生<span class="heti-skip"><span class="heti-spacing"> </span>2-way<span class="heti-spacing"> </span></span>冲突、要<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>个。改成<span class="heti-skip"><span class="heti-spacing"> </span>Z-order<span class="heti-spacing"> </span></span>映射后两边各<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>个，合计从<span class="heti-skip"><span class="heti-spacing"> </span>10<span class="heti-spacing"> </span></span>降到<span><span class="heti-spacing"> </span>4</span>——<code>lane_row = lane_id % 2 + (lane_id / 16) * 2</code>、<code>lane_col = (lane_id % 16) / 2</code>，让<span class="heti-skip"><span class="heti-spacing"> </span>quarter-warp<span class="heti-spacing"> </span></span>呈<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>行<span class="heti-skip"><span class="heti-spacing"> </span>× 4<span class="heti-spacing"> </span></span>列。</li>
+<li><strong>双缓冲</strong>：Global → <span>Shared<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>Shared</span> → <span>Register<span class="heti-spacing"> </span></span>各一套，主循环只剩一次 <code>__syncthreads()</code>。关键是先发射<span class="heti-skip"><span class="heti-spacing"> </span>LDG<span class="heti-spacing"> </span></span>再做<span><span class="heti-spacing"> </span>FFMA</span>，用<span class="heti-skip"><span class="heti-spacing"> </span>300+<span class="heti-spacing"> </span></span>周期的访存延迟换计算。</li>
+<li><strong>异步搬运</strong>：<code>cp.async</code> 不经寄存器直接落共享内存，省中转寄存器并支持<span><span class="heti-spacing"> </span>3</span>–<span>4<span class="heti-spacing"> </span></span>级流水；<span>Hopper<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>TMA<span class="heti-spacing"> </span></span>把地址计算交给硬件，<code>wgmma</code> 让<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>组成<span class="heti-skip"><span class="heti-spacing"> </span>warpgroup<span class="heti-spacing"> </span></span>一次算<span><span class="heti-spacing"> </span>64 × N</span>，<span>A/B<span class="heti-spacing"> </span></span>直接从共享内存读且异步。</li>
+</ul>
+<h3 id="cublas">与<span class="heti-skip"><span class="heti-spacing"> </span>cuBLAS<span class="heti-spacing"> </span></span>的差距<a class="headerlink" href="#cublas" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>相对<span><span class="heti-spacing"> </span>cuBLAS</span></th>
+<th>阶段</th>
+<th>相对<span><span class="heti-spacing"> </span>cuBLAS</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>朴素（每线程一个输出）</td>
+<td>6%–11%</td>
+<td><span>bank conflict<span class="heti-spacing"> </span></span>消除</td>
+<td>70%–80%</td>
+</tr>
+<tr>
+<td>共享内存<span><span class="heti-spacing"> </span>tiling</span></td>
+<td>25%–40%</td>
+<td>warp tiling</td>
+<td>80%–87%</td>
+</tr>
+<tr>
+<td>线程<span><span class="heti-spacing"> </span>tiling</span>（寄存器外积）</td>
+<td>50%–65%</td>
+<td>双缓冲</td>
+<td>90%–97%</td>
+</tr>
+<tr>
+<td><span>float4<span class="heti-spacing"> </span></span>向量化</td>
+<td>60%–75%</td>
+<td><span>SASS<span class="heti-spacing"> </span></span>手调</td>
+<td>95%–99%</td>
+</tr>
+</tbody>
+</table>
+<p>另有一类“写法优化”能把<span class="heti-skip"><span class="heti-spacing"> </span>60%<span class="heti-spacing"> </span></span>拉到<span><span class="heti-spacing"> </span>93%</span>：用位运算代替除法取模（<code>x / 8</code> → <code>x &gt;&gt; 3</code><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、让 <code>#pragma unroll</code> 的循环变量从<span class="heti-skip"><span class="heti-spacing"> </span>0<span class="heti-spacing"> </span></span>开始（否则<span class="heti-skip"><span class="heti-spacing"> </span>nvcc<span class="heti-spacing"> </span></span>推断不出<span class="heti-skip"><span class="heti-spacing"> </span>trip count<span class="heti-spacing"> </span></span>会静默失效<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、把分块参数做成模板参数做常量折叠。这些都在减少非计算指令对流水线的占用。</p>
+<h3 id="_7">波次悬崖<a class="headerlink" href="#_7" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>块按“波”分给<span class="heti-skip"><span class="heti-spacing"> </span>132<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>SM</span>（H100<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<table>
+<thead>
+<tr>
+<th>形状</th>
+<th>块数</th>
+<th>波数</th>
+<th>波次利用率</th>
+<th>时间</th>
+<th>TFLOPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2048 × 4096 × 4096</td>
+<td>512</td>
+<td>4</td>
+<td>97.0%</td>
+<td>71.7 μs</td>
+<td>959</td>
+</tr>
+<tr>
+<td>1408 × 1408 × 4096</td>
+<td>121</td>
+<td>1</td>
+<td>91.7%</td>
+<td>17.9 μs</td>
+<td>907</td>
+</tr>
+<tr>
+<td>1536 × 1536 × 4096</td>
+<td>144</td>
+<td>2</td>
+<td>54.5%</td>
+<td>35.8 μs</td>
+<td>539</td>
+</tr>
+<tr>
+<td>16 × 1024 × 4096（64×64）</td>
+<td>16</td>
+<td>1</td>
+<td>12.1%</td>
+<td>10.5 μs</td>
+<td>13</td>
+</tr>
+<tr>
+<td>同上，split-K = 8</td>
+<td>128</td>
+<td>1</td>
+<td>97.0%</td>
+<td>2.9 μs</td>
+<td>47</td>
+</tr>
+</tbody>
+</table>
+<p>计算量只多<span><span class="heti-spacing"> </span>19%</span>（1408 → 1536<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，时间却翻倍——<strong>波次悬崖</strong>。最后两行是另一个极端：<span>decode<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>M<span class="heti-spacing"> </span></span>太小切不出块，大部分<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>闲着，连带宽都跑不满，只能沿<span class="heti-skip"><span class="heti-spacing"> </span>K<span class="heti-spacing"> </span></span>切开（split-K）把块数补到<span><span class="heti-spacing"> </span>128</span>。</p>
+<h2 id="softmax">Softmax：从三遍到一遍<a class="headerlink" href="#softmax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="safe-softmax"><span>safe softmax<span class="heti-spacing"> </span></span>的三遍扫描<a class="headerlink" href="#safe-softmax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<div class="arithmatex">\[
+m = \max_j x_j \quad\rightarrow\quad d = \sum_j e^{x_j - m} \quad\rightarrow\quad y_i = e^{x_i - m}/d
+\]</div>
+<p>减最大值是为了数值稳定：<span>FP32<span class="heti-spacing"> </span></span>在<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x_i &gt; 88.7\)</span><span class="heti-spacing"> </span></span>时 <code>exp</code> 溢出，<span>FP16<span class="heti-spacing"> </span></span>只到<span><span class="heti-spacing"> </span>11.09</span>；下溢同样致命（分母为<span class="heti-skip"><span class="heti-spacing"> </span>0<span class="heti-spacing"> </span></span>得<span><span class="heti-spacing"> </span>NaN</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。三遍各读一次输入，共<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(3N\)</span><span class="heti-spacing"> </span></span>次全局读取。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>核心改动</th>
+<th>扫描次数</th>
+<th>带宽利用率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一线程一行</td>
+<td>无，且非合并访存</td>
+<td>3</td>
+<td>5%</td>
+</tr>
+<tr>
+<td><span>Block<span class="heti-spacing"> </span></span>并行</td>
+<td>多线程协作<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>合并访存<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>共享内存规约</td>
+<td>3</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Warp Shuffle</td>
+<td>寄存器级两级规约</td>
+<td>3</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>两遍融合</td>
+<td>先<span class="heti-skip"><span class="heti-spacing"> </span>float4<span class="heti-spacing"> </span></span>再省掉第三遍全局读取</td>
+<td>2</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>online + Block</td>
+<td>合并<span class="heti-skip"><span class="heti-spacing"> </span>max<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>sum<span class="heti-spacing"> </span></span>的规约</td>
+<td>2</td>
+<td>58%</td>
+</tr>
+<tr>
+<td>online + float4</td>
+<td>迭代次数降<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>倍</td>
+<td>2</td>
+<td>70%</td>
+</tr>
+<tr>
+<td><span>online +<span class="heti-spacing"> </span></span>寄存器缓存</td>
+<td>一遍完成，仅<span><span class="heti-spacing"> </span><span class="arithmatex">\(N \le 8192\)</span></span></td>
+<td>1</td>
+<td>82%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="online-softmax-max-sum">online softmax：一遍算完<span class="heti-skip"><span class="heti-spacing"> </span>max<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>sum</span><a class="headerlink" href="#online-softmax-max-sum" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>维护可修正的局部统计量，新块到来时同时更新两者：</p>
+<div class="arithmatex">\[
+m_{k+1} = \max(m_k, x_k),\qquad d_{k+1} = d_k \cdot e^{m_k - m_{k+1}} + e^{x_k - m_{k+1}}
+\]</div>
+<p>正确性只依赖<span><span class="heti-spacing"> </span><span class="arithmatex">\(e^{x - m_{\text{new}}} = e^{x - m_{\text{old}}} \cdot e^{m_{\text{old}} - m_{\text{new}}}\)</span></span>，<strong>没有任何近似</strong>。两个局部结果可合并，且满足结合律，因此能树形并行：</p>
+<div class="arithmatex">\[
+m = \max(m_1, m_2),\qquad d = d_1 e^{m_1 - m} + d_2 e^{m_2 - m}
+\]</div>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1">// Warp 内合并规约：两个量各走一次 shuffle，修正因子 ≤ 1 不会溢出</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="kt">__device__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">warpReduceOnline</span><span class="p">(</span><span class="kt">float</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">off</span><span class="w"> </span><span class="o">&gt;&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">m2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__shfl_down_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">off</span><span class="p">);</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">d2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__shfl_down_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">off</span><span class="p">);</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">mn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fmaxf</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">m2</span><span class="p">);</span>
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">expf</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mn</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">expf</span><span class="p">(</span><span class="n">m2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mn</span><span class="p">);</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">        </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mn</span><span class="p">;</span>
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">    </span><span class="p">}</span>
+<a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><span>warp<span class="heti-spacing"> </span></span>间那一级若把空<span class="heti-skip"><span class="heti-spacing"> </span>lane<span class="heti-spacing"> </span></span>填成 <code>-INFINITY</code>，会出现 <code>expf(-inf - (-inf)) = NaN</code> 污染整行。要么把 <code>offset</code> 限在实际<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>数内，要么用 <code>-FLT_MAX</code> 这类有限哨兵值。</p>
+</div>
+<h2 id="flashattention-v1-v2">FlashAttention v1 / v2<a class="headerlink" href="#flashattention-v1-v2" title="Permanent link">¶</a></h2>
+<h3 id="io"><span>IO<span class="heti-spacing"> </span></span>复杂度<a class="headerlink" href="#io" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>标准实现要把<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(s \times s\)</span><span class="heti-spacing"> </span></span>的打分矩阵<span class="heti-skip"><span class="heti-spacing"> </span>S<span class="heti-spacing"> </span></span>写写读读：<span>S<span class="heti-spacing"> </span></span>写出、缩放、加<span><span class="heti-spacing"> </span>mask</span>、softmax、乘<span><span class="heti-spacing"> </span>V</span>，共<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>遍。</p>
+<table>
+<thead>
+<tr>
+<th>序列长<span><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span></span></th>
+<th><span>S<span class="heti-spacing"> </span></span>大小</th>
+<th>标准实现</th>
+<th>FlashAttention</th>
+<th>计算本身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2048</td>
+<td>8 MiB</td>
+<td>69 MB / 21 μs</td>
+<td>19 MB / 6 μs</td>
+<td>2 μs</td>
+</tr>
+<tr>
+<td>8192</td>
+<td>128 MiB</td>
+<td>1082 MB / 323 μs</td>
+<td>277 MB / 83 μs</td>
+<td>35 μs</td>
+</tr>
+<tr>
+<td>32768</td>
+<td>2048 MiB</td>
+<td>17213 MB / 5138 μs</td>
+<td>4329 MB / 1292 μs</td>
+<td>556 μs</td>
+</tr>
+</tbody>
+</table>
+<p>标准<span><span class="heti-spacing"> </span><span class="arithmatex">\(O(N^2)\)</span></span>，FlashAttention <span class="arithmatex">\(O(N^2 d^2 / M)\)</span>（<span><span class="arithmatex">\(M\)</span><span class="heti-spacing"> </span></span>为<span class="heti-skip"><span class="heti-spacing"> </span>SRAM<span class="heti-spacing"> </span></span>元素数<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，论文证明了这是精确注意力算法的下界。注意力的算术强度约<span><span class="heti-spacing"> </span><span class="arithmatex">\(O(d)\)</span></span>，<span><span class="arithmatex">\(d = 128\)</span><span class="heti-spacing"> </span></span>时远低于屋脊点——<strong>优化目标是减少<span class="heti-skip"><span class="heti-spacing"> </span>HBM<span class="heti-spacing"> </span></span>访问，不是减少<span><span class="heti-spacing"> </span>FLOPs</span></strong>。</p>
+<h3 id="v1-softmax">v1：分块<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>在线<span><span class="heti-spacing"> </span>softmax</span><a class="headerlink" href="#v1-softmax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>外循环遍历<span class="heti-skip"><span class="heti-spacing"> </span>K/V<span class="heti-spacing"> </span></span>块、内循环遍历<span class="heti-skip"><span class="heti-spacing"> </span>Q<span class="heti-spacing"> </span></span>块，每读入一个<span class="heti-skip"><span class="heti-spacing"> </span>K/V<span class="heti-spacing"> </span></span>块就与所有<span class="heti-skip"><span class="heti-spacing"> </span>Q<span class="heti-spacing"> </span></span>块算一遍，块内的<span><span class="heti-spacing"> </span><span class="arithmatex">\(S_{ij}\)</span></span>、<span><span class="arithmatex">\(P_{ij}\)</span><span class="heti-spacing"> </span></span>用完即弃。</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>外循环 j（K/V 块）：加载 K_j, V_j 到 SRAM
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>    内循环 i（Q 块）：加载 Q_i, O_i, m_i, l_i
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>        S_ij   = Q_i · K_j^T / sqrt(d)            # 只在片上
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>        m_new  = max(m_i, rowmax(S_ij))
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a>        alpha  = exp(m_i - m_new)                  # 旧值的修正因子
+<a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>        l_new  = alpha * l_i + rowsum(exp(S_ij - m_new))
+<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>        O_new  = (alpha * l_i / l_new) * O_i + (exp(S_ij - m_new) / l_new) · V_j
+<a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a>        写回 O_i, m_i, l_i                          # 每次外循环都要读写一遍
+</code></pre></div>
+<p><span>v1<span class="heti-spacing"> </span></span>的短板有两处：<strong><span>(batch, head)<span class="heti-spacing"> </span></span>是唯一并行维度</strong>（推理时常只有几十个<span><span class="heti-spacing"> </span>program</span>，<span>A100<span class="heti-spacing"> </span></span>有<span class="heti-skip"><span class="heti-spacing"> </span>108<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>SM</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，以及<span class="heti-skip"><span class="heti-spacing"> </span>Q/O/m/l<span class="heti-spacing"> </span></span>被<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(T_c\)</span><span class="heti-spacing"> </span></span>次外循环反复读写。</p>
+<h3 id="v2"><span>v2<span class="heti-spacing"> </span></span>的三个改进<a class="headerlink" href="#v2" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>改进</th>
+<th>做法</th>
+<th>收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换循环顺序</td>
+<td>外循环<span class="heti-skip"><span class="heti-spacing"> </span>Q<span class="heti-spacing"> </span></span>块（并行到<span><span class="heti-spacing"> </span>Block</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，内循环<span class="heti-skip"><span class="heti-spacing"> </span>K/V<span class="heti-spacing"> </span></span>块</td>
+<td><span>O<span class="heti-spacing"> </span></span>只写回一次（原<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(2T_c\)</span><span class="heti-spacing"> </span></span>次<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，<span>Q<span class="heti-spacing"> </span></span>只读一次，外循环天然可并行</td>
+</tr>
+<tr>
+<td>延迟归一化</td>
+<td>内循环只维护未归一化<span><span class="heti-spacing"> </span><span class="arithmatex">\(\tilde{O}\)</span></span>，最后除一次<span><span class="heti-spacing"> </span><span class="arithmatex">\(l\)</span></span></td>
+<td>去掉每轮<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>次除<span class="heti-skip"><span class="heti-spacing"> </span>+ 1<span class="heti-spacing"> </span></span>次乘，<span>Tensor Core<span class="heti-spacing"> </span></span>不被打断</td>
+</tr>
+<tr>
+<td><span>Warp<span class="heti-spacing"> </span></span>沿<span class="heti-skip"><span class="heti-spacing"> </span>Q<span class="heti-spacing"> </span></span>划分</td>
+<td>每个<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>独占若干行<span><span class="heti-spacing"> </span>Q</span></td>
+<td>不必跨<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>合并<span><span class="heti-spacing"> </span>softmax</span>，消除通信与同步</td>
+</tr>
+<tr>
+<td><span>Causal<span class="heti-spacing"> </span></span>块跳过</td>
+<td>全在<span class="heti-skip"><span class="heti-spacing"> </span>mask<span class="heti-spacing"> </span></span>上方的块直接跳过</td>
+<td>因果注意力再省约一半计算</td>
+</tr>
+</tbody>
+</table>
+<p><span>A100<span class="heti-spacing"> </span></span>上<span class="heti-skip"><span class="heti-spacing"> </span>v1<span class="heti-spacing"> </span></span>只跑到峰值的<span><span class="heti-spacing"> </span>25%</span>–40%，<span>v2<span class="heti-spacing"> </span></span>到<span><span class="heti-spacing"> </span>50%</span>–73%（<span>FP16<span class="heti-spacing"> </span></span>峰值<span><span class="heti-spacing"> </span>312 TFLOPS</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：序列<span class="heti-skip"><span class="heti-spacing"> </span>1024 / 2048 / 4096 / 8192<span class="heti-spacing"> </span></span>上分别是<span><span class="heti-spacing"> </span>124</span>→196、136→218、141→227、138→222 TFLOPS。</p>
+<p>块大小不是越小越好。<span>K/V<span class="heti-spacing"> </span></span>块<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(b = 1\)</span><span class="heti-spacing"> </span></span>时一个线程块能放<span class="heti-skip"><span class="heti-spacing"> </span>128<span class="heti-spacing"> </span></span>行<span><span class="heti-spacing"> </span>Q</span>、只读<span><span class="heti-spacing"> </span>260 MiB</span>，但在线更新要做<span class="heti-skip"><span class="heti-spacing"> </span>524,288<span class="heti-spacing"> </span></span>次；<span><span class="arithmatex">\(b = 64\)</span><span class="heti-spacing"> </span></span>时读<span><span class="heti-spacing"> </span>404 MiB</span>、更新只有<span class="heti-skip"><span class="heti-spacing"> </span>12,800<span class="heti-spacing"> </span></span>次（差<span class="heti-skip"><span class="heti-spacing"> </span>41<span class="heti-spacing"> </span></span>倍<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，而且<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(b\)</span><span class="heti-spacing"> </span></span>太小时矩阵乘的一个维度为<span><span class="heti-spacing"> </span>1</span>，<span>Tensor Core<span class="heti-spacing"> </span></span>根本用不上。实际<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>取<span class="heti-skip"><span class="heti-spacing"> </span>64<span class="heti-spacing"> </span></span>或<span><span class="heti-spacing"> </span>128</span>。</p>
+<p><span>Triton<span class="heti-spacing"> </span></span>写法只需说清四件事：<span>grid<span class="heti-spacing"> </span></span>是 <code>(Q 块, batch*head)</code>；块大小是 <code>tl.constexpr</code>；循环体里 <code>tl.dot</code> 加在线<span><span class="heti-spacing"> </span>softmax</span>；越界用 <code>mask</code> 与 <code>-inf</code> 兜住。下面省略 <code>import triton</code> 与<span class="heti-skip"><span class="heti-spacing"> </span>grid<span class="heti-spacing"> </span></span>启动代码：</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="nd">@triton</span><span class="o">.</span><span class="n">jit</span>
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">_attn_fwd</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">O</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">BM</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">constexpr</span><span class="p">,</span> <span class="n">BN</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">constexpr</span><span class="p">,</span> <span class="n">D</span><span class="p">:</span> <span class="n">tl</span><span class="o">.</span><span class="n">constexpr</span><span class="p">):</span>
+<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="n">pid_m</span><span class="p">,</span> <span class="n">pid_bh</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">program_id</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">tl</span><span class="o">.</span><span class="n">program_id</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>      <span class="c1"># v2：Q 块提到 grid 上</span>
+<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a>    <span class="n">om</span><span class="p">,</span> <span class="n">od</span> <span class="o">=</span> <span class="n">pid_m</span> <span class="o">*</span> <span class="n">BM</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BM</span><span class="p">),</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a>    <span class="n">q</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">Q</span> <span class="o">+</span> <span class="n">pid_bh</span> <span class="o">*</span> <span class="n">N</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">om</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">od</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a>    <span class="n">m_i</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">full</span><span class="p">([</span><span class="n">BM</span><span class="p">],</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">);</span> <span class="n">l_i</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">BM</span><span class="p">],</span> <span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<a href="#__codelineno-4-7" id="__codelineno-4-7" name="__codelineno-4-7"></a>    <span class="n">acc</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">BM</span><span class="p">,</span> <span class="n">D</span><span class="p">],</span> <span class="n">tl</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<a href="#__codelineno-4-8" id="__codelineno-4-8" name="__codelineno-4-8"></a>    <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">BN</span><span class="p">):</span>                           <span class="c1"># 内循环：K/V 块</span>
+<a href="#__codelineno-4-9" id="__codelineno-4-9" name="__codelineno-4-9"></a>        <span class="n">on</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BN</span><span class="p">)</span>
+<a href="#__codelineno-4-10" id="__codelineno-4-10" name="__codelineno-4-10"></a>        <span class="n">k</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">K</span> <span class="o">+</span> <span class="n">pid_bh</span> <span class="o">*</span> <span class="n">N</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">on</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">od</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+<a href="#__codelineno-4-11" id="__codelineno-4-11" name="__codelineno-4-11"></a>        <span class="n">v</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">V</span> <span class="o">+</span> <span class="n">pid_bh</span> <span class="o">*</span> <span class="n">N</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">on</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">od</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+<a href="#__codelineno-4-12" id="__codelineno-4-12" name="__codelineno-4-12"></a>        <span class="n">s</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">tl</span><span class="o">.</span><span class="n">trans</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="o">*</span> <span class="n">scale</span>
+<a href="#__codelineno-4-13" id="__codelineno-4-13" name="__codelineno-4-13"></a>        <span class="n">m_new</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">m_i</span><span class="p">,</span> <span class="n">tl</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a>        <span class="n">p</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">m_new</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]);</span> <span class="n">alpha</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">m_i</span> <span class="o">-</span> <span class="n">m_new</span><span class="p">)</span>
+<a href="#__codelineno-4-15" id="__codelineno-4-15" name="__codelineno-4-15"></a>        <span class="n">l_i</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">l_i</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a href="#__codelineno-4-16" id="__codelineno-4-16" name="__codelineno-4-16"></a>        <span class="n">acc</span> <span class="o">=</span> <span class="n">acc</span> <span class="o">*</span> <span class="n">alpha</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">tl</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">float16</span><span class="p">),</span> <span class="n">v</span><span class="p">);</span> <span class="n">m_i</span> <span class="o">=</span> <span class="n">m_new</span>
+<a href="#__codelineno-4-17" id="__codelineno-4-17" name="__codelineno-4-17"></a>    <span class="n">tl</span><span class="o">.</span><span class="n">store</span><span class="p">(</span><span class="n">O</span> <span class="o">+</span> <span class="n">pid_bh</span> <span class="o">*</span> <span class="n">N</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">om</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">D</span> <span class="o">+</span> <span class="n">od</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="p">(</span><span class="n">acc</span> <span class="o">/</span> <span class="n">l_i</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">O</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">element_ty</span><span class="p">))</span>
+</code></pre></div>
+<h2 id="decode-kernel"><span>Decode<span class="heti-spacing"> </span></span>阶段的注意力<span><span class="heti-spacing"> </span>kernel</span><a class="headerlink" href="#decode-kernel" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="gemv">为什么退化成<span><span class="heti-spacing"> </span>GEMV</span><a class="headerlink" href="#gemv" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>decode<span class="heti-spacing"> </span></span>每步每个请求只有<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>个查询，要读完上下文里所有<span><span class="heti-spacing"> </span>k</span>、v；每读一个<span><span class="heti-spacing"> </span>k</span>（<span><span class="arithmatex">\(d\)</span><span class="heti-spacing"> </span></span>个数）只做一次点积，算术强度约<span><span class="heti-spacing"> </span>1</span>。<span>GQA<span class="heti-spacing"> </span></span>让<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>个查询头共用一组<span><span class="heti-spacing"> </span>KV</span>（<span>Llama-3-8B<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>32<span class="heti-spacing"> </span></span>头分<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>组<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，强度也只到<span><span class="heti-spacing"> </span>4</span>，离<span class="heti-skip"><span class="heti-spacing"> </span>295<span class="heti-spacing"> </span></span>差两个数量级。所以 <strong><span>decode<span class="heti-spacing"> </span></span>注意力是纯带宽问题</strong>：<span><span class="arithmatex">\(T \approx\)</span> KV<span class="heti-spacing"> </span></span>字节数<span class="heti-skip"><span class="heti-spacing"> </span>÷<span class="heti-spacing"> </span></span>带宽。</p>
+<h3 id="block-table-kv">按<span class="heti-skip"><span class="heti-spacing"> </span>block table<span class="heti-spacing"> </span></span>读<span><span class="heti-spacing"> </span>KV</span><a class="headerlink" href="#block-table-kv" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<div class="arithmatex">\[
+\text{物理块} = \text{block\_table}[i \div B],\qquad \text{块内位置} = i \bmod B
+\]</div>
+<p><span>vLLM<span class="heti-spacing"> </span></span>默认<span><span class="heti-spacing"> </span><span class="arithmatex">\(B = 16\)</span></span>。<span>kernel<span class="heti-spacing"> </span></span>的输入是<span><span class="heti-spacing"> </span>q</span>、整个<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>池、块表与上下文长度；按逻辑块顺序查表算地址，读进片上，用在线<span class="heti-skip"><span class="heti-spacing"> </span>softmax<span class="heti-spacing"> </span></span>更新<span><span class="heti-spacing"> </span><span class="arithmatex">\((m, l, acc)\)</span></span>，最后一块按上下文长度截断。块内<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>连续存放，只要<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(B\)</span><span class="heti-spacing"> </span></span>不太小，每次仍是一段连续读；多读一张块表、多算一次地址就是全部“查表开销”。</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">B</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span>                                     <span class="c1"># 示意：每块 4 个 token、头维度 8</span>
+<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">k_pool</span><span class="p">,</span> <span class="n">v_pool</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="n">table</span><span class="p">,</span> <span class="n">ctx</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="mi">18</span>               <span class="c1"># 块表；最后一块只用了 2 个位置</span>
+<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">paged_decode</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">parts</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a>    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>
+<a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a>    <span class="k">for</span> <span class="n">seg</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">ctx</span><span class="p">),</span> <span class="n">parts</span><span class="p">):</span>        <span class="c1"># 沿上下文切段并行</span>
+<a href="#__codelineno-5-9" id="__codelineno-5-9" name="__codelineno-5-9"></a>        <span class="n">blk</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="n">i</span> <span class="o">//</span> <span class="n">B</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">];</span> <span class="n">off</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="n">B</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">seg</span><span class="p">]</span>
+<a href="#__codelineno-5-10" id="__codelineno-5-10" name="__codelineno-5-10"></a>        <span class="n">x</span> <span class="o">=</span> <span class="n">k_pool</span><span class="p">[</span><span class="n">blk</span><span class="p">,</span> <span class="n">off</span><span class="p">]</span> <span class="o">@</span> <span class="n">q</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a href="#__codelineno-5-11" id="__codelineno-5-11" name="__codelineno-5-11"></a>        <span class="n">m</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">();</span> <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span>
+<a href="#__codelineno-5-12" id="__codelineno-5-12" name="__codelineno-5-12"></a>        <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">e</span> <span class="o">@</span> <span class="n">v_pool</span><span class="p">[</span><span class="n">blk</span><span class="p">,</span> <span class="n">off</span><span class="p">]))</span>
+<a href="#__codelineno-5-13" id="__codelineno-5-13" name="__codelineno-5-13"></a>    <span class="n">M</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pieces</span><span class="p">)</span>                            <span class="c1"># 同一套合并公式</span>
+<a href="#__codelineno-5-14" id="__codelineno-5-14" name="__codelineno-5-14"></a>    <span class="n">l</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pieces</span><span class="p">)</span>
+<a href="#__codelineno-5-15" id="__codelineno-5-15" name="__codelineno-5-15"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pieces</span><span class="p">)</span> <span class="o">/</span> <span class="n">l</span>  <span class="c1"># 与不切段完全相同</span>
+</code></pre></div>
+<h3 id="flashdecoding-split-k">并行度：<span>FlashDecoding<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>split-K</span><a class="headerlink" href="#flashdecoding-split-k" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>“请求<span class="heti-skip"><span class="heti-spacing"> </span>× KV<span class="heti-spacing"> </span></span>头”是最自然的分工。<span>batch = 64<span class="heti-spacing"> </span></span>时有<span class="heti-skip"><span class="heti-spacing"> </span>512<span class="heti-spacing"> </span></span>个单元，<span>132<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>都有活干；batch = 1、上下文<span class="heti-skip"><span class="heti-spacing"> </span>32768<span class="heti-spacing"> </span></span>时只有 <strong><span>8<span class="heti-spacing"> </span></span>个</strong>单元，绝大多数<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>空转。</p>
+<table>
+<thead>
+<tr>
+<th>批大小</th>
+<th>上下文</th>
+<th>要读的<span><span class="heti-spacing"> </span>KV</span></th>
+<th>工作单元（不切<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>每<span class="heti-skip"><span class="heti-spacing"> </span>512 token<span class="heti-spacing"> </span></span>切）</th>
+<th>估算耗时（不切<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>切）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>32768</td>
+<td>128 MiB</td>
+<td>8 / 512</td>
+<td>661 μs / 40 μs</td>
+</tr>
+<tr>
+<td>64</td>
+<td>4096</td>
+<td>1024 MiB</td>
+<td>512 / 4096</td>
+<td>321 μs / 321 μs</td>
+</tr>
+</tbody>
+</table>
+<p>沿上下文再切一刀（<strong>Flash-Decoding</strong>，也叫<span><span class="heti-spacing"> </span>split-K</span>，切的是<span class="heti-skip"><span class="heti-spacing"> </span>K<span class="heti-spacing"> </span></span>的长度方向<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，每段只算本段的<span><span class="heti-spacing"> </span><span class="arithmatex">\((m, l, acc)\)</span></span>，最后用一个小归约<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>按在线公式合并，结果与不切完全相同。代价是每段多写一组统计量、多一个<span><span class="heti-spacing"> </span>kernel</span>；批已经很大时没有收益，所以真实<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>按<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>与上下文长度自动决定切不切。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>切段会改变浮点结果：加减不满足结合律，同一行<span class="heti-skip"><span class="heti-spacing"> </span>4096<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>BF16<span class="heti-spacing"> </span></span>的平方和，一段加到底与精确值差约<span class="heti-skip"><span class="heti-spacing"> </span>111<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>ULP</span>，切<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>段只差约<span class="heti-skip"><span class="heti-spacing"> </span>9<span class="heti-spacing"> </span></span>个；固定<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>个局部和的<span class="heti-skip"><span class="heti-spacing"> </span>40,320<span class="heti-spacing"> </span></span>种合并次序能得出<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>个不同的<span class="heti-skip"><span class="heti-spacing"> </span>FP32<span class="heti-spacing"> </span></span>结果。若段数随<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>变化，<strong>同一请求在不同<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>里会算出不同输出</strong>，这是<span class="heti-skip"><span class="heti-spacing"> </span>RL<span class="heti-spacing"> </span></span>训练与推理解码对齐时真实的事故来源。</p>
+</div>
+<p><span>GQA<span class="heti-spacing"> </span></span>的复用则落在<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>内部：不要真的 <code>repeat_kv</code> 复制一遍，而是用块内偏移或广播索引，让<span class="heti-skip"><span class="heti-spacing"> </span>4<span class="heti-spacing"> </span></span>个查询头共享同一份片上<span><span class="heti-spacing"> </span>KV</span>——这正是<a href="../../DL2LLM/MiniMind/Attention/"><span class="heti-skip"><span class="heti-spacing"> </span>Attention<span class="heti-spacing"> </span></span></a>里“<span>GQA<span class="heti-spacing"> </span></span>计算量不变、只省存储与带宽”的落地方式。</p>
+<h2 id="pagedattention-kernel"><span>PagedAttention<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>视角<a class="headerlink" href="#pagedattention-kernel" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>分页是“<span>KV<span class="heti-spacing"> </span></span>怎么存”，上面那套是“分页存的<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>怎么读”，两者合起来才是<span class="heti-skip"><span class="heti-spacing"> </span>vLLM<span class="heti-spacing"> </span></span>论文里的<span><span class="heti-spacing"> </span>PagedAttention</span>。从<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>看它带来三件事：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>表现</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>间接寻址</td>
+<td>逻辑位置到物理块要走一次表查找</td>
+<td>表很小（每<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>一项<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，读完驻留片上，开销可忽略</td>
+</tr>
+<tr>
+<td>非连续<span><span class="heti-spacing"> </span>KV</span></td>
+<td>相邻<span class="heti-skip"><span class="heti-spacing"> </span>token<span class="heti-spacing"> </span></span>可能在不同物理块</td>
+<td>以块为单位循环，块内<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>个连续，仍能合并访存</td>
+</tr>
+<tr>
+<td>变长</td>
+<td>每请求块数不同、最后一块不满</td>
+<td>按 <code>seq_len</code> 截断尾块；一个<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>服务整个<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>需要<span class="heti-skip"><span class="heti-spacing"> </span>varlen<span class="heti-spacing"> </span></span>接口</td>
+</tr>
+</tbody>
+</table>
+<p>正因为形状不规整，<span>decode<span class="heti-spacing"> </span></span>无法直接套用<span class="heti-skip"><span class="heti-spacing"> </span>prefill<span class="heti-spacing"> </span></span>那套按<span class="heti-skip"><span class="heti-spacing"> </span>Q<span class="heti-spacing"> </span></span>块并行的切法，才需要前面的<span class="heti-skip"><span class="heti-spacing"> </span>split-K<span class="heti-spacing"> </span></span>与自适应切段；而<span class="heti-skip"><span class="heti-spacing"> </span>prefill<span class="heti-spacing"> </span></span>形状规整、算术强度高，<span>FlashAttention<span class="heti-spacing"> </span></span>原版最合适。这就是现代引擎同时挂多个<span class="heti-skip"><span class="heti-spacing"> </span>attention<span class="heti-spacing"> </span></span>后端的根本原因，后端的切换逻辑见<a href="../05-triton-compiler/"><span class="heti-skip"><span class="heti-spacing"> </span>Triton<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>AI<span class="heti-spacing"> </span></span>编译器</a>。</p>
+<h2 id="_8">如何判断优化是否有效<a class="headerlink" href="#_8" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>只看“用了峰值的百分之几”会误判。标准是<strong>它离自己所在区域的那条屋顶还有多远</strong>：</p>
+<div class="arithmatex">\[
+I = \frac{\text{FLOPs}}{\text{Bytes}},\qquad \text{可达速度} = \min(P,\; I \times B),\qquad I^* = P/B
+\]</div>
+<p><span>H100 BF16<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span><span class="arithmatex">\(I^* \approx 295\)</span></span>。对照本篇的几个算子：</p>
+<table>
+<thead>
+<tr>
+<th>算子</th>
+<th>算术强度</th>
+<th>所在区域</th>
+<th>该看什么</th>
+<th>实测参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐元素运算</td>
+<td>0.25</td>
+<td>斜线</td>
+<td>有效带宽</td>
+<td>融合后接近标称带宽</td>
+</tr>
+<tr>
+<td>Reduce</td>
+<td>0.25</td>
+<td>斜线</td>
+<td>有效带宽</td>
+<td>85%（<span>A100<span class="heti-spacing"> </span></span>约<span><span class="heti-spacing"> </span>1733 GB/s</span>）</td>
+</tr>
+<tr>
+<td><span>decode<span class="heti-spacing"> </span></span>注意力（GQA）</td>
+<td>4</td>
+<td>斜线</td>
+<td>有效带宽</td>
+<td>取决于切段是否用满<span><span class="heti-spacing"> </span>SM</span></td>
+</tr>
+<tr>
+<td><span>GEMM 128<span class="heti-spacing"> </span></span>分块</td>
+<td>32</td>
+<td>水平线</td>
+<td><span>TFLOPS<span class="heti-spacing"> </span></span>占峰值</td>
+<td>双缓冲后<span><span class="heti-spacing"> </span>90%</span>–97% cuBLAS</td>
+</tr>
+<tr>
+<td>FlashAttention v2</td>
+<td><span><span class="arithmatex">\(O(d)\)</span><span class="heti-spacing"> </span></span>但已融合</td>
+<td>水平线</td>
+<td><span>TFLOPS<span class="heti-spacing"> </span></span>占峰值</td>
+<td>50%–73%（A100）</td>
+</tr>
+</tbody>
+</table>
+<p>配套三件事：<strong>读<span class="heti-skip"><span class="heti-spacing"> </span>Nsight Compute<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>SOL<span class="heti-spacing"> </span></span>面板</strong>，看<span class="heti-skip"><span class="heti-spacing"> </span>Memory<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Compute Throughput<span class="heti-spacing"> </span></span>哪个先到顶（<span>stall<span class="heti-spacing"> </span></span>里 <code>Long Scoreboard</code> 是等全局访存，<code>MIO Throttle</code> 是共享内存指令压力过大<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；<strong>把实测点叠回<span><span class="heti-spacing"> </span>Roofline</span></strong>，区分“带宽用不满”（访存模式、并行度不足）与“算力用不满”（非<span class="heti-skip"><span class="heti-spacing"> </span>GEMM<span class="heti-spacing"> </span></span>指令打断、<span>Tensor Core<span class="heti-spacing"> </span></span>等待<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；<strong>注意计时口径</strong>，异步执行下不 <code>torch.cuda.synchronize()</code> 量到的只是发射时间，第一次调用还要算编译与<span><span class="heti-spacing"> </span>autotune</span>。</p>
+<h2 id="_9">本篇小结<a class="headerlink" href="#_9" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>算子</th>
+<th>瓶颈</th>
+<th>关键手法</th>
+<th>关键数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算子融合</td>
+<td>逐元素卡带宽</td>
+<td>中间结果留片上</td>
+<td><span>SwiGLU 8<span class="heti-spacing"> </span></span>遍<span><span class="heti-spacing"> </span>280 μs</span> → <span>3<span class="heti-spacing"> </span></span>遍<span><span class="heti-spacing"> </span>105 μs</span></td>
+</tr>
+<tr>
+<td>Reduce</td>
+<td>访存</td>
+<td>步长反转、shuffle、float4、Grid Stride</td>
+<td>15% → <span>85%<span class="heti-spacing"> </span></span>带宽</td>
+</tr>
+<tr>
+<td>GEMM</td>
+<td>先访存后算力</td>
+<td>三级<span><span class="heti-spacing"> </span>tiling</span>、外积、Z-order、双缓冲；波次上<span><span class="heti-spacing"> </span>split-K</span></td>
+<td>0.25 → 32 FLOPs/Byte</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>扫描遍数</td>
+<td>在线递推合并<span class="heti-skip"><span class="heti-spacing"> </span>max<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>sum</span></td>
+<td><span>3<span class="heti-spacing"> </span></span>遍 → <span>2<span class="heti-spacing"> </span></span>遍，<span>75%<span class="heti-spacing"> </span></span>带宽</td>
+</tr>
+<tr>
+<td>FlashAttention</td>
+<td><span><span class="arithmatex">\(s^2\)</span><span class="heti-spacing"> </span></span>中间矩阵</td>
+<td>分块<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>在线<span><span class="heti-spacing"> </span>softmax</span></td>
+<td>1082 MB → 277 MB</td>
+</tr>
+<tr>
+<td>FA v2</td>
+<td><span>SM<span class="heti-spacing"> </span></span>利用率与非<span class="heti-skip"><span class="heti-spacing"> </span>GEMM<span class="heti-spacing"> </span></span>指令</td>
+<td><span>Q<span class="heti-spacing"> </span></span>外循环、延迟归一化、<span>warp<span class="heti-spacing"> </span></span>沿<span><span class="heti-spacing"> </span>Q</span></td>
+<td>25%–40% → 50%–73%</td>
+</tr>
+<tr>
+<td><span>Decode<span class="heti-spacing"> </span></span>注意力</td>
+<td>带宽<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>并行度</td>
+<td>按块表读、split-K、<span>GQA<span class="heti-spacing"> </span></span>复用</td>
+<td>661 μs → 40 μs</td>
+</tr>
+<tr>
+<td>PagedAttention</td>
+<td>非连续<span><span class="heti-spacing"> </span>KV</span></td>
+<td>块级间接寻址，块内连续</td>
+<td>默认块<span class="heti-skip"><span class="heti-spacing"> </span>16<span class="heti-spacing"> </span></span>个<span><span class="heti-spacing"> </span>token</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="qa">Q&amp;A<a class="headerlink" href="#qa" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>为什么<span class="heti-skip"><span class="heti-spacing"> </span>GEMM<span class="heti-spacing"> </span></span>一定要分块？分块之后为什么还要三级？</p>
+<p>朴素实现每个输出元素都要把<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>的一行、<span>B<span class="heti-spacing"> </span></span>的一列从显存读一遍，算术强度只有<span><span class="heti-spacing"> </span>0.25</span>，远低于屋脊点。分块让同一块<span><span class="heti-spacing"> </span>A</span>、<span>B<span class="heti-spacing"> </span></span>服务<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(BM \times BN\)</span><span class="heti-spacing"> </span></span>个输出，强度抬到<span><span class="heti-spacing"> </span><span class="arithmatex">\(BM \cdot BN / 2(BM+BN)\)</span></span>，<span>128<span class="heti-spacing"> </span></span>分块时是<span><span class="heti-spacing"> </span>32</span>。三级是因为每往下一层存储更小更快：<span>Block<span class="heti-spacing"> </span></span>级把数据从显存搬进共享内存，<span>warp<span class="heti-spacing"> </span></span>级搬进寄存器，指令级送进<span><span class="heti-spacing"> </span>Tensor Core</span>；数据每上一层就被尽量多复用一次，下一层流量就少一截。</p>
+</li>
+<li>
+<p><span>online softmax<span class="heti-spacing"> </span></span>为什么能一遍算完？是不是近似算法？</p>
+<p>它维护“到目前为止”的最大值<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(m\)</span><span class="heti-spacing"> </span></span>与指数和<span><span class="heti-spacing"> </span><span class="arithmatex">\(d\)</span></span>，新块到来时先算新的<span><span class="heti-spacing"> </span><span class="arithmatex">\(m\)</span></span>，再把旧值乘<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(e^{m_{\text{old}} - m_{\text{new}}}\)</span><span class="heti-spacing"> </span></span>换算到新基准，加上本块贡献。依据是恒等式<span><span class="heti-spacing"> </span><span class="arithmatex">\(e^{x-m_{\text{new}}} = e^{x-m_{\text{old}}} \cdot e^{m_{\text{old}}-m_{\text{new}}}\)</span></span>，是精确变换，与先算完整行完全一致，只有浮点加法顺序带来的舍入差。它把三遍扫描压成两遍（<span>FlashAttention<span class="heti-spacing"> </span></span>里连乘<span class="heti-skip"><span class="heti-spacing"> </span>V<span class="heti-spacing"> </span></span>也一起融进去<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，代价是每步多几次 <code>exp</code>，但访存受限时这点计算被访存延迟掩盖。</p>
+</li>
+<li>
+<p><span>FlashAttention<span class="heti-spacing"> </span></span>省的是显存还是计算？</p>
+<p>省的是显存与显存带宽，计算量一点没少，训练时因为要重算<span><span class="heti-spacing"> </span>S</span>、<span>P<span class="heti-spacing"> </span></span>还会多做一些。价值在于把注意力的算术强度从被<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(s^2\)</span><span class="heti-spacing"> </span></span>中间矩阵拖住的水平，抬到能用上<span class="heti-skip"><span class="heti-spacing"> </span>Tensor Core<span class="heti-spacing"> </span></span>的程度：<span><span class="arithmatex">\(s = 8192\)</span><span class="heti-spacing"> </span></span>时标准实现读写<span><span class="heti-spacing"> </span>1082 MB</span>、要<span><span class="heti-spacing"> </span>323 μs</span>，而真正的两次矩阵乘只要<span><span class="heti-spacing"> </span>35 μs</span>。省显存是附带收益：额外占用从<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(O(N^2)\)</span><span class="heti-spacing"> </span></span>降到<span><span class="heti-spacing"> </span><span class="arithmatex">\(O(N)\)</span></span>，长上下文才放得下。</p>
+</li>
+<li>
+<p><span>decode<span class="heti-spacing"> </span></span>的注意力只有<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>个查询，为什么还会<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>不够用？</p>
+<p>并行只能来自“请求<span class="heti-skip"><span class="heti-spacing"> </span>× KV<span class="heti-spacing"> </span></span>头”。<span>batch = 1<span class="heti-spacing"> </span></span>时<span class="heti-skip"><span class="heti-spacing"> </span>Llama-3-8B<span class="heti-spacing"> </span></span>只有<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>KV<span class="heti-spacing"> </span></span>头，也就是<span class="heti-skip"><span class="heti-spacing"> </span>8<span class="heti-spacing"> </span></span>个工作单元，<span>132<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>里<span class="heti-skip"><span class="heti-spacing"> </span>124<span class="heti-spacing"> </span></span>个空转，而每个单元要顺序读完整个上下文，带宽根本跑不满。解决办法是沿上下文切段（Flash-Decoding / split-K<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，每段独立算<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\((m, l, acc)\)</span><span class="heti-spacing"> </span></span>再用在线公式归约，<span>32768<span class="heti-spacing"> </span></span>上下文从<span class="heti-skip"><span class="heti-spacing"> </span>661 μs<span class="heti-spacing"> </span></span>降到<span><span class="heti-spacing"> </span>40 μs</span>。切段不是近似，但会改变浮点结果，所以段数不能随<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>变。</p>
+</li>
+<li>
+<p>一个<span class="heti-skip"><span class="heti-spacing"> </span>kernel<span class="heti-spacing"> </span></span>的带宽利用率只有<span><span class="heti-spacing"> </span>70%</span>，还能怎么优化？</p>
+<p>先确认口径：理论峰值本身要打折（ECC、时钟<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，<span>STREAM<span class="heti-spacing"> </span></span>类测试<span><span class="heti-spacing"> </span>70%</span>–<span>90%<span class="heti-spacing"> </span></span>就算好成绩，<span>85%<span class="heti-spacing"> </span></span>左右往往是实际上限。如果确实偏低，按四类原因排查：访存是否合并（相邻线程读相邻地址<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、是否有<span><span class="heti-spacing"> </span>bank conflict</span>（<span>float4<span class="heti-spacing"> </span></span>下看<span><span class="heti-spacing"> </span>quarter-warp</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、同步是否过多（能否用<span class="heti-skip"><span class="heti-spacing"> </span>warp<span class="heti-spacing"> </span></span>内<span class="heti-skip"><span class="heti-spacing"> </span>shuffle<span class="heti-spacing"> </span></span>替掉 <code>__syncthreads()</code><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、并行度是否够（块数是否远小于<span class="heti-skip"><span class="heti-spacing"> </span>SM<span class="heti-spacing"> </span></span>数，是否需要<span class="heti-skip"><span class="heti-spacing"> </span>Grid Stride<span class="heti-spacing"> </span></span>或<span><span class="heti-spacing"> </span>split-K</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。用<span class="heti-skip"><span class="heti-spacing"> </span>Nsight Compute<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Memory Throughput<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Warp State<span class="heti-spacing"> </span></span>面板可以逐项定位。</p>
+</li>
+</ol>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="最后更新">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月13日 12:00:44 CST">2026年12月13日 12:00:44</span>
+</span>
+</aside>
+<!-- Giscus -->
+<h2 id="__comments">评论</h2>
+<!-- 这里改成你的Giscus代码 -->
+<script async="" crossorigin="anonymous" data-category="General" data-category-id="DIC_kwDOQ48d-s4C05yJ" data-emit-metadata="0" data-input-position="bottom" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="fishedCat/fishedCat.github.io" data-repo-id="R_kgDOQ48d-g" data-strict="0" data-theme="light" src="https://giscus.app/client.js">
+</script>
+<!-- Reload on palette change -->
+<script>
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object")
+        if (palette.color.scheme === "slate") {
+            var giscus = document.querySelector("script[src*=giscus]")
+            giscus.setAttribute("data-theme", "dark")
+        }
+
+    /* Register event handlers after documented loaded */
+    document.addEventListener("DOMContentLoaded", function () {
+        var ref = document.querySelector("[data-md-component=palette]")
+        ref.addEventListener("change", function () {
+            var palette = __md_get("__palette")
+            if (palette && typeof palette.color === "object") {
+                var theme = palette.color.scheme === "slate" ? "dark" : "light"
+
+                /* Instruct Giscus to change theme */
+                var frame = document.querySelector(".giscus-frame")
+                frame.contentWindow.postMessage(
+                    { giscus: { setConfig: { theme } } },
+                    "https://giscus.app"
+                )
+            }
+        })
+    })
+</script>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 <a href="https://github.com/fishedCat" rel="noopener" target="_blank">fishedCat</a>
+</div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/fishedCat/" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "../..", "features": ["content.code.annotate", "navigation.tracking", "navigation.tabs", "navigation.indexes", "navigation.top"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+<script src="../../js/baidu-tongji.js"></script>
+<script src="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+<script src="../../js/katex.js"></script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="../../js/mathjax.js"></script>
+</body>
+</html>
