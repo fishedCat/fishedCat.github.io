@@ -69,58 +69,6 @@
          <lastmod>2026-12-13</lastmod>
     </url>
     <url>
-         <loc>https://fishedCat.github.io/CloudComputing/01-cloud-overview/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/02-cloud-services/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/03-service-models/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/04-virtualization/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/05-virtualization-tools/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/06-cloud-storage/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/07-batch-computing/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/08-stream-computing/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/09-graph-computing/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/10-distributed-frameworks/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/11-control-strategies/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/12-serverless/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
-         <loc>https://fishedCat.github.io/CloudComputing/appendix-computing-practice/</loc>
-         <lastmod>2026-12-13</lastmod>
-    </url>
-    <url>
          <loc>https://fishedCat.github.io/CloudComputing/exam-guide/</loc>
          <lastmod>2026-12-13</lastmod>
     </url>
@@ -166,6 +114,58 @@
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/10-practice/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part1-basics/01-cloud-overview/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part1-basics/02-cloud-services/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part1-basics/03-service-models/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part2-virtualization/04-virtualization/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part2-virtualization/05-virtualization-tools/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/06-cloud-storage/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/07-batch-computing/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/08-stream-computing/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/09-graph-computing/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/10-distributed-frameworks/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/appendix-computing-practice/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part4-control/11-control-strategies/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/CloudComputing/part5-serverless/12-serverless/</loc>
          <lastmod>2026-12-13</lastmod>
     </url>
     <url>
