@@ -1140,40 +1140,40 @@
       1. 虚拟化资源管理工具概述
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2-openstack">
-<span class="md-ellipsis">
-      2. 虚拟机管理：OpenStack
-    </span>
-</a>
-<nav aria-label="2. 虚拟机管理：OpenStack" class="md-nav">
+<nav aria-label="1. 虚拟化资源管理工具概述" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#21">
+<a class="md-nav__link" href="#11">
 <span class="md-ellipsis">
-      2.1 总体结构
+      1.1 管理工具是什么
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#22-keystone">
+<a class="md-nav__link" href="#12-eucalyptus">
 <span class="md-ellipsis">
-      2.2 Keystone 的管理机制
+      1.2 Eucalyptus
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#23-nova">
+<a class="md-nav__link" href="#13-opennebula">
 <span class="md-ellipsis">
-      2.3 Nova 的计算管理
+      1.3 OpenNebula
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#24">
+<a class="md-nav__link" href="#14-cloudstack">
 <span class="md-ellipsis">
-      2.4 其他管理
+      1.4 CloudStack
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#15-openstack">
+<span class="md-ellipsis">
+      1.5 OpenStack
     </span>
 </a>
 </li>
@@ -1181,38 +1181,77 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#3-kubernetes">
+<a class="md-nav__link" href="#2-openstack">
 <span class="md-ellipsis">
-      3. 容器管理：Kubernetes
+      2. OpenStack 总体架构
     </span>
 </a>
-<nav aria-label="3. 容器管理：Kubernetes" class="md-nav">
+<nav aria-label="2. OpenStack 总体架构" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21">
+<span class="md-ellipsis">
+      2.1 五层基本架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22">
+<span class="md-ellipsis">
+      2.2 核心功能模块
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23">
+<span class="md-ellipsis">
+      2.3 部署方式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-glance">
+<span class="md-ellipsis">
+      3. 镜像管理：Glance
+    </span>
+</a>
+<nav aria-label="3. 镜像管理：Glance" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#31">
 <span class="md-ellipsis">
-      3.1 总体结构
+      3.1 镜像与实例
     </span>
 </a>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#32">
 <span class="md-ellipsis">
-      3.2 容器调度策略
+      3.2 镜像的组成：元数据 + 内容
     </span>
 </a>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#33">
 <span class="md-ellipsis">
-      3.3 容器管理要点
+      3.3 镜像管理的主要操作
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#34-openstack-kubernetes">
+<a class="md-nav__link" href="#34-glance">
 <span class="md-ellipsis">
-      3.4 OpenStack 与 Kubernetes 的对比
+      3.4 Glance 架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#35">
+<span class="md-ellipsis">
+      3.5 镜像状态
     </span>
 </a>
 </li>
@@ -1220,9 +1259,240 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4">
+<a class="md-nav__link" href="#4-nova">
 <span class="md-ellipsis">
-      4. 小结
+      4. 计算管理：Nova
+    </span>
+</a>
+<nav aria-label="4. 计算管理：Nova" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-nova">
+<span class="md-ellipsis">
+      4.1 Nova 的核心职责
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-nova">
+<span class="md-ellipsis">
+      4.2 Nova 组件
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#43-nova">
+<span class="md-ellipsis">
+      4.3 Nova 部署架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#44">
+<span class="md-ellipsis">
+      4.4 创建虚拟机的工作流程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-keystone">
+<span class="md-ellipsis">
+      5. 权限管理：Keystone
+    </span>
+</a>
+<nav aria-label="5. 权限管理：Keystone" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 权限管理的核心内容
+    </span>
+</a>
+<nav aria-label="5.1 权限管理的核心内容" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      认证：用户、租户、角色
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      目录、令牌、策略
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-keystone">
+<span class="md-ellipsis">
+      5.2 Keystone 核心概念
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-keystone">
+<span class="md-ellipsis">
+      5.3 Keystone 权限过程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-neutron">
+<span class="md-ellipsis">
+      6. 网络管理：Neutron
+    </span>
+</a>
+<nav aria-label="6. 网络管理：Neutron" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61">
+<span class="md-ellipsis">
+      6.1 网络管理要做什么
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-neutron">
+<span class="md-ellipsis">
+      6.2 Neutron 组件
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63-neutron">
+<span class="md-ellipsis">
+      6.3 Neutron 部署架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#64-neutron">
+<span class="md-ellipsis">
+      6.4 Neutron 网络模式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-cinder-swift">
+<span class="md-ellipsis">
+      7. 存储管理：Cinder 与 Swift
+    </span>
+</a>
+<nav aria-label="7. 存储管理：Cinder 与 Swift" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71">
+<span class="md-ellipsis">
+      7.1 两类存储管理
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-cinder">
+<span class="md-ellipsis">
+      7.2 Cinder
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-swift">
+<span class="md-ellipsis">
+      7.3 Swift
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-kubernetes">
+<span class="md-ellipsis">
+      8. 容器管理：Kubernetes
+    </span>
+</a>
+<nav aria-label="8. 容器管理：Kubernetes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81">
+<span class="md-ellipsis">
+      8.1 容器管理要做什么
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-kubernetes">
+<span class="md-ellipsis">
+      8.2 Kubernetes 架构
+    </span>
+</a>
+<nav aria-label="8.2 Kubernetes 架构" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      控制节点
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      工作节点
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-pod">
+<span class="md-ellipsis">
+      8.3 创建 Pod 的流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#84">
+<span class="md-ellipsis">
+      8.4 容器调度策略
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#85-kubernetes">
+<span class="md-ellipsis">
+      8.5 Kubernetes 核心对象
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#86-openstack-kubernetes">
+<span class="md-ellipsis">
+      8.6 OpenStack 与 Kubernetes 对比
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 小结
     </span>
 </a>
 </li>
@@ -1529,40 +1799,40 @@
       1. 虚拟化资源管理工具概述
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2-openstack">
-<span class="md-ellipsis">
-      2. 虚拟机管理：OpenStack
-    </span>
-</a>
-<nav aria-label="2. 虚拟机管理：OpenStack" class="md-nav">
+<nav aria-label="1. 虚拟化资源管理工具概述" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#21">
+<a class="md-nav__link" href="#11">
 <span class="md-ellipsis">
-      2.1 总体结构
+      1.1 管理工具是什么
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#22-keystone">
+<a class="md-nav__link" href="#12-eucalyptus">
 <span class="md-ellipsis">
-      2.2 Keystone 的管理机制
+      1.2 Eucalyptus
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#23-nova">
+<a class="md-nav__link" href="#13-opennebula">
 <span class="md-ellipsis">
-      2.3 Nova 的计算管理
+      1.3 OpenNebula
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#24">
+<a class="md-nav__link" href="#14-cloudstack">
 <span class="md-ellipsis">
-      2.4 其他管理
+      1.4 CloudStack
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#15-openstack">
+<span class="md-ellipsis">
+      1.5 OpenStack
     </span>
 </a>
 </li>
@@ -1570,38 +1840,77 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#3-kubernetes">
+<a class="md-nav__link" href="#2-openstack">
 <span class="md-ellipsis">
-      3. 容器管理：Kubernetes
+      2. OpenStack 总体架构
     </span>
 </a>
-<nav aria-label="3. 容器管理：Kubernetes" class="md-nav">
+<nav aria-label="2. OpenStack 总体架构" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21">
+<span class="md-ellipsis">
+      2.1 五层基本架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22">
+<span class="md-ellipsis">
+      2.2 核心功能模块
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23">
+<span class="md-ellipsis">
+      2.3 部署方式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-glance">
+<span class="md-ellipsis">
+      3. 镜像管理：Glance
+    </span>
+</a>
+<nav aria-label="3. 镜像管理：Glance" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#31">
 <span class="md-ellipsis">
-      3.1 总体结构
+      3.1 镜像与实例
     </span>
 </a>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#32">
 <span class="md-ellipsis">
-      3.2 容器调度策略
+      3.2 镜像的组成：元数据 + 内容
     </span>
 </a>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#33">
 <span class="md-ellipsis">
-      3.3 容器管理要点
+      3.3 镜像管理的主要操作
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#34-openstack-kubernetes">
+<a class="md-nav__link" href="#34-glance">
 <span class="md-ellipsis">
-      3.4 OpenStack 与 Kubernetes 的对比
+      3.4 Glance 架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#35">
+<span class="md-ellipsis">
+      3.5 镜像状态
     </span>
 </a>
 </li>
@@ -1609,9 +1918,240 @@
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#4">
+<a class="md-nav__link" href="#4-nova">
 <span class="md-ellipsis">
-      4. 小结
+      4. 计算管理：Nova
+    </span>
+</a>
+<nav aria-label="4. 计算管理：Nova" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-nova">
+<span class="md-ellipsis">
+      4.1 Nova 的核心职责
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-nova">
+<span class="md-ellipsis">
+      4.2 Nova 组件
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#43-nova">
+<span class="md-ellipsis">
+      4.3 Nova 部署架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#44">
+<span class="md-ellipsis">
+      4.4 创建虚拟机的工作流程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-keystone">
+<span class="md-ellipsis">
+      5. 权限管理：Keystone
+    </span>
+</a>
+<nav aria-label="5. 权限管理：Keystone" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 权限管理的核心内容
+    </span>
+</a>
+<nav aria-label="5.1 权限管理的核心内容" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_1">
+<span class="md-ellipsis">
+      认证：用户、租户、角色
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      目录、令牌、策略
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-keystone">
+<span class="md-ellipsis">
+      5.2 Keystone 核心概念
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-keystone">
+<span class="md-ellipsis">
+      5.3 Keystone 权限过程
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-neutron">
+<span class="md-ellipsis">
+      6. 网络管理：Neutron
+    </span>
+</a>
+<nav aria-label="6. 网络管理：Neutron" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61">
+<span class="md-ellipsis">
+      6.1 网络管理要做什么
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-neutron">
+<span class="md-ellipsis">
+      6.2 Neutron 组件
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63-neutron">
+<span class="md-ellipsis">
+      6.3 Neutron 部署架构
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#64-neutron">
+<span class="md-ellipsis">
+      6.4 Neutron 网络模式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-cinder-swift">
+<span class="md-ellipsis">
+      7. 存储管理：Cinder 与 Swift
+    </span>
+</a>
+<nav aria-label="7. 存储管理：Cinder 与 Swift" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71">
+<span class="md-ellipsis">
+      7.1 两类存储管理
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-cinder">
+<span class="md-ellipsis">
+      7.2 Cinder
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-swift">
+<span class="md-ellipsis">
+      7.3 Swift
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-kubernetes">
+<span class="md-ellipsis">
+      8. 容器管理：Kubernetes
+    </span>
+</a>
+<nav aria-label="8. 容器管理：Kubernetes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81">
+<span class="md-ellipsis">
+      8.1 容器管理要做什么
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-kubernetes">
+<span class="md-ellipsis">
+      8.2 Kubernetes 架构
+    </span>
+</a>
+<nav aria-label="8.2 Kubernetes 架构" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      控制节点
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      工作节点
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-pod">
+<span class="md-ellipsis">
+      8.3 创建 Pod 的流程
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#84">
+<span class="md-ellipsis">
+      8.4 容器调度策略
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#85-kubernetes">
+<span class="md-ellipsis">
+      8.5 Kubernetes 核心对象
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#86-openstack-kubernetes">
+<span class="md-ellipsis">
+      8.6 OpenStack 与 Kubernetes 对比
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 小结
     </span>
 </a>
 </li>
@@ -1624,110 +2164,130 @@
 <article class="md-content__inner md-typeset">
 <h1 id="-">云计算<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>虚拟化资源管理工具<a class="headerlink" href="#-" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
 <div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>1838<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>6<span class="heti-spacing"> </span></span>分钟</p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>8816<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>29<span class="heti-spacing"> </span></span>分钟</p>
 </div>
 <blockquote>
-<p>第二部分 虚拟化<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>第<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>章 虚拟化资源管理工具：虚拟化资源管理工具概述、虚拟机管理、容器管理</p>
-<p>有了虚拟化，还需要工具把大量宿主机、镜像、网络、存储管起来。这一章的重点是<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>Kubernetes</span>：前者管理虚拟机，后者管理容器。历年考试反复考 <strong><span>OpenStack Keystone<span class="heti-spacing"> </span></span>的管理机制</strong> 和 <strong><span>Kubernetes<span class="heti-spacing"> </span></span>的容器调度策略</strong>，需要能说清流程而不是只背组件名。</p>
+<p>第二部分 虚拟化<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>第<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>章 虚拟化资源管理工具：管理工具概述、虚拟机管理（OpenStack<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、容器管理（Kubernetes）</p>
+<p>虚拟化把资源变成资源池，管理工具负责把资源池真正分配、调度、隔离和回收。本章两条主线：<strong><span>OpenStack<span class="heti-spacing"> </span></span>管虚拟机，<span>Kubernetes<span class="heti-spacing"> </span></span>管容器</strong>。历年考试反复考 <strong><span>OpenStack Keystone<span class="heti-spacing"> </span></span>的管理机制</strong> 和 <strong><span>Kubernetes<span class="heti-spacing"> </span></span>的容器调度策略</strong>，要能按流程说清楚，而不是只背组件名。</p>
 </blockquote>
 <h2 id="1"><span>1.<span class="heti-spacing"> </span></span>虚拟化资源管理工具概述<a class="headerlink" href="#1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
-<p>虚拟化资源管理工具要解决五类管理问题：</p>
+<h3 id="11"><span>1.1<span class="heti-spacing"> </span></span>管理工具是什么<a class="headerlink" href="#11" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>虚拟化资源管理工具管理的对象是虚拟化后的<span class="heti-skip"><span class="heti-spacing"> </span>IT<span class="heti-spacing"> </span></span>资源：</p>
+<ul>
+<li>逻辑上把多个物理主机、存储、网络资源汇聚成资源池</li>
+<li>对资源进行分配、回收、监控和权限控制</li>
+<li>接收用户申请，按需创建虚拟机或容器</li>
+<li>对不同虚拟化技术（KVM、Xen、<span>VMware<span class="heti-spacing"> </span></span>等）做统一管理</li>
+<li>和底层<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>交互，调用其接口部署、管理虚拟机</li>
+<li>以<span class="heti-skip"><span class="heti-spacing"> </span>Web<span class="heti-spacing"> </span></span>界面或<span class="heti-skip"><span class="heti-spacing"> </span>API<span class="heti-spacing"> </span></span>形式提供服务，通常按<span class="heti-skip"><span class="heti-spacing"> </span>IaaS<span class="heti-spacing"> </span></span>方式交付</li>
+</ul>
+<p>主要管理内容：</p>
 <table>
 <thead>
 <tr>
-<th>管理对象</th>
-<th>主要内容</th>
+<th>管理内容</th>
+<th>要解决的问题</th>
+<th><span>OpenStack<span class="heti-spacing"> </span></span>对应模块</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>镜像管理</td>
-<td>镜像制作、上传、下载、复制、版本、快照</td>
+<td>镜像制作、存储、查询、分发；镜像和实例的关系</td>
+<td>Glance</td>
 </tr>
 <tr>
 <td>计算管理</td>
-<td>虚拟机<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>容器的创建、启动、停止、迁移、销毁</td>
+<td>虚拟机<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>容器的创建、调度、生命周期</td>
+<td>Nova / Kubernetes</td>
 </tr>
 <tr>
 <td>权限管理</td>
-<td>用户、租户<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>项目、角色、配额、认证与授权</td>
+<td>用户、租户、角色、认证授权、配额</td>
+<td>Keystone</td>
 </tr>
 <tr>
 <td>网络管理</td>
-<td>虚拟网络、子网、路由、安全组、浮动<span><span class="heti-spacing"> </span>IP</span></td>
+<td>虚拟网络、子网、路由、安全组、<span>IP<span class="heti-spacing"> </span></span>分配</td>
+<td>Neutron</td>
 </tr>
 <tr>
 <td>存储管理</td>
-<td>块存储卷、对象存储、文件存储、挂载与快照</td>
+<td>块存储卷、对象存储、挂载、快照</td>
+<td>Cinder / Swift</td>
 </tr>
 </tbody>
 </table>
-<p>两类代表性工具：</p>
-<ul>
-<li>OpenStack：以虚拟机为中心的<span class="heti-skip"><span class="heti-spacing"> </span>IaaS<span class="heti-spacing"> </span></span>管理平台</li>
-<li>Kubernetes：以容器为中心的编排平台</li>
-</ul>
-<h2 id="2-openstack"><span>2.<span class="heti-spacing"> </span></span>虚拟机管理：OpenStack<a class="headerlink" href="#2-openstack" title="Permanent link">¶</a></h2>
-<h3 id="21"><span>2.1<span class="heti-spacing"> </span></span>总体结构<a class="headerlink" href="#21" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p><span>OpenStack<span class="heti-spacing"> </span></span>由一组松耦合的服务组成，每个服务负责一类资源，通过<span class="heti-skip"><span class="heti-spacing"> </span>REST API<span class="heti-spacing"> </span></span>协作，统一由<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>做认证。</p>
+<h3 id="12-eucalyptus">1.2 Eucalyptus<a class="headerlink" href="#12-eucalyptus" title="Permanent link">¶</a></h3>
+<p><span>Eucalyptus<span class="heti-spacing"> </span></span>起源于美国加州大学圣塔芭芭拉分校计算机科学学院<span class="heti-skip"><span class="heti-spacing"> </span>2007<span class="heti-spacing"> </span></span>年的研究项目，是一种开源的<span class="heti-skip"><span class="heti-spacing"> </span>IaaS<span class="heti-spacing"> </span></span>软件基础结构，通过计算机集群实现弹性云计算；基于<span><span class="heti-spacing"> </span>Xen</span>、KVM，企业版支持<span><span class="heti-spacing"> </span>VMware ESX/ESXi</span>。</p>
+<p>采用松耦合组件化架构，组件之间通过<span class="heti-skip"><span class="heti-spacing"> </span>SOAP/REST<span class="heti-spacing"> </span></span>通信，主要组件：</p>
 <table>
 <thead>
 <tr>
 <th>组件</th>
-<th>项目名</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>身份认证</td>
-<td>Keystone</td>
-<td>用户认证、授权、服务目录</td>
+<td>云控制器<span><span class="heti-spacing"> </span>CLC</span></td>
+<td>核心控制组件；用户和管理员进入<span class="heti-skip"><span class="heti-spacing"> </span>Eucalyptus<span class="heti-spacing"> </span></span>的入口；转发请求、收集响应</td>
 </tr>
 <tr>
-<td>计算</td>
-<td>Nova</td>
-<td>虚拟机生命周期管理、调度</td>
+<td>集群控制器<span><span class="heti-spacing"> </span>CC</span></td>
+<td>管理集群内的虚拟机实例和生命周期；把请求分配给节点控制器</td>
 </tr>
 <tr>
-<td>镜像</td>
-<td>Glance</td>
-<td>镜像的存储、查询、分发</td>
+<td>节点控制器<span><span class="heti-spacing"> </span>NC</span></td>
+<td>控制物理机操作系统和<span><span class="heti-spacing"> </span>Hypervisor</span>，根据请求创建虚拟机实例</td>
 </tr>
 <tr>
-<td>网络</td>
-<td>Neutron</td>
-<td>虚拟网络、子网、路由、安全组</td>
+<td>Walrus</td>
+<td>存储服务，兼容<span><span class="heti-spacing"> </span>Amazon S3</span>；存储镜像等，可公有<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>私有、压缩加密</td>
 </tr>
 <tr>
-<td>块存储</td>
-<td>Cinder</td>
-<td>为虚拟机提供持久化云硬盘</td>
-</tr>
-<tr>
-<td>对象存储</td>
-<td>Swift</td>
-<td>非结构化对象的存储与访问</td>
-</tr>
-<tr>
-<td>控制台</td>
-<td>Horizon</td>
-<td><span>Web<span class="heti-spacing"> </span></span>管理界面</td>
-</tr>
-<tr>
-<td>编排</td>
-<td>Heat</td>
-<td>用模板编排一组资源</td>
-</tr>
-<tr>
-<td>计量</td>
-<td>Ceilometer</td>
-<td>资源使用计量，用于计费与监控</td>
+<td>存储控制器<span><span class="heti-spacing"> </span>SC</span></td>
+<td>提供虚拟机镜像、卷等存储内容，配合<span class="heti-skip"><span class="heti-spacing"> </span>Walrus<span class="heti-spacing"> </span></span>工作</td>
 </tr>
 </tbody>
 </table>
-<h3 id="22-keystone"><span>2.2 Keystone<span class="heti-spacing"> </span></span>的管理机制<a class="headerlink" href="#22-keystone" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p><span>Keystone<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>的统一身份认证与授权服务，核心概念：</p>
+<h3 id="13-opennebula">1.3 OpenNebula<a class="headerlink" href="#13-opennebula" title="Permanent link">¶</a></h3>
+<p><span>OpenNebula<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>2005<span class="heti-spacing"> </span></span>年欧洲研究学会发起的虚拟基础设施和云端运算计划的开源实现，支持<span><span class="heti-spacing"> </span>Xen</span>、KVM、<span>VMware ESXi<span class="heti-spacing"> </span></span>等虚拟机；可构建私有云、公有云和混合云，并提供<span class="heti-skip"><span class="heti-spacing"> </span>Amazon EC2<span class="heti-spacing"> </span></span>适配器协同管理混合云。</p>
+<p>架构分为三层：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>内容</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具层</td>
+<td>命令行接口<span><span class="heti-spacing"> </span>CLI</span>、调度器、其他工具</td>
+<td>供用户和管理员控制<span><span class="heti-spacing"> </span>OpenNebula</span></td>
+</tr>
+<tr>
+<td>核心层</td>
+<td>虚拟机管理器、主机管理器、虚拟网络管理器、请求管理器、<span>SQL<span class="heti-spacing"> </span></span>数据库</td>
+<td>管理虚拟机、主机和网络</td>
+</tr>
+<tr>
+<td>驱动层</td>
+<td>传输驱动、虚拟机驱动、消息驱动</td>
+<td>直接和底层存储、Hypervisor、物理主机交互</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>采用<span class="heti-skip"><span class="heti-spacing"> </span>XML-RPC<span class="heti-spacing"> </span></span>接口对外提供服务</li>
+<li>比较轻量，采用无代理模式：通过<span class="heti-skip"><span class="heti-spacing"> </span>SSH<span class="heti-spacing"> </span></span>登录计算节点执行虚拟化命令，不必在每个节点安装代理</li>
+<li>镜像一般放在共享存储（NFS、<span>iSCSI<span class="heti-spacing"> </span></span>等）上，各计算节点都能访问</li>
+</ul>
+<h3 id="14-cloudstack">1.4 CloudStack<a class="headerlink" href="#14-cloudstack" title="Permanent link">¶</a></h3>
+<p><span>CloudStack<span class="heti-spacing"> </span></span>最初由<span class="heti-skip"><span class="heti-spacing"> </span>Cloud.com<span class="heti-spacing"> </span></span>开发，后被思杰（Citrix）收购并捐赠给<span class="heti-skip"><span class="heti-spacing"> </span>Apache<span class="heti-spacing"> </span></span>基金会；使用<span><span class="heti-spacing"> </span>Java</span>，支持<span><span class="heti-spacing"> </span>Xen</span>、KVM、Hyper-V、<span>ESXi<span class="heti-spacing"> </span></span>等多种<span><span class="heti-spacing"> </span>Hypervisor</span>，支持多租户，提供<span class="heti-skip"><span class="heti-spacing"> </span>AWS<span class="heti-spacing"> </span></span>兼容<span><span class="heti-spacing"> </span>API</span>。</p>
+<p>核心概念：</p>
 <table>
 <thead>
 <tr>
@@ -1737,111 +2297,944 @@
 </thead>
 <tbody>
 <tr>
-<td>User</td>
-<td>用户</td>
+<td>管理服务器</td>
+<td><span>CloudStack<span class="heti-spacing"> </span></span>的资源管理核心，也叫管理节点；接收命令、管理监控整个<span class="heti-skip"><span class="heti-spacing"> </span>IaaS<span class="heti-spacing"> </span></span>平台</td>
 </tr>
 <tr>
-<td>Project（Tenant）</td>
-<td>项目<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>租户，资源的归属与隔离单位</td>
+<td>主机</td>
+<td>物理资源的最小单位，也叫计算节点；对应一台物理服务器</td>
 </tr>
 <tr>
-<td>Role</td>
-<td>角色，决定用户在项目中的权限</td>
+<td>集群</td>
+<td>一组相同硬件型号或使用方式的计算机节点；通常同型号主机组成集群</td>
 </tr>
 <tr>
-<td>Token</td>
-<td>认证成功后颁发的临时凭证</td>
+<td>机架</td>
+<td>对应现实中的机柜，包含交换机、服务器、存储设备；主机和机架要在相同网段才能加入机架</td>
 </tr>
 <tr>
-<td>Service Catalog</td>
-<td>服务目录，记录各服务的访问端点</td>
+<td>区域</td>
+<td>最大的资源组织单元，相当于现实中的数据中心；一个区域包含一个或多个机架</td>
 </tr>
 <tr>
-<td>Policy</td>
-<td>权限策略，定义“谁能在什么条件下做什么”</td>
+<td>主存储</td>
+<td>与集群关联，为相应集群中主机的虚拟机提供磁盘卷；部署时靠近主机，保证高性能</td>
+</tr>
+<tr>
+<td>二级存储</td>
+<td>与区域关联，存储模板文件、<span>ISO<span class="heti-spacing"> </span></span>镜像和磁盘卷快照</td>
 </tr>
 </tbody>
 </table>
-<p>认证与访问流程：</p>
-<ol>
-<li>用户向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>提供用户名<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>密码（或<span><span class="heti-spacing"> </span>Token</span>）进行认证</li>
-<li><span>Keystone<span class="heti-spacing"> </span></span>校验通过后，颁发<span><span class="heti-spacing"> </span>Token</span>，并返回该用户可访问的项目和服务目录</li>
-<li>用户访问<span><span class="heti-spacing"> </span>Nova</span>、Glance、<span>Neutron<span class="heti-spacing"> </span></span>等服务时，在请求中携带<span><span class="heti-spacing"> </span>Token</span></li>
-<li>各服务收到请求后，回<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>的有效性，并检查<span class="heti-skip"><span class="heti-spacing"> </span>Role/Project<span class="heti-spacing"> </span></span>权限</li>
-<li>校验通过后，服务执行操作；否则返回<span><span class="heti-spacing"> </span>401/403</span></li>
-</ol>
-<div class="admonition tip">
-<p class="admonition-title">考点</p>
-<p>简答题“<span>OpenStack<span class="heti-spacing"> </span></span>中<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>的管理机制”：按“统一认证 → 颁发<span><span class="heti-spacing"> </span>Token</span> → 返回服务目录 → 各服务携<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>请求 → <span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Role/Project<span class="heti-spacing"> </span></span>权限”作答。关键词：User、Project/Tenant、Role、Token、Service Catalog、Policy。</p>
-<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
-</div>
-<h3 id="23-nova"><span>2.3 Nova<span class="heti-spacing"> </span></span>的计算管理<a class="headerlink" href="#23-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p><span>Nova<span class="heti-spacing"> </span></span>负责虚拟机的全生命周期：</p>
-<ul>
-<li>创建：根据规格选择镜像、网络、存储，调度到计算节点</li>
-<li>启动<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>停止<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>重启<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>暂停<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>恢复</li>
-<li>快照：把虚拟机状态保存为镜像</li>
-<li>迁移：冷迁移、热迁移</li>
-<li>销毁：释放资源</li>
-</ul>
-<p><span>Nova<span class="heti-spacing"> </span></span>调度器根据资源可用性、亲和<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>反亲和、可用域等策略选择宿主机；底层可以接<span><span class="heti-spacing"> </span>KVM</span>、Xen、<span>VMware<span class="heti-spacing"> </span></span>等虚拟化驱动。</p>
-<h3 id="24"><span>2.4<span class="heti-spacing"> </span></span>其他管理<a class="headerlink" href="#24" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<ul>
-<li>Glance：镜像的元数据与后端存储分离，支持多种后端（本地、Swift、Ceph）</li>
-<li>Neutron：提供<span><span class="heti-spacing"> </span>Network-as-a-Service</span>，支持二层<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>三层网络、安全组、负载均衡、VPN</li>
-<li>Cinder：块存储卷的创建、挂载、快照、备份</li>
-<li>Swift：对象存储，适合图片、视频、备份等非结构化数据</li>
-</ul>
-<h2 id="3-kubernetes"><span>3.<span class="heti-spacing"> </span></span>容器管理：Kubernetes<a class="headerlink" href="#3-kubernetes" title="Permanent link">¶</a></h2>
-<h3 id="31"><span>3.1<span class="heti-spacing"> </span></span>总体结构<a class="headerlink" href="#31" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p>Kubernetes（K8s）是容器编排平台，采用主从架构：</p>
+<h3 id="15-openstack">1.5 OpenStack<a class="headerlink" href="#15-openstack" title="Permanent link">¶</a></h3>
+<p><span>OpenStack<span class="heti-spacing"> </span></span>最早由美国航空航天局（NASA）的<span class="heti-skip"><span class="heti-spacing"> </span>Nova<span class="heti-spacing"> </span></span>项目和<span class="heti-skip"><span class="heti-spacing"> </span>Rackspace<span class="heti-spacing"> </span></span>公司的<span class="heti-skip"><span class="heti-spacing"> </span>Swift<span class="heti-spacing"> </span></span>项目合作研发，是一个开源的云计算管理平台项目，现已成为一系列软件开源项目的组合，提供类似<span class="heti-skip"><span class="heti-spacing"> </span>Amazon EC2<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>S3<span class="heti-spacing"> </span></span>的云基础架构服务。</p>
+<p>四款开源工具对比：</p>
 <table>
 <thead>
 <tr>
-<th>角色</th>
+<th>工具</th>
+<th>定位</th>
+<th>架构特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eucalyptus</td>
+<td>开源<span><span class="heti-spacing"> </span>IaaS</span></td>
+<td>CLC、CC、NC、Walrus、<span>SC<span class="heti-spacing"> </span></span>五组件；兼容<span><span class="heti-spacing"> </span>S3</span></td>
+</tr>
+<tr>
+<td>OpenNebula</td>
+<td>轻量虚拟化管理</td>
+<td>工具层、核心层、驱动层；无代理、SSH</td>
+</tr>
+<tr>
+<td>CloudStack</td>
+<td>开源<span><span class="heti-spacing"> </span>IaaS</span></td>
+<td>管理服务器、区域、机架、集群、主机、主<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>二级存储</td>
+</tr>
+<tr>
+<td>OpenStack</td>
+<td>开源<span class="heti-skip"><span class="heti-spacing"> </span>IaaS<span class="heti-spacing"> </span></span>平台</td>
+<td>多模块松耦合，<span>REST API<span class="heti-spacing"> </span></span>协作，模块可独立部署</td>
+</tr>
+</tbody>
+</table>
+<p>共同特征：松耦合、模块化，把管理功能拆成独立模块，模块之间通过<span class="heti-skip"><span class="heti-spacing"> </span>API/<span class="heti-spacing"> </span></span>消息队列协作，再通过服务组合完成完整业务。</p>
+<h2 id="2-openstack"><span>2. OpenStack<span class="heti-spacing"> </span></span>总体架构<a class="headerlink" href="#2-openstack" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="21"><span>2.1<span class="heti-spacing"> </span></span>五层基本架构<a class="headerlink" href="#21" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>OpenStack<span class="heti-spacing"> </span></span>的基本功能架构自下而上分为五层：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>内容</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资源层</td>
+<td>计算资源、存储资源、网络资源</td>
+<td>提供底层资源</td>
+</tr>
+<tr>
+<td>管理层</td>
+<td>监控、管理员应用程序接口</td>
+<td>监控和管理平台</td>
+</tr>
+<tr>
+<td>集成层</td>
+<td>认证、计费</td>
+<td>认证授权、资源计量和计费</td>
+</tr>
+<tr>
+<td>逻辑层（控制层）</td>
+<td>服务组合、资源调度、策略、镜像、日志</td>
+<td>核心控制逻辑</td>
+</tr>
+<tr>
+<td>展示层</td>
+<td>计算接口、图像接口、用户仪表盘、客户门户</td>
+<td>与用户交互</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>逻辑层的“服务组合（Orchestration）”把多种服务编排成一个整体，用户看到的是一个服务，不需要关心背后的流程编排</li>
+<li>资源调度根据需要决定由哪些资源提供服务</li>
+<li>策略定义管控规则，镜像负责镜像管理，日志负责记录和生成日志</li>
+</ul>
+<h3 id="22"><span>2.2<span class="heti-spacing"> </span></span>核心功能模块<a class="headerlink" href="#22" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>项目名</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算服务</td>
+<td>Nova</td>
+<td>整个集群的计算服务：调度、策略和计算接口</td>
+</tr>
+<tr>
+<td>镜像服务</td>
+<td>Glance</td>
+<td>镜像存储管理和镜像应用程序接口</td>
+</tr>
+<tr>
+<td>身份服务</td>
+<td>Keystone</td>
+<td>认证、授权</td>
+</tr>
+<tr>
+<td>用户界面</td>
+<td>Horizon</td>
+<td>云管理员和云端用户的交互界面</td>
+</tr>
+<tr>
+<td>网络服务</td>
+<td>Neutron</td>
+<td>虚拟网络服务</td>
+</tr>
+<tr>
+<td>块存储</td>
+<td>Cinder</td>
+<td>面向存储空间管理的块存储</td>
+</tr>
+<tr>
+<td>对象存储</td>
+<td>Swift</td>
+<td>面向存储内容管理的对象存储</td>
+</tr>
+<tr>
+<td>编排服务</td>
+<td>Heat</td>
+<td>编排一组资源</td>
+</tr>
+<tr>
+<td>监控计量</td>
+<td>Ceilometer</td>
+<td>监控和计量</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>教材把<span><span class="heti-spacing"> </span>Nova</span>、Glance、Keystone、Horizon、Neutron、Cinder、<span>Swift<span class="heti-spacing"> </span></span>列为核心模块；Heat、<span>Ceilometer<span class="heti-spacing"> </span></span>属于其他管理模块。</p>
+</blockquote>
+<h3 id="23"><span>2.3<span class="heti-spacing"> </span></span>部署方式<a class="headerlink" href="#23" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单节点</td>
+<td>所有管控功能和资源都部署在一台机器上</td>
+</tr>
+<tr>
+<td>双节点</td>
+<td>管控节点和计算节点分别部署，通过内部管理网络连接</td>
+</tr>
+<tr>
+<td>多节点</td>
+<td>进一步拆分为管控节点、计算节点、存储节点、网络节点等</td>
+</tr>
+</tbody>
+</table>
+<p>模块可以部署在同一台机器，也可以部署在不同机器；模块之间通过<span class="heti-skip"><span class="heti-spacing"> </span>REST API<span class="heti-spacing"> </span></span>访问，整个系统是松耦合的，增加计算节点就能横向扩展。</p>
+<h2 id="3-glance"><span>3.<span class="heti-spacing"> </span></span>镜像管理：Glance<a class="headerlink" href="#3-glance" title="Permanent link">¶</a></h2>
+<h3 id="31"><span>3.1<span class="heti-spacing"> </span></span>镜像与实例<a class="headerlink" href="#31" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li><strong>镜像</strong>：虚拟机的模板和抽象描述，包含虚拟机硬件配置信息和软件内容（操作系统、应用软件、相关数据等）</li>
+<li><strong>实例</strong>：按照镜像创建并运行起来的虚拟机</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>镜像</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态</td>
+<td>静态模板</td>
+<td>运行中的虚拟机</td>
+</tr>
+<tr>
+<td>可写性</td>
+<td>只读</td>
+<td>可写</td>
+</tr>
+<tr>
+<td>复用</td>
+<td>一个镜像可创建多个实例</td>
+<td>通常对应一个运行环境</td>
+</tr>
+<tr>
+<td>关系</td>
+<td>实例的创建依据</td>
+<td>由镜像创建，可保存为镜像</td>
+</tr>
+</tbody>
+</table>
+<p>两者联系：创建虚拟机时先选镜像，再按镜像的硬件配置和软件内容创建实例；实例也可以保存为镜像，供以后复用。</p>
+<h3 id="32"><span>3.2<span class="heti-spacing"> </span></span>镜像的组成：元数据<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>内容<a class="headerlink" href="#32" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>镜像管理之所以复杂，是因为镜像不仅包含硬件配置，还包含操作系统、应用软件、数据等软件内容；镜像文件通常很大，直接管理效率低。</p>
+<p>常见做法是把镜像分成两部分：</p>
+<ul>
+<li><strong>元数据（metadata）</strong>：描述对象的数据，用来标识、评价、追踪对象；常见内容包括镜像<span><span class="heti-spacing"> </span>ID</span>、名称、创建者、创建时间、状态、存储位置、大小等</li>
+<li><strong>内容数据</strong>：真正的镜像文件，存放在文件系统或对象存储中</li>
+</ul>
+<p>元数据存放在数据库里，方便高效查询、增删改；内容数据存放在存储系统中；通过元数据和内容的映射关系定位真正的镜像文件。</p>
+<h3 id="33"><span>3.3<span class="heti-spacing"> </span></span>镜像管理的主要操作<a class="headerlink" href="#33" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>做什么</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建镜像</td>
+<td>创建元数据<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>创建镜像文件</td>
+<td>可以同步或异步；异步时元数据先完成，镜像状态先标记，文件未就绪前不能创建虚拟机</td>
+</tr>
+<tr>
+<td>删除镜像</td>
+<td>删除元数据<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>删除镜像文件</td>
+<td>元数据有逻辑删除和真实删除；异步删除可能产生垃圾镜像，需要同步机制或清理</td>
+</tr>
+<tr>
+<td>修改镜像</td>
+<td>修改元数据或镜像文件</td>
+<td>例如只改名就只改元数据，不改镜像文件；也有同步<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>异步问题</td>
+</tr>
+<tr>
+<td>查询镜像</td>
+<td>按条件查询镜像元数据</td>
+<td>元数据在数据库中，可用<span class="heti-skip"><span class="heti-spacing"> </span>SQL<span class="heti-spacing"> </span></span>查询</td>
+</tr>
+<tr>
+<td>使用镜像</td>
+<td>查元数据 → 定位镜像文件 → 读取 → 创建虚拟机</td>
+<td>先查元数据拿到存储路径，再访问具体镜像文件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-glance"><span>3.4 Glance<span class="heti-spacing"> </span></span>架构<a class="headerlink" href="#34-glance" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>Glance<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>中提供镜像存储管理服务的模块：</p>
+<table>
+<thead>
+<tr>
 <th>组件</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>控制面</td>
-<td>API Server</td>
-<td>所有操作的入口，提供<span><span class="heti-spacing"> </span>REST API</span></td>
+<td>Glance-API</td>
+<td>基于<span class="heti-skip"><span class="heti-spacing"> </span>RESTful<span class="heti-spacing"> </span></span>接口提供服务；接收镜像请求、做认证和参数检查</td>
 </tr>
 <tr>
-<td>控制面</td>
-<td>etcd</td>
-<td>保存集群状态</td>
+<td>Glance-Registry</td>
+<td>存储、处理和检索镜像元数据</td>
 </tr>
 <tr>
-<td>控制面</td>
-<td>Scheduler</td>
-<td>把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>调度到节点</td>
+<td>Glance-Database</td>
+<td>存放镜像元数据的数据库</td>
 </tr>
 <tr>
-<td>控制面</td>
-<td>Controller Manager</td>
-<td>副本控制、节点控制、端点控制等</td>
-</tr>
-<tr>
-<td>工作节点</td>
-<td>kubelet</td>
-<td>管理本节点<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>的生命周期</td>
-</tr>
-<tr>
-<td>工作节点</td>
-<td>kube-proxy</td>
-<td>服务发现与负载均衡</td>
-</tr>
-<tr>
-<td>工作节点</td>
-<td>Container Runtime</td>
-<td>运行容器（containerd、<span>Docker<span class="heti-spacing"> </span></span>等）</td>
+<td>Glance Stores</td>
+<td>存放镜像文件本身，支持<span><span class="heti-spacing"> </span>File System</span>、Swift、S3、<span>Ceph RBD<span class="heti-spacing"> </span></span>等后端</td>
 </tr>
 </tbody>
 </table>
-<p>核心对象：</p>
+<p>调用关系：客户端 → Glance-API → Glance-Registry → <span>Glance-Database<span class="heti-spacing"> </span></span>查询<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>修改元数据；镜像内容通过<span class="heti-skip"><span class="heti-spacing"> </span>Glance-API<span class="heti-spacing"> </span></span>访问<span><span class="heti-spacing"> </span>Glance Stores</span>。</p>
+<h3 id="35"><span>3.5<span class="heti-spacing"> </span></span>镜像状态<a class="headerlink" href="#35" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>排队<span><span class="heti-spacing"> </span>queued</span></td>
+<td>初始状态；元数据已保存，但镜像文件还没上传，存储空间为<span><span class="heti-spacing"> </span>0</span></td>
+</tr>
+<tr>
+<td>保存<span><span class="heti-spacing"> </span>saving</span></td>
+<td>镜像文件正在上传的过渡状态</td>
+</tr>
+<tr>
+<td>激活<span><span class="heti-spacing"> </span>active</span></td>
+<td>上传完成，镜像可用</td>
+</tr>
+<tr>
+<td>未激活<span><span class="heti-spacing"> </span>deactivated</span></td>
+<td>镜像存在，但禁止非管理员用户访问</td>
+</tr>
+<tr>
+<td>死亡<span><span class="heti-spacing"> </span>killed</span></td>
+<td>上传失败或镜像文件不可读</td>
+</tr>
+<tr>
+<td>删除<span><span class="heti-spacing"> </span>deleted</span></td>
+<td>镜像标记为删除，元数据和文件暂时还在</td>
+</tr>
+<tr>
+<td>延迟删除<span><span class="heti-spacing"> </span>pending_delete</span></td>
+<td>镜像不可用，等待回收策略延迟删除</td>
+</tr>
+</tbody>
+</table>
+<p>状态转换主线：创建 → 排队 → 保存 → 激活；上传失败会回到排队或进入死亡；激活和未激活可以互相转换；任意状态都可以转到删除；激活状态还可以先进入延迟删除，延迟时间到后再真正删除。</p>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p>镜像与实例的区别<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>联系、<span>Glance<span class="heti-spacing"> </span></span>架构、镜像状态是本章常见简答点。答题时抓住“镜像是模板、实例是运行态；元数据和内容分离；Glance-API/Registry/Database/Stores；排队、保存、激活、未激活、死亡、删除、延迟删除”。</p>
+<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
+</div>
+<h2 id="4-nova"><span>4.<span class="heti-spacing"> </span></span>计算管理：Nova<a class="headerlink" href="#4-nova" title="Permanent link">¶</a></h2>
+<h3 id="41-nova"><span>4.1 Nova<span class="heti-spacing"> </span></span>的核心职责<a class="headerlink" href="#41-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>计算管理是虚拟化资源管理最核心的功能。<span>Nova<span class="heti-spacing"> </span></span>的主要职责有两块：</p>
+<ol>
+<li><strong>资源分配</strong>：根据用户需求，从资源池中选择物理主机，创建虚拟机或容器实例<ul>
+<li>不同镜像对应不同资源需求；相同镜像的实例资源相同</li>
+<li>例如用户要<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>台虚拟机，<span>3<span class="heti-spacing"> </span></span>台用镜像<span><span class="heti-spacing"> </span>A</span>、<span>2<span class="heti-spacing"> </span></span>台用镜像<span><span class="heti-spacing"> </span>B</span>，就需要<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>实例、<span>2<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>B<span class="heti-spacing"> </span></span>实例</li>
+<li>物理资源池可能已经被其他用户占用一部分，调度时要看当前分配情况</li>
+</ul>
+</li>
+<li><strong>生存周期管理</strong>：管理实例从创建到删除的全过程</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建</td>
+<td>分配资源后，由对应物理机调用<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>接口，按镜像创建实例</td>
+</tr>
+<tr>
+<td>使用</td>
+<td>用户使用实例；实例是虚拟化资源的使用载体</td>
+</tr>
+<tr>
+<td>暂停</td>
+<td>用户暂时不用实例；可以回收资源，也可以保留资源以便快速恢复</td>
+</tr>
+<tr>
+<td>删除</td>
+<td>生命周期结束；资源被回收，可以重新分配</td>
+</tr>
+</tbody>
+</table>
+<p>暂停的处理需要权衡：回收资源可以提高利用率，但用户再次使用时要重新启动、恢复较慢；保留资源恢复快，但会占用资源、浪费一部分容量。</p>
+<h3 id="42-nova"><span>4.2 Nova<span class="heti-spacing"> </span></span>组件<a class="headerlink" href="#42-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nova-API</td>
+<td>基于<span class="heti-skip"><span class="heti-spacing"> </span>RESTful<span class="heti-spacing"> </span></span>接口的计算服务入口；接收请求、检查参数、通过消息队列调用其他组件；可部署多个实例避免单点</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>消息队列，默认<span><span class="heti-spacing"> </span>RabbitMQ</span>；组件之间通过发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>订阅异步通信，解耦发送方和接收方</td>
+</tr>
+<tr>
+<td>Nova-Scheduler</td>
+<td>调度组件；为实例选择计算节点；先过滤（Filter）再优选（Score）</td>
+</tr>
+<tr>
+<td>Nova-Compute</td>
+<td>部署在计算节点上，和<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>一起管理虚拟机实例的生命周期；响应<span><span class="heti-spacing"> </span>launch</span>、shutdown、reboot、suspend、resume、terminate、resize、migration、<span>snapshot<span class="heti-spacing"> </span></span>等请求</td>
+</tr>
+<tr>
+<td>Nova-Database</td>
+<td>存储实例相关信息、状态等；主要使用<span><span class="heti-spacing"> </span>MySQL</span>；<span>G<span class="heti-spacing"> </span></span>版本后数据库操作通过<span class="heti-skip"><span class="heti-spacing"> </span>Conductor<span class="heti-spacing"> </span></span>封装</td>
+</tr>
+<tr>
+<td>Nova-Network</td>
+<td>管理虚拟机网络连接；现在主要由<span class="heti-skip"><span class="heti-spacing"> </span>Neutron<span class="heti-spacing"> </span></span>负责</td>
+</tr>
+<tr>
+<td>Nova-Volume</td>
+<td>管理虚拟机持久化存储卷；现在主要由<span class="heti-skip"><span class="heti-spacing"> </span>Cinder<span class="heti-spacing"> </span></span>负责</td>
+</tr>
+</tbody>
+</table>
+<p><span>Nova-Scheduler<span class="heti-spacing"> </span></span>的调度过程：</p>
+<ul>
+<li><strong>过滤</strong>：用过滤器剔除不满足条件的计算节点，例如 <code>CoreFilter</code> 检查<span><span class="heti-spacing"> </span>vCPU</span>、<code>RamFilter</code> 检查内存、<code>DiskFilter</code> 检查磁盘空间</li>
+<li><strong>优选</strong>：对通过过滤的节点按权重打分，选择权重最高的节点</li>
+<li>配置文件：<code>/etc/nova/nova.conf</code>，默认 <code>scheduler_driver=filter_scheduler</code></li>
+</ul>
+<h3 id="43-nova"><span>4.3 Nova<span class="heti-spacing"> </span></span>部署架构<a class="headerlink" href="#43-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>Nova<span class="heti-spacing"> </span></span>模块在部署时分为两部分：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>包含组件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>云控制器<span><span class="heti-spacing"> </span>Cloud Controller</span></td>
+<td>Nova-API、Queue、Nova-Scheduler、Nova-Database、<span>Nova-Volume<span class="heti-spacing"> </span></span>等管理控制组件</td>
+</tr>
+<tr>
+<td>计算节点<span><span class="heti-spacing"> </span>Compute Node</span></td>
+<td>Nova-Compute、Hypervisor、<span>Nova-Network<span class="heti-spacing"> </span></span>等执行和计算资源组件</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>整个<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>只有一个云控制器，计算节点可以有多个</li>
+<li><span>Nova<span class="heti-spacing"> </span></span>模块要和<span><span class="heti-spacing"> </span>Horizon</span>、Keystone、<span>Glance<span class="heti-spacing"> </span></span>等交互；各模块可以部署在同一台机器，也可以分开</li>
+<li>增加计算节点数量，就可以横向扩展整个集群的计算资源</li>
+</ul>
+<h3 id="44"><span>4.4<span class="heti-spacing"> </span></span>创建虚拟机的工作流程<a class="headerlink" href="#44" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>以用户创建一台虚拟机为例：</p>
+<ol>
+<li>用户通过命令行或<span class="heti-skip"><span class="heti-spacing"> </span>Horizon<span class="heti-spacing"> </span></span>提交创建虚拟机命令，请求由<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Client<span class="heti-spacing"> </span></span>发出</li>
+<li>请求先送到<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>认证，认证通过后拿到令牌<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>和服务目录（其中包含<span class="heti-skip"><span class="heti-spacing"> </span>Compute-API<span class="heti-spacing"> </span></span>地址）</li>
+<li><span>Compute-API<span class="heti-spacing"> </span></span>收到命令和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后，向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span><span class="heti-spacing"> </span>Token</span>；校验通过后向消息队列发送消息，主题由<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Scheduler<span class="heti-spacing"> </span></span>订阅</li>
+<li><span>Nova-Scheduler<span class="heti-spacing"> </span></span>从队列取出消息，按调度算法选择计算节点，再向队列发送消息，主题由对应计算节点的<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Compute<span class="heti-spacing"> </span></span>订阅</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>取出消息，使用镜像信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Glance-API<span class="heti-spacing"> </span></span>请求镜像；<span>Glance<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后返回镜像</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>使用网络信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Neutron-Server<span class="heti-spacing"> </span></span>请求创建网络；<span>Neutron<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建网络环境</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>使用存储信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Cinder-API<span class="heti-spacing"> </span></span>请求存储卷；<span>Cinder<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建卷</li>
+<li>镜像、网络、存储都准备好后，<span>Nova-Compute<span class="heti-spacing"> </span></span>调用本节点<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>API</span>，创建并启动虚拟机</li>
+</ol>
+<p>核心记忆链：<strong>用户请求 → <span>Keystone<span class="heti-spacing"> </span></span>认证 → Nova-API → Queue → Scheduler → Compute → <span>Glance/Neutron/Cinder<span class="heti-spacing"> </span></span>准备资源 → <span>Hypervisor<span class="heti-spacing"> </span></span>创建虚拟机</strong>；每一步跨模块访问都要拿<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>去<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验。</p>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p>“使用<span class="heti-skip"><span class="heti-spacing"> </span>Nova<span class="heti-spacing"> </span></span>创建虚拟机时的工作流程”要能按顺序说出：<span>Keystone<span class="heti-spacing"> </span></span>认证拿<span class="heti-skip"><span class="heti-spacing"> </span>Token/<span class="heti-spacing"> </span></span>服务目录 → <span>Nova-API<span class="heti-spacing"> </span></span>校验并投递消息队列 → <span>Scheduler<span class="heti-spacing"> </span></span>选择计算节点 → <span>Compute<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Glance/Neutron/Cinder<span class="heti-spacing"> </span></span>要镜像<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>网络<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>存储（每次都用<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验）→ 调用<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>创建并启动。</p>
+<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
+</div>
+<h2 id="5-keystone"><span>5.<span class="heti-spacing"> </span></span>权限管理：Keystone<a class="headerlink" href="#5-keystone" title="Permanent link">¶</a></h2>
+<h3 id="51"><span>5.1<span class="heti-spacing"> </span></span>权限管理的核心内容<a class="headerlink" href="#51" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>权限管理涉及用户、资源、功能、约束逻辑等多个维度，核心内容分为四部分：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>认证</td>
+<td>确认用户身份，确定用户和租户、角色</td>
+</tr>
+<tr>
+<td>目录</td>
+<td>提供用户可以访问的服务列表和访问端点</td>
+</tr>
+<tr>
+<td>令牌</td>
+<td>用户认证通过后的信用凭证，用来证明用户有权访问</td>
+</tr>
+<tr>
+<td>策略</td>
+<td>定义权限规则和约束条件，是权限管理的执行引擎</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_1">认证：用户、租户、角色<a class="headerlink" href="#_1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ul>
+<li><strong>用户</strong>：功能、资源等被限制使用对象的使用者，可以是具体的人，也可以是一段程序；系统用唯一标识<span class="heti-skip"><span class="heti-spacing"> </span>ID<span class="heti-spacing"> </span></span>代表用户；常见认证方式是“用户名<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>密码”，也可以加设备识别、行为识别、生物识别</li>
+<li><strong>租户</strong>：服务中可以被访问或使用的资源的集合；用户和租户是多对多关系，一个租户对应多个用户，一个用户也可以同时拥有多个租户；认证通过用户和租户的绑定约束表示对资源使用的限制</li>
+<li><strong>角色</strong>：用户能够对租户资源进行的操作的集合；角色需要和资源建立关系，说明允许对什么资源做什么操作；用户和角色也是多对多关系，一个用户可以同时拥有多个角色</li>
+</ul>
+<h4 id="_2">目录、令牌、策略<a class="headerlink" href="#_2" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<ul>
+<li><strong>目录</strong>：用户可以访问的服务列表；分布式系统通常采用横向扩展，相同服务可能有多个提供源，所以还要给出服务的具体访问接口，即<strong>端点（endpoint）</strong>；端点用<span class="heti-skip"><span class="heti-spacing"> </span>URL<span class="heti-spacing"> </span></span>描述，可分为<span><span class="heti-spacing"> </span>public-URL</span>、private-URL、admin-URL</li>
+<li><strong>令牌</strong>：用户认证通过后获得的一种信用凭证，通常是一串加密字符串，带描述信息；令牌有唯一标识、有效期和状态位；服务收到请求后要向令牌发放方核验令牌是否有效、是否属于该用户</li>
+<li><strong>策略</strong>：权限管理规则的执行引擎，约束条件通常用规则表示；常见规则包括面向角色的规则（如只有管理员才能删除数据<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、面向租户的规则（如同时拥有资源<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>和<span class="heti-skip"><span class="heti-spacing"> </span>B<span class="heti-spacing"> </span></span>才能操作<span><span class="heti-spacing"> </span>C</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、面向字段的规则（如状态位为<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>时才允许操作<span><span class="heti-spacing"> </span>B</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、面向全局的规则（如只允许<span><span class="heti-spacing"> </span>9:00</span>～<span>17:00<span class="heti-spacing"> </span></span>操作<span><span class="heti-spacing"> </span>A</span>）</li>
+</ul>
+<h3 id="52-keystone"><span>5.2 Keystone<span class="heti-spacing"> </span></span>核心概念<a class="headerlink" href="#52-keystone" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户<span><span class="heti-spacing"> </span>User</span></td>
+<td>拥有账户的凭证，用于和一个或多个项目或域关联以建立权限</td>
+</tr>
+<tr>
+<td>组<span><span class="heti-spacing"> </span>Group</span></td>
+<td>用户的集合，用于表示和一个或多个项目或域关联的一组用户</td>
+</tr>
+<tr>
+<td>项目<span><span class="heti-spacing"> </span>Project</span></td>
+<td><span>OpenStack<span class="heti-spacing"> </span></span>中表示一组可用资源的单位；早期用租户<span><span class="heti-spacing"> </span>Tenant</span>，现在用项目</td>
+</tr>
+<tr>
+<td>域<span><span class="heti-spacing"> </span>Domain</span></td>
+<td>表示资源限额的单位，包括用户、组和项目</td>
+</tr>
+<tr>
+<td>角色<span><span class="heti-spacing"> </span>Role</span></td>
+<td>表示与用户<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>项目对关联的元数据，决定权限范围</td>
+</tr>
+<tr>
+<td>令牌<span><span class="heti-spacing"> </span>Token</span></td>
+<td>标识用户或用户<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>项目对的凭证</td>
+</tr>
+<tr>
+<td>附加信息<span><span class="heti-spacing"> </span>Metadata</span></td>
+<td>与用户<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>项目对关联的键值对元数据集合</td>
+</tr>
+<tr>
+<td>规则<span><span class="heti-spacing"> </span>Policy</span></td>
+<td>定义一组执行动作的约束要求</td>
+</tr>
+<tr>
+<td>目录<span><span class="heti-spacing"> </span>Catalog</span></td>
+<td>表示用户可访问的服务列表</td>
+</tr>
+<tr>
+<td>端点<span><span class="heti-spacing"> </span>Endpoint</span></td>
+<td>定义了服务的访问路径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-keystone"><span>5.3 Keystone<span class="heti-spacing"> </span></span>权限过程<a class="headerlink" href="#53-keystone" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>用户创建虚拟机实例时，<span>Keystone<span class="heti-spacing"> </span></span>的权限管理过程：</p>
+<ol>
+<li>用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>发送创建实例请求，携带认证信息给<span><span class="heti-spacing"> </span>Keystone</span>；<span>Keystone<span class="heti-spacing"> </span></span>认证成功后返回一个临时令牌和一个<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>服务的服务目录</li>
+<li>用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>用临时令牌向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>发送请求，请求当前可用资源；<span>Keystone<span class="heti-spacing"> </span></span>返回当前可用的项目</li>
+<li>用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>发送选择的资源凭证，告知要使用的项目；<span>Keystone<span class="heti-spacing"> </span></span>返回该项目的令牌和可用服务目录</li>
+<li>用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>用项目令牌，根据服务目录中的端点发送创建实例请求；服务提供方向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>验证令牌是否合法、用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>的角色是否允许访问该服务</li>
+<li><span>Keystone<span class="heti-spacing"> </span></span>返回令牌的附加信息，确认令牌属于该用户、令牌与服务请求匹配、允许使用该服务</li>
+<li>服务提供方执行用户<span class="heti-skip"><span class="heti-spacing"> </span>/API<span class="heti-spacing"> </span></span>发起的请求</li>
+<li>服务提供方把服务状态返回给用户<span><span class="heti-spacing"> </span>/API</span></li>
+</ol>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>Nova<span class="heti-spacing"> </span></span>创建虚拟机的过程中，Nova、Glance、Neutron、<span>Cinder<span class="heti-spacing"> </span></span>每个模块拿用户的令牌去访问其他模块时，都会先向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>验证令牌是否可用。</p>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p><span>2023<span class="heti-spacing"> </span></span>简答“<span>OpenStack<span class="heti-spacing"> </span></span>中<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>的管理机制”：先答<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>的定位和核心概念（User、Project/Tenant、Role、Token、Catalog、Endpoint、Policy<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，再按“认证 → 发临时<span class="heti-skip"><span class="heti-spacing"> </span>Token/<span class="heti-spacing"> </span></span>服务目录 → 选项目换项目<span><span class="heti-spacing"> </span>Token</span> → 服务拿<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>回<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验 → 校验通过执行 → 返回结果”的流程作答。</p>
+<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
+</div>
+<h2 id="6-neutron"><span>6.<span class="heti-spacing"> </span></span>网络管理：Neutron<a class="headerlink" href="#6-neutron" title="Permanent link">¶</a></h2>
+<h3 id="61"><span>6.1<span class="heti-spacing"> </span></span>网络管理要做什么<a class="headerlink" href="#61" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>虚拟化资源管理中的网络管理，是为虚拟机构建网络服务，让虚拟机像物理机一样使用网络：</p>
+<ul>
+<li>提供网络连接和寻址功能</li>
+<li>管理虚拟机的网络拓扑连接结构</li>
+<li>对虚拟机的网络访问进行控制</li>
+<li>让用户可以根据业务需要自定义网络</li>
+</ul>
+<p><span>Neutron<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>中提供网络服务的功能模块。</p>
+<h3 id="62-neutron"><span>6.2 Neutron<span class="heti-spacing"> </span></span>组件<a class="headerlink" href="#62-neutron" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutron-Server</td>
+<td>主服务进程；对外提供<span><span class="heti-spacing"> </span>REST API</span>，接收客户端请求；通过消息队列调用插件处理，最终由代理节点执行</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>消息队列；支持<span><span class="heti-spacing"> </span>Server</span>、Plugin、<span>Agent<span class="heti-spacing"> </span></span>之间通过发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>订阅通信</td>
+</tr>
+<tr>
+<td>Neutron-Plugin</td>
+<td>实现虚拟网络模拟服务的功能组件；采用插件方式，便于扩展新网络功能</td>
+</tr>
+<tr>
+<td>Neutron-Agent</td>
+<td>运行在网络节点<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>计算节点上，执行插件下发的请求，在物理设备或虚拟化技术上真正实现网络功能；插件和代理配套使用</td>
+</tr>
+<tr>
+<td>Neutron-Database</td>
+<td>存储<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>网络状态信息，包括网络、子网、端口、路由等</td>
+</tr>
+</tbody>
+</table>
+<p><span>Plugin<span class="heti-spacing"> </span></span>的常见类型：</p>
+<ul>
+<li><strong>Core Plugin</strong>：实现核心网络功能，如实现子网、端口等</li>
+<li><strong>Service Plugin</strong>：实现<span class="heti-skip"><span class="heti-spacing"> </span>Core Plugin<span class="heti-spacing"> </span></span>之外的网络功能，如路由器、防火墙、安全组、负载均衡</li>
+<li><strong>L3 Router Service Plugin</strong>：实现路由服务</li>
+</ul>
+<p>客户端包括命令行工具、<span>Horizon<span class="heti-spacing"> </span></span>图形界面、<span>Nova<span class="heti-spacing"> </span></span>计算服务等。</p>
+<h3 id="63-neutron"><span>6.3 Neutron<span class="heti-spacing"> </span></span>部署架构<a class="headerlink" href="#63-neutron" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li>在控制节点部署<span class="heti-skip"><span class="heti-spacing"> </span>Neutron-Server<span class="heti-spacing"> </span></span>和<span><span class="heti-spacing"> </span>Core Plugin</span></li>
+<li>在计算节点部署<span class="heti-skip"><span class="heti-spacing"> </span>Core Plugin<span class="heti-spacing"> </span></span>和其他所需插件、代理</li>
+<li>控制节点和计算节点通过<span class="heti-skip"><span class="heti-spacing"> </span>Core Plugin<span class="heti-spacing"> </span></span>建立连接</li>
+<li>当网络规模大、负载高时，可以增加只负责处理网络功能的网络节点，控制节点只保留<span><span class="heti-spacing"> </span>Neutron-Server</span>，把插件和代理部署到网络节点</li>
+</ul>
+<p><span>Neutron<span class="heti-spacing"> </span></span>网络可以细分为：</p>
+<table>
+<thead>
+<tr>
+<th>网络</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理网络</td>
+<td><span>OpenStack<span class="heti-spacing"> </span></span>各组件节点之间的内部通信</td>
+</tr>
+<tr>
+<td>数据网络</td>
+<td>虚拟机之间的数据通信</td>
+</tr>
+<tr>
+<td><span>API<span class="heti-spacing"> </span></span>网络</td>
+<td>对外暴露<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>各种<span><span class="heti-spacing"> </span>API</span></td>
+</tr>
+<tr>
+<td>外部网络</td>
+<td>公共的或可以访问<span class="heti-skip"><span class="heti-spacing"> </span>Internet<span class="heti-spacing"> </span></span>的网络</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-neutron"><span>6.4 Neutron<span class="heti-spacing"> </span></span>网络模式<a class="headerlink" href="#64-neutron" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>做法</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat</td>
+<td>所有虚拟机实例属于同一网络；为实例指定子网和<span class="heti-skip"><span class="heti-spacing"> </span>IP<span class="heti-spacing"> </span></span>池；创建时从<span class="heti-skip"><span class="heti-spacing"> </span>IP<span class="heti-spacing"> </span></span>池分配固定<span><span class="heti-spacing"> </span>IP</span>；需要手动配置网桥</td>
+<td>平面网络；所有实例连到同一网桥；通过<span class="heti-skip"><span class="heti-spacing"> </span>NAT<span class="heti-spacing"> </span></span>访问外部</td>
+</tr>
+<tr>
+<td>Flat DHCP</td>
+<td>和<span class="heti-skip"><span class="heti-spacing"> </span>Flat<span class="heti-spacing"> </span></span>类似，也是构建<span class="heti-skip"><span class="heti-spacing"> </span>IP<span class="heti-spacing"> </span></span>池并连接到同一网桥</td>
+<td>控制节点能更丰富地配置；通过<span class="heti-skip"><span class="heti-spacing"> </span>DHCP<span class="heti-spacing"> </span></span>自动分配<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>释放<span><span class="heti-spacing"> </span>IP</span></td>
+</tr>
+<tr>
+<td>VLAN</td>
+<td>通过支持<span class="heti-skip"><span class="heti-spacing"> </span>VLAN<span class="heti-spacing"> </span></span>标签（IEEE 802.1Q）的交换机把虚拟机实例分组，每个项目一个<span class="heti-skip"><span class="heti-spacing"> </span>VLAN<span class="heti-spacing"> </span></span>和网桥</td>
+<td>不同项目属于不同<span><span class="heti-spacing"> </span>VLAN</span>，相互隔离；每个项目使用私有<span><span class="heti-spacing"> </span>IP</span>；可模拟复杂网络拓扑</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p><span>Neutron<span class="heti-spacing"> </span></span>的架构（Server、Queue、Plugin、Agent、Database）和三种网络模式（Flat、Flat DHCP、VLAN）是常见简答题；答题时先写“<span>Server<span class="heti-spacing"> </span></span>接收请求 → <span>Queue<span class="heti-spacing"> </span></span>异步 → <span>Plugin<span class="heti-spacing"> </span></span>处理 → <span>Agent<span class="heti-spacing"> </span></span>执行”，再写三种模式的区别。</p>
+<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
+</div>
+<h2 id="7-cinder-swift"><span>7.<span class="heti-spacing"> </span></span>存储管理：<span>Cinder<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>Swift</span><a class="headerlink" href="#7-cinder-swift" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="71"><span>7.1<span class="heti-spacing"> </span></span>两类存储管理<a class="headerlink" href="#71" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>管理对象</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储空间管理</td>
+<td>存储空间</td>
+<td>从存储资源池划分存储空间给用户；常见组织单位是卷（volume<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；按权限保证正确使用</td>
+</tr>
+<tr>
+<td>存储内容管理</td>
+<td>数据内容</td>
+<td>把数据按一定组织方式存入存储空间，例如文件、对象；文件管理、对象存储</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cinder</strong>：块存储，面向存储空间管理，为虚拟机提供云硬盘</li>
+<li><strong>Swift</strong>：对象存储，面向存储内容管理，适合图片、视频、备份等非结构化数据</li>
+</ul>
+<h3 id="72-cinder">7.2 Cinder<a class="headerlink" href="#72-cinder" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cinder-API</td>
+<td>提供<span class="heti-skip"><span class="heti-spacing"> </span>Cinder<span class="heti-spacing"> </span></span>服务的<span><span class="heti-spacing"> </span>REST API</span>；接收客户端请求、检查参数，通过消息队列转发给其他组件</td>
+</tr>
+<tr>
+<td>Cinder-Scheduler</td>
+<td>调度组件；根据用户需求、存储节点属性、当前资源使用情况，选择最合适的存储节点创建卷</td>
+</tr>
+<tr>
+<td>Cinder-Volume</td>
+<td>运行在存储节点上，执行卷的各种操作；调用具体卷驱动访问存储设备</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>消息队列；支持<span class="heti-skip"><span class="heti-spacing"> </span>Cinder<span class="heti-spacing"> </span></span>内部组件之间发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>订阅通信</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>存储卷的定义信息、分配信息和状态信息</td>
+</tr>
+</tbody>
+</table>
+<p><span>Cinder-Volume<span class="heti-spacing"> </span></span>常见卷驱动：</p>
+<ul>
+<li><span>Linux<span class="heti-spacing"> </span></span>逻辑卷管理（LVM）</li>
+<li>网络文件系统（NFS）</li>
+<li>分布式存储<span><span class="heti-spacing"> </span>Ceph</span></li>
+<li><span>iSCSI<span class="heti-spacing"> </span></span>等</li>
+</ul>
+<p>卷的生命周期操作包括<span><span class="heti-spacing"> </span>create</span>、extend、attach、snapshot、<span>delete<span class="heti-spacing"> </span></span>等。</p>
+<p>部署：Cinder-API、<span>Cinder-Scheduler<span class="heti-spacing"> </span></span>等控制组件可以部署在控制节点，<span>Cinder-Volume<span class="heti-spacing"> </span></span>部署在各存储节点；增加存储节点或卷驱动可以扩展存储能力。</p>
+<h3 id="73-swift">7.3 Swift<a class="headerlink" href="#73-swift" title="Permanent link">¶</a></h3>
+<p><span>Swift<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>中提供对象存储服务的功能模块。数据按<strong>对象（object）</strong>而不是文件的方式组织：</p>
+<ul>
+<li>对象包含元数据和实际内容数据</li>
+<li>对象通过<strong>容器（container）</strong>封装，便于批量操作和管理</li>
+<li>这里的“容器”是<span class="heti-skip"><span class="heti-spacing"> </span>Swift<span class="heti-spacing"> </span></span>的封装管理手段，类似文件系统中的文件夹，<strong>不是<span class="heti-skip"><span class="heti-spacing"> </span>Docker<span class="heti-spacing"> </span></span>容器</strong></li>
+<li>用户对<span class="heti-skip"><span class="heti-spacing"> </span>Swift<span class="heti-spacing"> </span></span>容器的使用权限通过<strong>账户（account）</strong>实现；账户不是个人账户，而是一种权限管控概念，用来做对象隔离</li>
+<li>一个账户对应多个容器，一个容器包含多个对象；用户与账户之间可以建立多对多映射关系</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负载均衡</td>
+<td>把客户端请求按配置策略分发给代理服务器</td>
+</tr>
+<tr>
+<td>代理服务器<span><span class="heti-spacing"> </span>Proxy Server</span></td>
+<td>接收客户端请求；先提交认证服务器做身份认证；再按对象、账户、容器信息路由到对应服务器</td>
+</tr>
+<tr>
+<td>认证服务器<span><span class="heti-spacing"> </span>Auth Server</span></td>
+<td>校验请求者身份；通过后发放有有效期的对象访问令牌，令牌验证信息缓存在<span><span class="heti-spacing"> </span>Cache Server</span></td>
+</tr>
+<tr>
+<td>缓存服务器<span><span class="heti-spacing"> </span>Cache Server</span></td>
+<td>缓存服务令牌、对象、<span>Swift<span class="heti-spacing"> </span></span>账户和容器等映射信息，不缓存对象实际数据</td>
+</tr>
+<tr>
+<td>对象服务器<span><span class="heti-spacing"> </span>Object Server</span></td>
+<td>存储对象元数据和实际内容数据；对象以二进制形式存储；不负责打开文件，读取后由用户自行解析数据</td>
+</tr>
+<tr>
+<td>容器服务器<span><span class="heti-spacing"> </span>Container Server</span></td>
+<td>提供容器元数据、容器及其中对象列表；使用<span class="heti-skip"><span class="heti-spacing"> </span>SQLite<span class="heti-spacing"> </span></span>数据库保存相关信息</td>
+</tr>
+<tr>
+<td>账户服务器<span><span class="heti-spacing"> </span>Account Server</span></td>
+<td>提供账户元数据、账户及对应容器列表；使用<span class="heti-skip"><span class="heti-spacing"> </span>SQLite<span class="heti-spacing"> </span></span>数据库保存相关信息</td>
+</tr>
+<tr>
+<td>更新器、复制器、审查器</td>
+<td>更新器检测副本是否一致；复制器采用推式复制；审查器检查对象、容器、账户完整性</td>
+</tr>
+<tr>
+<td>账户清理器</td>
+<td>移除被标记删除的账户，以及其包含的容器和对象</td>
+</tr>
+</tbody>
+</table>
+<p>部署：代理服务器、认证服务器可以分别部署在代理节点和认证节点；对象服务器、账户服务器、容器服务器可以部署在多个存储节点上。</p>
+<p><span>Swift<span class="heti-spacing"> </span></span>的数据通常采用分布式存储和冗余副本方式保存，一个对象在多个存储节点各存一份；读写、更新、删除时需要考虑数据同步和容错。</p>
+<h2 id="8-kubernetes"><span>8.<span class="heti-spacing"> </span></span>容器管理：Kubernetes<a class="headerlink" href="#8-kubernetes" title="Permanent link">¶</a></h2>
+<h3 id="81"><span>8.1<span class="heti-spacing"> </span></span>容器管理要做什么<a class="headerlink" href="#81" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>用户使用虚拟化资源主要有两种方式：虚拟机或容器。<span>OpenStack<span class="heti-spacing"> </span></span>是通过虚拟机使用虚拟化资源的开源管理工具，<span>Kubernetes<span class="heti-spacing"> </span></span>是通过容器使用虚拟化资源的代表性开源管理工具。</p>
+<p>容器管理的核心功能：</p>
+<ul>
+<li>根据用户需求，调用容器引擎创建、配置、使用、关闭容器</li>
+<li>提供容器全生命周期管理</li>
+<li>监控容器状态，提供可视化展示</li>
+<li>多模块松耦合，支持一主多从的多节点集群化部署</li>
+</ul>
+<p>一个正常运行的<span class="heti-skip"><span class="heti-spacing"> </span>Kubernetes<span class="heti-spacing"> </span></span>集群，从功能上分为<strong>控制节点（master）</strong>和<strong>工作节点（node）</strong>。</p>
+<h3 id="82-kubernetes"><span>8.2 Kubernetes<span class="heti-spacing"> </span></span>架构<a class="headerlink" href="#82-kubernetes" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<h4 id="_3">控制节点<a class="headerlink" href="#_3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p>控制节点在集群中只部署一套，负责响应请求、验证权限、分配任务等管控逻辑；由于控制节点只有一个，通常不在控制节点运行用户容器，避免控制节点成为瓶颈。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API Server</td>
+<td>运行在控制节点上的<span class="heti-skip"><span class="heti-spacing"> </span>HTTP<span class="heti-spacing"> </span></span>服务器；<span>Kubernetes<span class="heti-spacing"> </span></span>集群的访问入口；提供<span><span class="heti-spacing"> </span>REST API</span>；所有资源请求和操作都通过它</td>
+</tr>
+<tr>
+<td>etcd</td>
+<td>保存集群所有需要持久化的数据；后台持久化数据库；服务发现和组件协同；<span>watch<span class="heti-spacing"> </span></span>机制让组件及时收到配置变更通知</td>
+</tr>
+<tr>
+<td>Controller Manager</td>
+<td>集群运行管理控制器；处理常规任务的后台线程，包括节点控制器、副本控制器、端点控制器、<span>ServiceAccount<span class="heti-spacing"> </span></span>和令牌控制器等</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>集群调度器；负责所有<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>在哪些节点上运行</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_4">工作节点<a class="headerlink" href="#_4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h4>
+<p>工作节点可以是物理机或虚拟机，运行：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kubelet</td>
+<td>工作节点的守护进程；处理控制节点下发的<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>任务；监控本节点<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>运行情况；拉取镜像、启动容器、健康检查；定期向控制节点汇报资源使用情况</td>
+</tr>
+<tr>
+<td><span>kube-proxy /<span class="heti-spacing"> </span></span>网络代理</td>
+<td>负责处理控制节点发送到本节点的网络服务请求，做服务发现和负载均衡</td>
+</tr>
+<tr>
+<td>容器运行时</td>
+<td>实际创建和运行容器，常用<span><span class="heti-spacing"> </span>Docker</span>、<span>containerd<span class="heti-spacing"> </span></span>等</td>
+</tr>
+</tbody>
+</table>
+<p><span>Pod<span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span>Kubernetes<span class="heti-spacing"> </span></span>中部署容器的最小单位：</p>
+<ul>
+<li><span>Pod<span class="heti-spacing"> </span></span>由英文“豆荚”得名，是能够创建和管理的相对紧密耦合的被调度到同一个宿主机上运行的容器组</li>
+<li>一个<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>可以包含一个或多个容器</li>
+<li>同一个<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>内的容器“命运共担”，共享网络、存储卷、<span>IP<span class="heti-spacing"> </span></span>地址等资源</li>
+<li>但<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>内不同容器也拥有独立资源，如<span><span class="heti-spacing"> </span>CPU</span>、内存等</li>
+</ul>
+<h3 id="83-pod"><span>8.3<span class="heti-spacing"> </span></span>创建<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>的流程<a class="headerlink" href="#83-pod" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ol>
+<li>用户通过<span class="heti-skip"><span class="heti-spacing"> </span>API Server<span class="heti-spacing"> </span></span>发送创建<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>的请求；<span>API Server<span class="heti-spacing"> </span></span>校验后把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>信息写入<span><span class="heti-spacing"> </span>etcd</span></li>
+<li><span>Scheduler<span class="heti-spacing"> </span></span>检测到新<span><span class="heti-spacing"> </span>Pod</span>，按调度算法选择节点，把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>绑定到该节点，绑定结果写回<span><span class="heti-spacing"> </span>API Server/etcd</span></li>
+<li>目标节点上的<span class="heti-skip"><span class="heti-spacing"> </span>Kubelet<span class="heti-spacing"> </span></span>检测到已绑定的<span><span class="heti-spacing"> </span>Pod</span>，拉取镜像，调用容器运行时创建并启动容器</li>
+<li><span>Kubelet<span class="heti-spacing"> </span></span>把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>状态更新回<span><span class="heti-spacing"> </span>API Server</span></li>
+</ol>
+<h3 id="84"><span>8.4<span class="heti-spacing"> </span></span>容器调度策略<a class="headerlink" href="#84" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>Kubernetes<span class="heti-spacing"> </span></span>调度器把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>绑定到节点，分为三个阶段：</p>
+<ol>
+<li><strong>过滤<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>预选（Filtering / Predicates）</strong>：排除不满足条件的节点<ul>
+<li>资源是否足够（CPU、内存、GPU）</li>
+<li>节点选择器与节点亲和性</li>
+<li>污点与容忍（Taint/Toleration）</li>
+<li><span>Pod<span class="heti-spacing"> </span></span>亲和<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>反亲和</li>
+<li>端口、卷等约束</li>
+</ul>
+</li>
+<li><strong>打分<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>优选（Scoring / Priorities）</strong>：给候选节点打分<ul>
+<li>资源使用率最低优先（Least Requested）</li>
+<li>资源均衡分配（Balanced Resource Allocation）</li>
+<li>镜像本地优先（Image Locality）</li>
+<li>节点亲和性匹配程度</li>
+<li><span>Pod<span class="heti-spacing"> </span></span>拓扑分布（Topology Spread）</li>
+</ul>
+</li>
+<li><strong>绑定（Binding）</strong>：选择得分最高的节点，把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>绑定到节点</li>
+</ol>
+<p>常用调度手段：</p>
+<ul>
+<li><code>nodeSelector</code>：按节点标签精确选择</li>
+<li>节点亲和性（Node Affinity<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：required / preferred，表达更灵活</li>
+<li><span>Pod<span class="heti-spacing"> </span></span>亲和<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>反亲和：让<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>靠近或远离某些<span><span class="heti-spacing"> </span>Pod</span></li>
+<li>污点与容忍：节点排斥<span><span class="heti-spacing"> </span>Pod</span>，<span>Pod<span class="heti-spacing"> </span></span>声明可容忍</li>
+<li>资源请求与限制：<span>requests<span class="heti-spacing"> </span></span>决定调度，<span>limits<span class="heti-spacing"> </span></span>决定运行时上限</li>
+<li>优先级与抢占：高优先级<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>可以驱逐低优先级<span><span class="heti-spacing"> </span>Pod</span></li>
+<li>水平扩缩容<span><span class="heti-spacing"> </span>HPA</span>：按<span class="heti-skip"><span class="heti-spacing"> </span>CPU/<span class="heti-spacing"> </span></span>自定义指标调整副本数（属于扩缩容，不是调度阶段）</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">考点</p>
+<p><span>2023<span class="heti-spacing"> </span></span>简答“<span>K8s<span class="heti-spacing"> </span></span>的容器调度策略”：按“过滤<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>预选<span><span class="heti-spacing"> </span>Filtering/Predicates</span> → 打分<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>优选<span><span class="heti-spacing"> </span>Scoring/Priorities</span> → 绑定<span><span class="heti-spacing"> </span>Binding</span>”三段回答，再补节点亲和、污点容忍、资源<span><span class="heti-spacing"> </span>request/limit</span>、镜像本地优先、资源最低优先。不要只写“随机调度”。</p>
+<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
+</div>
+<h3 id="85-kubernetes"><span>8.5 Kubernetes<span class="heti-spacing"> </span></span>核心对象<a class="headerlink" href="#85-kubernetes" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1867,7 +3260,7 @@
 <td>七层入口，按域名<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>路径转发</td>
 </tr>
 <tr>
-<td>ConfigMap/Secret</td>
+<td>ConfigMap / Secret</td>
 <td>配置与敏感信息</td>
 </tr>
 <tr>
@@ -1875,57 +3268,12 @@
 <td>逻辑隔离与配额</td>
 </tr>
 <tr>
-<td>Volume/PVC</td>
+<td>Volume / PVC</td>
 <td>持久化存储</td>
 </tr>
 </tbody>
 </table>
-<h3 id="32"><span>3.2<span class="heti-spacing"> </span></span>容器调度策略<a class="headerlink" href="#32" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p><span>Kubernetes<span class="heti-spacing"> </span></span>调度器把<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>绑定到节点，分为三个阶段：</p>
-<ol>
-<li><strong>过滤（Filtering / Predicates）</strong>：排除不满足条件的节点<ul>
-<li>资源是否足够（CPU、内存、GPU）</li>
-<li>节点选择器与节点亲和性</li>
-<li>污点与容忍（Taint/Toleration）</li>
-<li><span>Pod<span class="heti-spacing"> </span></span>亲和<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>反亲和</li>
-<li>端口、卷等约束</li>
-</ul>
-</li>
-<li><strong>打分（Scoring / Priorities）</strong>：给候选节点打分<ul>
-<li>资源使用率最低优先（Least Requested）</li>
-<li>镜像本地优先（Image Locality）</li>
-<li>节点亲和性匹配程度</li>
-<li><span>Pod<span class="heti-spacing"> </span></span>拓扑分布（Topology Spread）</li>
-</ul>
-</li>
-<li><strong>绑定（Binding）</strong>：选择得分最高的节点，写回<span><span class="heti-spacing"> </span>API Server</span></li>
-</ol>
-<p>常用调度手段：</p>
-<ul>
-<li><code>nodeSelector</code>：按节点标签精确选择</li>
-<li>节点亲和性（Node Affinity<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：required/preferred，表达更灵活</li>
-<li><span>Pod<span class="heti-spacing"> </span></span>亲和<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>反亲和：让<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>靠近或远离某些<span><span class="heti-spacing"> </span>Pod</span></li>
-<li>污点与容忍：节点排斥<span><span class="heti-spacing"> </span>Pod</span>，<span>Pod<span class="heti-spacing"> </span></span>声明可容忍</li>
-<li>资源请求与限制：<span>requests<span class="heti-spacing"> </span></span>决定调度，<span>limits<span class="heti-spacing"> </span></span>决定运行时上限</li>
-<li>优先级与抢占：高优先级<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>可以驱逐低优先级<span><span class="heti-spacing"> </span>Pod</span></li>
-<li>水平扩缩容<span><span class="heti-spacing"> </span>HPA</span>：按<span class="heti-skip"><span class="heti-spacing"> </span>CPU/<span class="heti-spacing"> </span></span>自定义指标调整副本数</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">考点</p>
-<p>简答题“<span>K8s<span class="heti-spacing"> </span></span>的容器调度策略”：按“预选<span><span class="heti-spacing"> </span>Filtering</span> → 优选<span><span class="heti-spacing"> </span>Scoring</span> → 绑定<span><span class="heti-spacing"> </span>Binding</span>”三段回答，再补节点亲和、污点容忍、资源<span><span class="heti-spacing"> </span>request/limit</span>、镜像本地优先、负载最低优先。不要只写“随机调度”。</p>
-<p>对应考点：<a href="../../exam-guide/#34">考点速查<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>虚拟化与容器</a></p>
-</div>
-<h3 id="33"><span>3.3<span class="heti-spacing"> </span></span>容器管理要点<a class="headerlink" href="#33" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<ul>
-<li>镜像：只读模板，分层存储，构建一次到处运行</li>
-<li>容器：镜像的运行实例</li>
-<li>Pod：<span>K8s<span class="heti-spacing"> </span></span>的最小调度单位，一个<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>内的容器共享网络命名空间</li>
-<li>Deployment：声明副本数，支持滚动升级与回滚</li>
-<li>Service：为<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>提供稳定的<span class="heti-skip"><span class="heti-spacing"> </span>ClusterIP/NodePort/LoadBalancer<span class="heti-spacing"> </span></span>入口</li>
-<li>配置与密钥：<span>ConfigMap/Secret<span class="heti-spacing"> </span></span>注入环境变量或文件</li>
-<li>存储：EmptyDir、HostPath、PV/PVC、StorageClass</li>
-</ul>
-<h3 id="34-openstack-kubernetes"><span>3.4 OpenStack<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Kubernetes<span class="heti-spacing"> </span></span>的对比<a class="headerlink" href="#34-openstack-kubernetes" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<h3 id="86-openstack-kubernetes"><span>8.6 OpenStack<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Kubernetes<span class="heti-spacing"> </span></span>对比<a class="headerlink" href="#86-openstack-kubernetes" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
 <table>
 <thead>
 <tr>
@@ -1962,25 +3310,29 @@
 </tr>
 <tr>
 <td>状态管理</td>
-<td>虚机状态</td>
+<td>虚拟机状态</td>
 <td>声明式期望状态、控制器循环</td>
 </tr>
 </tbody>
 </table>
-<h2 id="4"><span>4.<span class="heti-spacing"> </span></span>小结<a class="headerlink" href="#4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h2 id="9"><span>9.<span class="heti-spacing"> </span></span>小结<a class="headerlink" href="#9" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
 <ul>
-<li>虚拟化资源管理工具围绕镜像、计算、权限、网络、存储五类对象</li>
-<li><span>OpenStack<span class="heti-spacing"> </span></span>以<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>为统一入口，<span>Nova/Glance/Neutron/Cinder/Swift<span class="heti-spacing"> </span></span>分工管理虚拟机资源</li>
-<li><span>Keystone<span class="heti-spacing"> </span></span>的核心是认证、Token、服务目录、角色与项目权限</li>
-<li><span>Kubernetes<span class="heti-spacing"> </span></span>以<span class="heti-skip"><span class="heti-spacing"> </span>Pod<span class="heti-spacing"> </span></span>为调度单位，调度分为过滤、打分、绑定三个阶段</li>
-<li>考试中这两部分都属于“背流程<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>说关键词”的题型，配合架构图记忆更稳</li>
+<li>虚拟化资源管理工具围绕<strong>镜像、计算、权限、网络、存储</strong>五类对象；<span>OpenStack<span class="heti-spacing"> </span></span>管虚拟机，<span>Kubernetes<span class="heti-spacing"> </span></span>管容器</li>
+<li><span>OpenStack<span class="heti-spacing"> </span></span>采用松耦合模块化架构：<span>Nova<span class="heti-spacing"> </span></span>计算、<span>Glance<span class="heti-spacing"> </span></span>镜像、<span>Keystone<span class="heti-spacing"> </span></span>权限、<span>Neutron<span class="heti-spacing"> </span></span>网络、<span>Cinder<span class="heti-spacing"> </span></span>块存储、<span>Swift<span class="heti-spacing"> </span></span>对象存储、<span>Horizon<span class="heti-spacing"> </span></span>界面、<span>Heat<span class="heti-spacing"> </span></span>编排、<span>Ceilometer<span class="heti-spacing"> </span></span>计量</li>
+<li>Glance：元数据和镜像内容分离；Glance-API / Registry / Database / Stores；镜像有排队、保存、激活、未激活、死亡、删除、延迟删除等状态</li>
+<li>Nova：资源分配<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>生命周期管理；Nova-API / Queue / Scheduler / Compute / Database / Network / Volume；创建虚拟机要经过<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>认证，并依次准备镜像、网络、存储，最后调用<span><span class="heti-spacing"> </span>Hypervisor</span></li>
+<li>Keystone：认证、目录、令牌、策略；核心概念有<span><span class="heti-spacing"> </span>User</span>、Group、Project、Domain、Role、Token、Metadata、Policy、Catalog、Endpoint</li>
+<li>Neutron：Server / Queue / Plugin / Agent / Database；网络模式有<span><span class="heti-spacing"> </span>Flat</span>、Flat DHCP、VLAN；部署时可分管理网络、数据网络、<span>API<span class="heti-spacing"> </span></span>网络、外部网络</li>
+<li><span>Cinder<span class="heti-spacing"> </span></span>管理块存储卷，组件有<span><span class="heti-spacing"> </span>API</span>、Scheduler、Volume、Queue、Database；<span>Swift<span class="heti-spacing"> </span></span>管理对象存储，核心是账户—容器—对象</li>
+<li>Kubernetes：控制节点有<span><span class="heti-spacing"> </span>API Server</span>、etcd、Controller Manager、Scheduler；工作节点有<span><span class="heti-spacing"> </span>Kubelet</span>、kube-proxy、容器运行时；<span>Pod<span class="heti-spacing"> </span></span>是最小调度单位</li>
+<li>考试重点：<strong><span>Keystone<span class="heti-spacing"> </span></span>管理机制</strong>、<strong><span>K8s<span class="heti-spacing"> </span></span>容器调度策略</strong>；答题时背流程、带关键词，配合架构图记忆</li>
 </ul>
 <aside class="md-source-file">
 <span class="md-source-file__fact">
 <span class="md-icon" title="最后更新">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
 </span>
-<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月13日 19:48:51 CST">2026年12月13日 19:48:51</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月9日 18:05:06 CST">2026年12月9日 18:05:06</span>
 </span>
 </aside>
 <!-- Giscus -->
