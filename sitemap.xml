@@ -2,398 +2,402 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fishedCat.github.io/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/changelog/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/link/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/class/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/cpp/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/dict/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/einops/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/iterable/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/jichu/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/list/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/multiprocess/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/python-advanced/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/re/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/set/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/string/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Basis/tuple/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/exam-guide/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/01-architecture/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/02-pod/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/03-workloads/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/04-network/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/05-config-storage/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/06-scheduling/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/07-extension/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/08-gpu-ai-infra/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/09-operations/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/k8s/10-practice/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part1-basics/01-cloud-overview/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part1-basics/02-cloud-services/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part1-basics/03-service-models/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part2-virtualization/04-virtualization/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part2-virtualization/05-virtualization-tools/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/06-cloud-storage/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/07-batch-computing/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/08-stream-computing/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/09-graph-computing/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/10-distributed-frameworks/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part3-storage-computing/appendix-computing-practice/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part4-control/11-control-strategies/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/CloudComputing/part5-serverless/12-serverless/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs1/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs2.1/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs2.2/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs2.3/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs2/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/PytorchDocs3/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/numpy/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/%E5%8A%A8%E6%89%8B%E5%AD%A6PyTorch/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/LLM/Tokenization/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/Attention/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/FeedForward/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/FlashAttention/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/KV-Cache/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/MoE/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/Norm/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/PositionEnc/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/MiniMind/YaRN/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Advanced/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Common/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Generation/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Model/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/PostTraining/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Tokenizer/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/DL2LLM/Transformers/Trainer/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/01-prerequisites/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/02-hardware/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/03-cuda/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/04-kernels/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/05-triton-compiler/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/06-inference-basics/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/07-engine-core/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/08-quantization/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/09-speculative/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/10-collectives/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/11-training-parallel/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/12-inference-parallel/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/13-serving-ops/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/14-engines/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Infra/15-porting/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://fishedCat.github.io/Infra/16-qwen4-hybrid/</loc>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Paper/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Paper/AlexNet/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/basic/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_PPO_imple/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_dp/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_dqn/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_mc_td/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_policy/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_rlhf/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_sarsa_ql/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/RL/rl_trpo_ppo/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Summary/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Summary/marxism/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://fishedCat.github.io/Summary/papereading/</loc>
-         <lastmod>2026-12-15</lastmod>
+         <lastmod>2026-12-16</lastmod>
     </url>
 </urlset>
