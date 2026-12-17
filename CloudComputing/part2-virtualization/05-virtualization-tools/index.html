@@ -2190,7 +2190,7 @@
 <article class="md-content__inner md-typeset">
 <h1 id="-">云计算<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>虚拟化资源管理工具<a class="headerlink" href="#-" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
 <div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>8803<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>29<span class="heti-spacing"> </span></span>分钟</p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>8877<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>30<span class="heti-spacing"> </span></span>分钟</p>
 </div>
 <blockquote>
 <p>第二部分 虚拟化<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>第<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>章 虚拟化资源管理工具：管理工具概述、虚拟机管理（OpenStack<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>、容器管理（Kubernetes）</p>
@@ -2664,10 +2664,10 @@
 </div>
 <h2 id="4-nova"><span>4.<span class="heti-spacing"> </span></span>计算管理：Nova<a class="headerlink" href="#4-nova" title="Permanent link">¶</a></h2>
 <h3 id="41-nova"><span>4.1 Nova<span class="heti-spacing"> </span></span>的核心职责<a class="headerlink" href="#41-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p>计算管理是虚拟化资源管理最核心的功能。<span>Nova<span class="heti-spacing"> </span></span>的主要职责有两块：</p>
+<p>计算管理是虚拟化资源管理最核心的功能，镜像是计算管理的基础。<span>Nova<span class="heti-spacing"> </span></span>的主要职责有两块：</p>
 <ol>
 <li><strong>资源分配</strong>：根据用户需求，从资源池中选择物理主机，创建虚拟机或容器实例<ul>
-<li>不同镜像对应不同资源需求；相同镜像的实例资源相同</li>
+<li>不同镜像对应不同资源需求；相同镜像的实例所需资源相同</li>
 <li>例如用户要<span class="heti-skip"><span class="heti-spacing"> </span>5<span class="heti-spacing"> </span></span>台虚拟机，<span>3<span class="heti-spacing"> </span></span>台用镜像<span><span class="heti-spacing"> </span>A</span>、<span>2<span class="heti-spacing"> </span></span>台用镜像<span><span class="heti-spacing"> </span>B</span>，就需要<span class="heti-skip"><span class="heti-spacing"> </span>3<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>A<span class="heti-spacing"> </span></span>实例、<span>2<span class="heti-spacing"> </span></span>个<span class="heti-skip"><span class="heti-spacing"> </span>B<span class="heti-spacing"> </span></span>实例</li>
 <li>物理资源池可能已经被其他用户占用一部分，调度时要看当前分配情况</li>
 </ul>
@@ -2712,11 +2712,11 @@
 <tbody>
 <tr>
 <td>Nova-API</td>
-<td>基于<span class="heti-skip"><span class="heti-spacing"> </span>RESTful<span class="heti-spacing"> </span></span>接口的计算服务入口；接收请求、检查参数、通过消息队列调用其他组件；可部署多个实例避免单点</td>
+<td>基于<span class="heti-skip"><span class="heti-spacing"> </span>RESTful<span class="heti-spacing"> </span></span>接口的计算服务入口；接收请求、通过消息队列调用其他组件、返回调用结果；可同时运行多个<span class="heti-skip"><span class="heti-spacing"> </span>API<span class="heti-spacing"> </span></span>进程增加冗余</td>
 </tr>
 <tr>
 <td>Queue</td>
-<td>消息队列，默认<span><span class="heti-spacing"> </span>RabbitMQ</span>；组件之间通过发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>订阅异步通信，解耦发送方和接收方</td>
+<td>消息队列，协调各个组件间的信息交互；组件之间通过发布<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>订阅异步通信，解耦发送方和接收方</td>
 </tr>
 <tr>
 <td>Nova-Scheduler</td>
@@ -2724,19 +2724,19 @@
 </tr>
 <tr>
 <td>Nova-Compute</td>
-<td>部署在计算节点上，和<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>一起管理虚拟机实例的生命周期；响应<span><span class="heti-spacing"> </span>launch</span>、shutdown、reboot、suspend、resume、terminate、resize、migration、<span>snapshot<span class="heti-spacing"> </span></span>等请求</td>
+<td>部署在计算节点上，和<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>一起管理虚拟机实例的生命周期；响应对虚拟机实例的请求</td>
 </tr>
 <tr>
 <td>Nova-Database</td>
-<td>存储实例相关信息、状态等；主要使用<span><span class="heti-spacing"> </span>MySQL</span>；<span>G<span class="heti-spacing"> </span></span>版本后数据库操作通过<span class="heti-skip"><span class="heti-spacing"> </span>Conductor<span class="heti-spacing"> </span></span>封装</td>
+<td>存储实例相关信息、状态等，提供数据库操作接口；主要使用<span><span class="heti-spacing"> </span>MySQL</span></td>
 </tr>
 <tr>
 <td>Nova-Network</td>
-<td>管理虚拟机网络连接；现在主要由<span class="heti-skip"><span class="heti-spacing"> </span>Neutron<span class="heti-spacing"> </span></span>负责</td>
+<td>管理虚拟机网络连接</td>
 </tr>
 <tr>
 <td>Nova-Volume</td>
-<td>管理虚拟机持久化存储卷；现在主要由<span class="heti-skip"><span class="heti-spacing"> </span>Cinder<span class="heti-spacing"> </span></span>负责</td>
+<td>管理虚拟机持久化存储卷</td>
 </tr>
 </tbody>
 </table>
@@ -2744,7 +2744,6 @@
 <ul>
 <li><strong>过滤</strong>：用过滤器剔除不满足条件的计算节点，例如 <code>CoreFilter</code> 检查<span><span class="heti-spacing"> </span>vCPU</span>、<code>RamFilter</code> 检查内存、<code>DiskFilter</code> 检查磁盘空间</li>
 <li><strong>优选</strong>：对通过过滤的节点按权重打分，选择权重最高的节点</li>
-<li>配置文件：<code>/etc/nova/nova.conf</code>，默认 <code>scheduler_driver=filter_scheduler</code></li>
 </ul>
 <h3 id="43-nova"><span>4.3 Nova<span class="heti-spacing"> </span></span>部署架构<a class="headerlink" href="#43-nova" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
 <p><span>Nova<span class="heti-spacing"> </span></span>模块在部署时分为两部分：</p>
@@ -2768,22 +2767,24 @@
 </table>
 <ul>
 <li>整个<span class="heti-skip"><span class="heti-spacing"> </span>OpenStack<span class="heti-spacing"> </span></span>只有一个云控制器，计算节点可以有多个</li>
-<li><span>Nova<span class="heti-spacing"> </span></span>模块要和<span><span class="heti-spacing"> </span>Horizon</span>、Keystone、<span>Glance<span class="heti-spacing"> </span></span>等交互；各模块可以部署在同一台机器，也可以分开</li>
+<li><span>Nova<span class="heti-spacing"> </span></span>模块要和其他模块交互；各模块可以部署在同一台机器，也可以分开</li>
+<li><span>OpenStack<span class="heti-spacing"> </span></span>采用完全松耦合的模式，，各模块均提供服务接口，方便弹性扩展</li>
 <li>增加计算节点数量，就可以横向扩展整个集群的计算资源</li>
 </ul>
 <h3 id="44"><span>4.4<span class="heti-spacing"> </span></span>创建虚拟机的工作流程<a class="headerlink" href="#44" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
 <p>以用户创建一台虚拟机为例：</p>
 <ol>
 <li>用户通过命令行或<span class="heti-skip"><span class="heti-spacing"> </span>Horizon<span class="heti-spacing"> </span></span>提交创建虚拟机命令，请求由<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Client<span class="heti-spacing"> </span></span>发出</li>
-<li>请求先送到<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>认证，认证通过后拿到令牌<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>和服务目录（其中包含<span class="heti-skip"><span class="heti-spacing"> </span>Compute-API<span class="heti-spacing"> </span></span>地址）</li>
+<li>请求先送到<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>认证，认证通过后拿到令牌<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>和服务目录（其中包含下一步要访问的<span class="heti-skip"><span class="heti-spacing"> </span>Compute-API<span class="heti-spacing"> </span></span>地址）</li>
 <li><span>Compute-API<span class="heti-spacing"> </span></span>收到命令和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后，向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span><span class="heti-spacing"> </span>Token</span>；校验通过后向消息队列发送消息，主题由<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Scheduler<span class="heti-spacing"> </span></span>订阅</li>
 <li><span>Nova-Scheduler<span class="heti-spacing"> </span></span>从队列取出消息，按调度算法选择计算节点，再向队列发送消息，主题由对应计算节点的<span class="heti-skip"><span class="heti-spacing"> </span>Nova-Compute<span class="heti-spacing"> </span></span>订阅</li>
-<li><span>Nova-Compute<span class="heti-spacing"> </span></span>取出消息，使用镜像信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Glance-API<span class="heti-spacing"> </span></span>请求镜像；<span>Glance<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后返回镜像</li>
-<li><span>Nova-Compute<span class="heti-spacing"> </span></span>使用网络信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Neutron-Server<span class="heti-spacing"> </span></span>请求创建网络；<span>Neutron<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建网络环境</li>
-<li><span>Nova-Compute<span class="heti-spacing"> </span></span>使用存储信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Cinder-API<span class="heti-spacing"> </span></span>请求存储卷；<span>Cinder<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建卷</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>取出消息，根据镜像信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Glance-API<span class="heti-spacing"> </span></span>请求镜像；<span>Glance<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后返回镜像</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>根据网络信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Neutron-Server<span class="heti-spacing"> </span></span>请求创建网络；<span>Neutron<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建网络环境</li>
+<li><span>Nova-Compute<span class="heti-spacing"> </span></span>根据存储信息和<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Cinder-API<span class="heti-spacing"> </span></span>请求存储卷；<span>Cinder<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>后创建卷</li>
 <li>镜像、网络、存储都准备好后，<span>Nova-Compute<span class="heti-spacing"> </span></span>调用本节点<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span>API</span>，创建并启动虚拟机</li>
 </ol>
 <p>核心记忆链：<strong>用户请求 → <span>Keystone<span class="heti-spacing"> </span></span>认证 → Nova-API → Queue → Scheduler → Compute → <span>Glance/Neutron/Cinder<span class="heti-spacing"> </span></span>准备资源 → <span>Hypervisor<span class="heti-spacing"> </span></span>创建虚拟机</strong>；每一步跨模块访问都要拿<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>去<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验。</p>
+<p>用户对虚拟化资源的请求通过<span class="heti-skip"><span class="heti-spacing"> </span>Nova<span class="heti-spacing"> </span></span>模块调用其他模块共同协作进行响应和提供。如果要跨模块访问，各模块均需要到认证授权模块<span class="heti-skip"><span class="heti-spacing"> </span>Keystone-ALL<span class="heti-spacing"> </span></span>校验认证授权<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>信息。</p>
 <div class="admonition tip">
 <p class="admonition-title">考点</p>
 <p>“使用<span class="heti-skip"><span class="heti-spacing"> </span>Nova<span class="heti-spacing"> </span></span>创建虚拟机时的工作流程”要能按顺序说出：<span>Keystone<span class="heti-spacing"> </span></span>认证拿<span class="heti-skip"><span class="heti-spacing"> </span>Token/<span class="heti-spacing"> </span></span>服务目录 → <span>Nova-API<span class="heti-spacing"> </span></span>校验并投递消息队列 → <span>Scheduler<span class="heti-spacing"> </span></span>选择计算节点 → <span>Compute<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Glance/Neutron/Cinder<span class="heti-spacing"> </span></span>要镜像<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>网络<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>存储（每次都用<span class="heti-skip"><span class="heti-spacing"> </span>Token<span class="heti-spacing"> </span></span>向<span class="heti-skip"><span class="heti-spacing"> </span>Keystone<span class="heti-spacing"> </span></span>校验）→ 调用<span class="heti-skip"><span class="heti-spacing"> </span>Hypervisor<span class="heti-spacing"> </span></span>创建并启动。</p>
@@ -2791,7 +2792,7 @@
 </div>
 <h2 id="5-keystone"><span>5.<span class="heti-spacing"> </span></span>权限管理：Keystone<a class="headerlink" href="#5-keystone" title="Permanent link">¶</a></h2>
 <h3 id="51"><span>5.1<span class="heti-spacing"> </span></span>权限管理的核心内容<a class="headerlink" href="#51" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
-<p>权限管理涉及用户、资源、功能、约束逻辑等多个维度，核心内容分为四部分：</p>
+<p>权限管理的核心内容分为四部分：</p>
 <table>
 <thead>
 <tr>
