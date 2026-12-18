@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="摸鱼喵的博客" name="description"/>
+<link href="https://fishedCat.github.io/Math/02-matrix-calculus/" rel="canonical"/>
+<link href="../01-total-expectation/" rel="prev"/>
+<link href="../../Basis/jichu/" rel="next"/>
+<link href="../../log.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.6.23" name="generator"/>
+<title>向量与矩阵求导 - 摸鱼喵的小站</title>
+<link href="../../assets/stylesheets/main.84d31ad4.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=LXGW+WenKai+Screen:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"LXGW WenKai Screen";--md-code-font:"JetBrains Mono"}</style>
+<link href="../../css/timeline.css" rel="stylesheet"/>
+<link href="../../css/heti.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet"/>
+<link href="../../css/custom.css" rel="stylesheet"/>
+<link href="../../css/card.css" rel="stylesheet"/>
+<link href="../../css/tasklist.css" rel="stylesheet"/>
+<link href="../../css/flink.css" rel="stylesheet"/>
+<link href="../../css/more_changelog.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body data-md-color-accent="brown" data-md-color-primary="brown" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#-">
+          跳转至
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="页眉" class="md-header__inner md-grid">
+<a aria-label="摸鱼喵的小站" class="md-header__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            摸鱼喵的小站
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              向量与矩阵求导
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="brown" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="brown" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="搜索" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="搜索" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="查找" class="md-search__options">
+<button aria-label="清空当前内容" class="md-search__icon md-icon" tabindex="-1" title="清空当前内容" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="标签" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../Summary/">
+          
+  
+  
+    
+  
+  理论总结
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../">
+          
+  
+  
+    
+  
+  基础补充
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../DL2LLM/">
+          
+  
+  
+    
+  
+  从深度学习到大模型
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../Infra/">
+          
+  
+  
+    
+  
+  AI Infra(草稿)
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../RL/">
+          
+  
+  
+    
+  
+  强化学习
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../CloudComputing/">
+          
+  
+  
+    
+  
+  云计算技术及应用(草稿)
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="导航栏" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="摸鱼喵的小站" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="摸鱼喵的小站">
+<img alt="logo" src="../../log.ico"/>
+</a>
+    摸鱼喵的小站
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/fishedCat.github.io/" title="前往仓库">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    fishedCat.github.io
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    Home
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            Home
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../changelog/">
+<span class="md-ellipsis">
+    更新记录
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../link/">
+<span class="md-ellipsis">
+    友链
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../Summary/">
+<span class="md-ellipsis">
+    理论总结
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            理论总结
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/papereading/">
+<span class="md-ellipsis">
+    论文阅读方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Summary/marxism/">
+<span class="md-ellipsis">
+    马克思主义基本原理
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-ellipsis">
+    基础补充
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            基础补充
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3_1" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    数学原理
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_3_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_1">
+<span class="md-nav__icon md-icon"></span>
+            数学原理
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-total-expectation/">
+<span class="md-ellipsis">
+    全期望公式
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    向量与矩阵求导
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    向量与矩阵求导
+    
+  </span>
+</a>
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1">
+<span class="md-ellipsis">
+      1. 为什么需要向量/矩阵求导
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-vs">
+<span class="md-ellipsis">
+      2. 关键约定：分子布局 vs 分母布局
+    </span>
+</a>
+<nav aria-label="2. 关键约定：分子布局 vs 分母布局" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21">
+<span class="md-ellipsis">
+      2.1 两种布局的定义
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22">
+<span class="md-ellipsis">
+      2.2 常用情形对照表
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23">
+<span class="md-ellipsis">
+      2.3 转置换算规则
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3">
+<span class="md-ellipsis">
+      3. 标量函数的梯度与方向导数
+    </span>
+</a>
+<nav aria-label="3. 标量函数的梯度与方向导数" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31">
+<span class="md-ellipsis">
+      3.1 梯度的定义
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32">
+<span class="md-ellipsis">
+      3.2 方向导数与最速上升方向
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4">
+<span class="md-ellipsis">
+      4. 基本求导法则与常见公式
+    </span>
+</a>
+<nav aria-label="4. 基本求导法则与常见公式" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41">
+<span class="md-ellipsis">
+      4.1 线性函数与内积
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42">
+<span class="md-ellipsis">
+      4.2 二次型
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#43">
+<span class="md-ellipsis">
+      4.3 最小二乘目标
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#44">
+<span class="md-ellipsis">
+      4.4 常见标量函数对向量的梯度汇总
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#45-jacobian">
+<span class="md-ellipsis">
+      4.5 向量值函数与 Jacobian 矩阵
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#46">
+<span class="md-ellipsis">
+      4.6 链式法则（向量/矩阵版）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#47-log-sum-exp-softmax">
+<span class="md-ellipsis">
+      4.7 一个实用例子：log-sum-exp 与 softmax
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5">
+<span class="md-ellipsis">
+      5. 标量对矩阵求导与微分法
+    </span>
+</a>
+<nav aria-label="5. 标量对矩阵求导与微分法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 定义与微分法
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52">
+<span class="md-ellipsis">
+      5.2 几个常用矩阵求导公式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-mlp">
+<span class="md-ellipsis">
+      6. 完整例子：从线性回归到两层 MLP 的反向传播
+    </span>
+</a>
+<nav aria-label="6. 完整例子：从线性回归到两层 MLP 的反向传播" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61">
+<span class="md-ellipsis">
+      6.1 线性回归（向量化写法）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-mlp-relu">
+<span class="md-ellipsis">
+      6.2 两层 MLP（全连接 + ReLU + 均方误差）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63">
+<span class="md-ellipsis">
+      6.3 与《动手学深度学习》记号的对照
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-jacobianjvp-vjp">
+<span class="md-ellipsis">
+      7. 自动微分视角：Jacobian、JVP 与 VJP
+    </span>
+</a>
+<nav aria-label="7. 自动微分视角：Jacobian、JVP 与 VJP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71">
+<span class="md-ellipsis">
+      7.1 两种乘积模式
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72">
+<span class="md-ellipsis">
+      7.2 与链式法则的关系
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8">
+<span class="md-ellipsis">
+      8. 常见坑与检查清单
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 小结
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    Python学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_2">
+<span class="md-nav__icon md-icon"></span>
+            Python学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/jichu/">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    数据结构
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_3_2_2">
+<span class="md-nav__icon md-icon"></span>
+            数据结构
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/string/">
+<span class="md-ellipsis">
+    字符串
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/list/">
+<span class="md-ellipsis">
+    列表
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/tuple/">
+<span class="md-ellipsis">
+    元组
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/set/">
+<span class="md-ellipsis">
+    集合
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/dict/">
+<span class="md-ellipsis">
+    字典
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/class/">
+<span class="md-ellipsis">
+    面向对象
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/multiprocess/">
+<span class="md-ellipsis">
+    多进程并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/re/">
+<span class="md-ellipsis">
+    正则表达式
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/">
+<span class="md-ellipsis">
+    从深度学习到大模型
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            从深度学习到大模型
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    PyTorch学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_2">
+<span class="md-nav__icon md-icon"></span>
+            PyTorch学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs1/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    torch.nn
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_4_2_2">
+<span class="md-nav__icon md-icon"></span>
+            torch.nn
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2/">
+<span class="md-ellipsis">
+    概述
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.1/">
+<span class="md-ellipsis">
+    神经网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.2/">
+<span class="md-ellipsis">
+    损失和优化器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs2.3/">
+<span class="md-ellipsis">
+    hook
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/PytorchDocs3/">
+<span class="md-ellipsis">
+    torch.utils
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+<span class="md-ellipsis">
+    LLM学习
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_3">
+<span class="md-nav__icon md-icon"></span>
+            LLM学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Norm/">
+<span class="md-ellipsis">
+    归一化Norm
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/PositionEnc/">
+<span class="md-ellipsis">
+    位置编码RoPE
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/YaRN/">
+<span class="md-ellipsis">
+    YaRN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FeedForward/">
+<span class="md-ellipsis">
+    前馈网络FFN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/Attention/">
+<span class="md-ellipsis">
+    注意力机制
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/FlashAttention/">
+<span class="md-ellipsis">
+    FlashAttention
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/KV-Cache/">
+<span class="md-ellipsis">
+    KV-Cache
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/MiniMind/MoE/">
+<span class="md-ellipsis">
+    混合专家MoE
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Infra Python/C++学习(草稿)
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_4">
+<span class="md-nav__icon md-icon"></span>
+            Infra Python/C++学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/cpp/">
+<span class="md-ellipsis">
+    内存管理与构建
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Basis/python-advanced/">
+<span class="md-ellipsis">
+    工程化与性能
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/">
+<span class="md-ellipsis">
+    Transformers学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_4_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_5">
+<span class="md-nav__icon md-icon"></span>
+            Transformers学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Common/">
+<span class="md-ellipsis">
+    公共接口
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Tokenizer/">
+<span class="md-ellipsis">
+    Tokenizer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Model/">
+<span class="md-ellipsis">
+    Model
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Generation/">
+<span class="md-ellipsis">
+    Generation
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Trainer/">
+<span class="md-ellipsis">
+    Trainer
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/PostTraining/">
+<span class="md-ellipsis">
+    后训练
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../DL2LLM/Transformers/Advanced/">
+<span class="md-ellipsis">
+    进阶与排错
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../Infra/">
+<span class="md-ellipsis">
+    AI Infra(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/01-prerequisites/">
+<span class="md-ellipsis">
+    数学与数值基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/02-hardware/">
+<span class="md-ellipsis">
+    硬件与性能模型
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    编程与算子
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            编程与算子
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/03-cuda/">
+<span class="md-ellipsis">
+    CUDA 编程
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/04-kernels/">
+<span class="md-ellipsis">
+    经典算子优化
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/05-triton-compiler/">
+<span class="md-ellipsis">
+    Triton 与 AI 编译器
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+<span class="md-ellipsis">
+    单机推理
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_4">
+<span class="md-nav__icon md-icon"></span>
+            单机推理
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/06-inference-basics/">
+<span class="md-ellipsis">
+    推理基础
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/07-engine-core/">
+<span class="md-ellipsis">
+    引擎与调度
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/08-quantization/">
+<span class="md-ellipsis">
+    量化
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/09-speculative/">
+<span class="md-ellipsis">
+    投机解码
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+<span class="md-ellipsis">
+    分布式
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_5">
+<span class="md-nav__icon md-icon"></span>
+            分布式
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/10-collectives/">
+<span class="md-ellipsis">
+    集合通信
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/11-training-parallel/">
+<span class="md-ellipsis">
+    训练并行
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/12-inference-parallel/">
+<span class="md-ellipsis">
+    推理并行与集群
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+<span class="md-ellipsis">
+    工程实践
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_6">
+<span class="md-nav__icon md-icon"></span>
+            工程实践
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/13-serving-ops/">
+<span class="md-ellipsis">
+    部署与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/14-engines/">
+<span class="md-ellipsis">
+    推理引擎
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/15-porting/">
+<span class="md-ellipsis">
+    芯模适配
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+<span class="md-ellipsis">
+    架构演进
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_7">
+<span class="md-nav__icon md-icon"></span>
+            架构演进
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../Infra/16-qwen4-hybrid/">
+<span class="md-ellipsis">
+    Qwen4 与混合线性注意力
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../RL/">
+<span class="md-ellipsis">
+    强化学习
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            强化学习
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/basic/">
+<span class="md-ellipsis">
+    基础概念
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dp/">
+<span class="md-ellipsis">
+    基于动态规划的算法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_mc_td/">
+<span class="md-ellipsis">
+    蒙特卡洛和时序差分
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_sarsa_ql/">
+<span class="md-ellipsis">
+    SARSA和Q-learning
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_dqn/">
+<span class="md-ellipsis">
+    深度强化学习DQN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_policy/">
+<span class="md-ellipsis">
+    策略梯度方法
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_trpo_ppo/">
+<span class="md-ellipsis">
+    TRPO和PPO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_PPO_imple/">
+<span class="md-ellipsis">
+    PPO实现
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../RL/rl_rlhf/">
+<span class="md-ellipsis">
+    RLHF
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../CloudComputing/">
+<span class="md-ellipsis">
+    云计算技术及应用(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            云计算技术及应用(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/exam-guide/">
+<span class="md-ellipsis">
+    考点速查
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+<span class="md-ellipsis">
+    第一部分 基础理念
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_3">
+<span class="md-nav__icon md-icon"></span>
+            第一部分 基础理念
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part1-basics/01-cloud-overview/">
+<span class="md-ellipsis">
+    第 1 章 初识云计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part1-basics/02-cloud-services/">
+<span class="md-ellipsis">
+    第 2 章 云计算与服务
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part1-basics/03-service-models/">
+<span class="md-ellipsis">
+    第 3 章 代表性云服务
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+<span class="md-ellipsis">
+    第二部分 虚拟化
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_4">
+<span class="md-nav__icon md-icon"></span>
+            第二部分 虚拟化
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part2-virtualization/04-virtualization/">
+<span class="md-ellipsis">
+    第 4 章 虚拟化技术
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part2-virtualization/05-virtualization-tools/">
+<span class="md-ellipsis">
+    第 5 章 虚拟化资源管理工具
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+<span class="md-ellipsis">
+    第三部分 存储与计算
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_5">
+<span class="md-nav__icon md-icon"></span>
+            第三部分 存储与计算
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/06-cloud-storage/">
+<span class="md-ellipsis">
+    第 6 章 云存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/07-batch-computing/">
+<span class="md-ellipsis">
+    第 7 章 批量计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/08-stream-computing/">
+<span class="md-ellipsis">
+    第 8 章 流式计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/09-graph-computing/">
+<span class="md-ellipsis">
+    第 9 章 图计算
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/10-distributed-frameworks/">
+<span class="md-ellipsis">
+    第 10 章 分布式处理框架
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part3-storage-computing/appendix-computing-practice/">
+<span class="md-ellipsis">
+    附录：计算模型练习
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+<span class="md-ellipsis">
+    第四部分 运行管控策略
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_6">
+<span class="md-nav__icon md-icon"></span>
+            第四部分 运行管控策略
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part4-control/11-control-strategies/">
+<span class="md-ellipsis">
+    第 11 章 控制策略与保障技术
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+<span class="md-ellipsis">
+    第五部分 发展方向
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_7">
+<span class="md-nav__icon md-icon"></span>
+            第五部分 发展方向
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part5-serverless/12-serverless/">
+<span class="md-ellipsis">
+    第 12 章 Serverless
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/part5-serverless/13-advanced-topics/">
+<span class="md-ellipsis">
+    第 13 讲 高级话题
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_8" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../CloudComputing/k8s/">
+<span class="md-ellipsis">
+    Kubernetes 学习(草稿)
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_7_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_8">
+<span class="md-nav__icon md-icon"></span>
+            Kubernetes 学习(草稿)
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_8_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_8_2" id="__nav_7_8_2_label" tabindex="0">
+<span class="md-ellipsis">
+    基础
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_8_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_7_8_2">
+<span class="md-nav__icon md-icon"></span>
+            基础
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/01-architecture/">
+<span class="md-ellipsis">
+    架构与对象模型
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/02-pod/">
+<span class="md-ellipsis">
+    Pod 与容器
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/03-workloads/">
+<span class="md-ellipsis">
+    工作负载
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_8_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_8_3" id="__nav_7_8_3_label" tabindex="0">
+<span class="md-ellipsis">
+    平台机制
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_8_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_7_8_3">
+<span class="md-nav__icon md-icon"></span>
+            平台机制
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/04-network/">
+<span class="md-ellipsis">
+    网络
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/05-config-storage/">
+<span class="md-ellipsis">
+    配置与存储
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/06-scheduling/">
+<span class="md-ellipsis">
+    调度与资源
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/07-extension/">
+<span class="md-ellipsis">
+    扩展机制
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_8_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_8_4" id="__nav_7_8_4_label" tabindex="0">
+<span class="md-ellipsis">
+    AI Infra 与实战
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_8_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_7_8_4">
+<span class="md-nav__icon md-icon"></span>
+            AI Infra 与实战
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/08-gpu-ai-infra/">
+<span class="md-ellipsis">
+    GPU 与 AI 负载
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/09-operations/">
+<span class="md-ellipsis">
+    集群与运维
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../CloudComputing/k8s/10-practice/">
+<span class="md-ellipsis">
+    动手实践
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="目录" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1">
+<span class="md-ellipsis">
+      1. 为什么需要向量/矩阵求导
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-vs">
+<span class="md-ellipsis">
+      2. 关键约定：分子布局 vs 分母布局
+    </span>
+</a>
+<nav aria-label="2. 关键约定：分子布局 vs 分母布局" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21">
+<span class="md-ellipsis">
+      2.1 两种布局的定义
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22">
+<span class="md-ellipsis">
+      2.2 常用情形对照表
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23">
+<span class="md-ellipsis">
+      2.3 转置换算规则
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3">
+<span class="md-ellipsis">
+      3. 标量函数的梯度与方向导数
+    </span>
+</a>
+<nav aria-label="3. 标量函数的梯度与方向导数" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31">
+<span class="md-ellipsis">
+      3.1 梯度的定义
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32">
+<span class="md-ellipsis">
+      3.2 方向导数与最速上升方向
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4">
+<span class="md-ellipsis">
+      4. 基本求导法则与常见公式
+    </span>
+</a>
+<nav aria-label="4. 基本求导法则与常见公式" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41">
+<span class="md-ellipsis">
+      4.1 线性函数与内积
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42">
+<span class="md-ellipsis">
+      4.2 二次型
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#43">
+<span class="md-ellipsis">
+      4.3 最小二乘目标
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#44">
+<span class="md-ellipsis">
+      4.4 常见标量函数对向量的梯度汇总
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#45-jacobian">
+<span class="md-ellipsis">
+      4.5 向量值函数与 Jacobian 矩阵
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#46">
+<span class="md-ellipsis">
+      4.6 链式法则（向量/矩阵版）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#47-log-sum-exp-softmax">
+<span class="md-ellipsis">
+      4.7 一个实用例子：log-sum-exp 与 softmax
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5">
+<span class="md-ellipsis">
+      5. 标量对矩阵求导与微分法
+    </span>
+</a>
+<nav aria-label="5. 标量对矩阵求导与微分法" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51">
+<span class="md-ellipsis">
+      5.1 定义与微分法
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52">
+<span class="md-ellipsis">
+      5.2 几个常用矩阵求导公式
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-mlp">
+<span class="md-ellipsis">
+      6. 完整例子：从线性回归到两层 MLP 的反向传播
+    </span>
+</a>
+<nav aria-label="6. 完整例子：从线性回归到两层 MLP 的反向传播" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61">
+<span class="md-ellipsis">
+      6.1 线性回归（向量化写法）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-mlp-relu">
+<span class="md-ellipsis">
+      6.2 两层 MLP（全连接 + ReLU + 均方误差）
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63">
+<span class="md-ellipsis">
+      6.3 与《动手学深度学习》记号的对照
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-jacobianjvp-vjp">
+<span class="md-ellipsis">
+      7. 自动微分视角：Jacobian、JVP 与 VJP
+    </span>
+</a>
+<nav aria-label="7. 自动微分视角：Jacobian、JVP 与 VJP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71">
+<span class="md-ellipsis">
+      7.1 两种乘积模式
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72">
+<span class="md-ellipsis">
+      7.2 与链式法则的关系
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8">
+<span class="md-ellipsis">
+      8. 常见坑与检查清单
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 小结
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="-">数学原理<span class="heti-skip"><span class="heti-spacing"> </span>-<span class="heti-spacing"> </span></span>向量与矩阵求导<a class="headerlink" href="#-" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h1>
+<div style="margin-top: -30px; font-size: 0.75em; opacity: 0.7;">
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-2a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm6.78 1a.7.7 0 0 0-.48.2l-1.22 1.21 2.5 2.5L20.8 5.7c.26-.26.26-.7 0-.95L19.25 3.2c-.13-.13-.3-.2-.47-.2m-2.41 2.12L9 12.5V15h2.5l7.37-7.38z"></path></svg></span> 约<span class="heti-skip"><span class="heti-spacing"> </span>5940<span class="heti-spacing"> </span></span>个字 <span class="twemoji"><svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6m64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l73.3-73.4c12.5-12.5 12.5-32.8 0-45.3z"></path></svg></span> <span>28<span class="heti-spacing"> </span></span>行代码 <span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8m0-18c5.5 0 10 4.5 10 10s-4.5 10-10 10C6.47 22 2 17.5 2 12S6.5 2 12 2m.5 11H11V7h1.5v4.26l3.7-2.13.75 1.3z"></path></svg></span> 预计阅读时间<span class="heti-skip"><span class="heti-spacing"> </span>20<span class="heti-spacing"> </span></span>分钟</p>
+</div>
+<blockquote>
+<p>基础补充系列<span class="heti-skip"><span class="heti-spacing"> </span>·<span class="heti-spacing"> </span></span>数学原理第<span class="heti-skip"><span class="heti-spacing"> </span>2<span class="heti-spacing"> </span></span>篇：向量与矩阵求导（Vector/Matrix Calculus）</p>
+<p>深度学习里参数是向量或矩阵，损失是标量，反向传播做的就是「标量对参数求导<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>。所以真正要掌握的不是死记一堆公式，而是三件事：</p>
+<ol>
+<li><strong>布局约定</strong>：同样是「向量对向量求导<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>，行和列谁在前<heti-adjacent class="heti-adjacent-half">？</heti-adjacent>（搞错就会处处差一个转置）</li>
+<li><strong>形状思维</strong>：每一步求导结果的<span class="heti-skip"><span class="heti-spacing"> </span>shape<span class="heti-spacing"> </span></span>是什么？链式法则乘起来形状能不能对上？</li>
+<li><strong>常见结构</strong>：线性、二次型、逐元素函数、softmax、矩阵乘法、广播求和，这几类几乎覆盖了<span class="heti-skip"><span class="heti-spacing"> </span>99%<span class="heti-spacing"> </span></span>的场景。</li>
+</ol>
+<p>本篇采用与<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>一致的<strong>分母布局</strong>（梯度与变量同形<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，并在需要时对照《动手学深度学习<span><span class="heti-spacing"> </span>v2</span>》使用的分子布局（互为转置<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">Abstract</p>
+<p>资料来源：</p>
+<ul>
+<li>《动手学深度学习<span><span class="heti-spacing"> </span>v2</span>》<span>--<span class="heti-spacing"> </span></span>附录：数学基础<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>向量求导（<a href="https://zh.d2l.ai/">在线版</a><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，以及 <a href="../../DL2LLM/%E5%8A%A8%E6%89%8B%E5%AD%A6PyTorch/">动手学<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span></a>中关于向量求导与自动微分的整理</li>
+<li>The Matrix Cookbook（矩阵微分公式速查）</li>
+<li>常见深度学习课程关于<span class="heti-skip"><span class="heti-spacing"> </span>backpropagation<span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>的推导</li>
+</ul>
+<p>前置知识：偏导数、多元函数链式法则、矩阵乘法、线性代数基础（转置、内积、二次型、特征值<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+</div>
+<h2 id="1"><span>1.<span class="heti-spacing"> </span></span>为什么需要向量<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>矩阵求导<a class="headerlink" href="#1" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>在机器学习中，模型参数通常写成一个向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(\theta\in\mathbb{R}^n\)</span></span>（或者多个矩阵参数<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，目标函数是标量损失<span><span class="heti-spacing"> </span><span class="arithmatex">\(L(\theta)\)</span></span>。梯度下降更新为</p>
+<div class="arithmatex">\[
+\theta\leftarrow \theta-\eta\nabla_\theta L(\theta)
+\]</div>
+<p>要做到：</p>
+<ul>
+<li>看得懂论文<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>教材里的<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_\theta J(\theta)\)</span></span>、<span class="arithmatex">\(\frac{\partial L}{\partial W}\)</span>；</li>
+<li>自己能推两层、多层网络的梯度；</li>
+<li>写代码时和<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>的 <code>grad</code> 形状、转置、广播对得上，不靠试错蒙；</li>
+</ul>
+<p>就必须明确向量<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>矩阵求导的规则与约定。尤其在强化学习中，<span>TRPO<span class="heti-spacing"> </span></span>的自然梯度<span><span class="heti-spacing"> </span><span class="arithmatex">\(F^{-1}g\)</span></span>、<span>Fisher<span class="heti-spacing"> </span></span>矩阵、共轭梯度中的<span><span class="heti-spacing"> </span>Hessian-vector product</span>，都会直接用到这里的矩阵微分记号。</p>
+<h2 id="2-vs"><span>2.<span class="heti-spacing"> </span></span>关键约定：分子布局<span class="heti-skip"><span class="heti-spacing"> </span>vs<span class="heti-spacing"> </span></span>分母布局<a class="headerlink" href="#2-vs" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>「向量对向量求导」的结果是一个矩阵，但不同教材对矩阵的行列安排有两种约定。这是初学者最容易混乱的点，<strong>不是数学错误，只是排版约定不同</strong>。</p>
+<h3 id="21"><span>2.1<span class="heti-spacing"> </span></span>两种布局的定义<a class="headerlink" href="#21" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(s\in\mathbb{R}\)</span><span class="heti-spacing"> </span></span>是标量，<span><span class="arithmatex">\(x\in\mathbb{R}^n\)</span><span class="heti-spacing"> </span></span>是列向量，<span><span class="arithmatex">\(y\in\mathbb{R}^m\)</span><span class="heti-spacing"> </span></span>是列向量。</p>
+<p><strong>分子布局（numerator layout / Jacobian layout）</strong>：把「分子」<span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>的维度放在前面（行<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，分母<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>的维度放在后面（列<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<div class="arithmatex">\[
+J_{y,x}^{\text{num}}=\frac{\partial y}{\partial x}\in\mathbb{R}^{m\times n},\qquad
+\left(\frac{\partial y}{\partial x}\right)_{ij}=\frac{\partial y_i}{\partial x_j}.
+\]</div>
+<p><strong>分母布局（denominator layout / gradient layout）</strong>：把「分母」<span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>的维度放在前面（行<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，分子<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>放在后面（列<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；或者理解为把分子布局的矩阵转置：</p>
+<div class="arithmatex">\[
+J_{y,x}^{\text{den}}=\left(J_{y,x}^{\text{num}}\right)^\top\in\mathbb{R}^{n\times m}.
+\]</div>
+<p>对于标量函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(s=f(x)\)</span></span>（<span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>是标量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，分母布局给出列向量梯度</p>
+<div class="arithmatex">\[
+\nabla_x f(x)=\frac{\partial f}{\partial x}\in\mathbb{R}^{n\times 1},\qquad
+\left(\nabla_x f\right)_i=\frac{\partial f}{\partial x_i}.
+\]</div>
+<h3 id="22"><span>2.2<span class="heti-spacing"> </span></span>常用情形对照表<a class="headerlink" href="#22" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>求导形式</th>
+<th>分子布局（<span>Jacobian<span class="heti-spacing"> </span></span>风格）</th>
+<th>分母布局（梯度风格）</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span><span class="heti-spacing"> </span></span>对列向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\in\mathbb{R}^n\)</span></span></td>
+<td>行向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(1\times n\)</span></span></td>
+<td>列向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(n\times 1\)</span></span></td>
+<td><span>D2L<span class="heti-spacing"> </span></span>用分子布局，所以写「标量对列向量的导数是行向量<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>；<span>PyTorch<span class="heti-spacing"> </span></span>梯度是列向量（与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>同形）</td>
+</tr>
+<tr>
+<td>列向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\in\mathbb{R}^m\)</span><span class="heti-spacing"> </span></span>对标量<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span></span></td>
+<td>列向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(m\times 1\)</span></span></td>
+<td>列向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(m\times 1\)</span></span></td>
+<td>两种布局一致</td>
+</tr>
+<tr>
+<td>列向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\in\mathbb{R}^m\)</span><span class="heti-spacing"> </span></span>对列向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\in\mathbb{R}^n\)</span></span></td>
+<td><span><span class="arithmatex">\(m\times n\)</span><span class="heti-spacing"> </span></span>矩阵，行对应<span><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span></span>，列对应<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span></span></td>
+<td><span><span class="arithmatex">\(n\times m\)</span><span class="heti-spacing"> </span></span>矩阵（分子布局的转置）</td>
+<td>分子布局：<span class="arithmatex">\(J_{ij}=\partial y_i/\partial x_j\)</span></td>
+</tr>
+<tr>
+<td>标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(s\)</span><span class="heti-spacing"> </span></span>对矩阵<span><span class="heti-spacing"> </span><span class="arithmatex">\(X\in\mathbb{R}^{p\times q}\)</span></span></td>
+<td>形状与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X^\top\)</span><span class="heti-spacing"> </span></span>相同（<span class="arithmatex">\(q\times p\)</span>）</td>
+<td>形状与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>相同（<span class="arithmatex">\(p\times q\)</span>）</td>
+<td>分母布局梯度逐元素：<span class="arithmatex">\(G_{ij}=\partial s/\partial X_{ij}\)</span></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>本文约定：</strong> 对一个标量损失<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(L\)</span><span class="heti-spacing"> </span></span>求梯度时，一律采用<strong>分母布局</strong>：</p>
+<ul>
+<li><span><span class="arithmatex">\(\nabla_x L\)</span><span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>同形（列向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li><span><span class="arithmatex">\(\nabla_X L\)</span><span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>同形；</li>
+<li><span>PyTorch<span class="heti-spacing"> </span></span>中 <code>loss.backward()</code> 后 <code>x.grad.shape == x.shape</code>，正是这个约定。</li>
+</ul>
+<p>而《动手学深度学习<span><span class="heti-spacing"> </span>v2</span>》附录中「标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>对列向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>的导数是行向量<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>，是<strong>分子布局</strong>的写法；把那个行向量转置一下，就是本文<span class="heti-skip"><span class="heti-spacing"> </span>/PyTorch<span class="heti-spacing"> </span></span>的梯度列向量。两者只差转置，不要误以为谁算错了。</p>
+</blockquote>
+<h3 id="23"><span>2.3<span class="heti-spacing"> </span></span>转置换算规则<a class="headerlink" href="#23" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li>标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(L\)</span><span class="heti-spacing"> </span></span>对向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span></span>：分子布局结果<span><span class="heti-spacing"> </span><span class="arithmatex">\(=(\nabla_x L)^\top\)</span></span>（行向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，分母布局结果<span><span class="heti-spacing"> </span><span class="arithmatex">\(=\nabla_x L\)</span></span>（列向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</li>
+<li>向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>对向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span></span>：<span class="arithmatex">\(J_{y,x}^{\text{den}}=(J_{y,x}^{\text{num}})^\top\)</span>。</li>
+<li>标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(L\)</span><span class="heti-spacing"> </span></span>对矩阵<span><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span></span>：分子布局结果<span><span class="heti-spacing"> </span><span class="arithmatex">\(=(\nabla_X L)^\top\)</span></span>（形状<span><span class="heti-spacing"> </span><span class="arithmatex">\(q\times p\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，分母布局结果<span><span class="heti-spacing"> </span><span class="arithmatex">\(=\nabla_X L\)</span></span>（形状<span><span class="heti-spacing"> </span><span class="arithmatex">\(p\times q\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</li>
+</ul>
+<p>后面所有公式都默认<strong>分母布局</strong>，并在涉及<span class="heti-skip"><span class="heti-spacing"> </span>D2L<span class="heti-spacing"> </span></span>记号时特别说明。</p>
+<h2 id="3"><span>3.<span class="heti-spacing"> </span></span>标量函数的梯度与方向导数<a class="headerlink" href="#3" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="31"><span>3.1<span class="heti-spacing"> </span></span>梯度的定义<a class="headerlink" href="#31" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>对<span><span class="heti-spacing"> </span><span class="arithmatex">\(f:\mathbb{R}^n\to\mathbb{R}\)</span></span>，在点<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>处可微，定义梯度为列向量</p>
+<div class="arithmatex">\[
+\nabla_x f(x)=\begin{bmatrix}
+\dfrac{\partial f}{\partial x_1}\\[4pt]
+\vdots\\[4pt]
+\dfrac{\partial f}{\partial x_n}
+\end{bmatrix}\in\mathbb{R}^n.
+\]</div>
+<p>一阶泰勒展开：</p>
+<div class="arithmatex">\[
+f(x+\Delta x)=f(x)+\nabla_x f(x)^\top \Delta x+o(\|\Delta x\|).
+\]</div>
+<p>这说明：当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\Delta x\)</span><span class="heti-spacing"> </span></span>很小时，<span><span class="arithmatex">\(f\)</span><span class="heti-spacing"> </span></span>的变化量等于梯度与位移的内积加上高阶小量。</p>
+<h3 id="32"><span>3.2<span class="heti-spacing"> </span></span>方向导数与最速上升方向<a class="headerlink" href="#32" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(u\in\mathbb{R}^n\)</span><span class="heti-spacing"> </span></span>是单位向量（<span class="arithmatex">\(\|u\|=1\)</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，沿方向<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(u\)</span><span class="heti-spacing"> </span></span>的方向导数为</p>
+<div class="arithmatex">\[
+D_u f(x)=\lim_{t\to 0}\frac{f(x+tu)-f(x)}{t}=\nabla_x f(x)^\top u
+=\|\nabla f(x)\|\,\|u\|\cos\theta
+=\|\nabla_x f(x)\|\cos\theta,
+\]</div>
+<p>其中<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\theta\)</span><span class="heti-spacing"> </span></span>是<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla f(x)\)</span><span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(u\)</span><span class="heti-spacing"> </span></span>的夹角。</p>
+<ul>
+<li>当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(u\)</span><span class="heti-spacing"> </span></span>与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla f(x)\)</span><span class="heti-spacing"> </span></span>同向（<span class="arithmatex">\(\theta=0\)</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，方向导数最大，为<span><span class="heti-spacing"> </span><span class="arithmatex">\(\|\nabla f(x)\|\)</span></span>：<strong>梯度方向是函数值增长最快的方向（最速上升方向）</strong>；</li>
+<li>当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(u\)</span><span class="heti-spacing"> </span></span>与梯度反向，方向导数最小（最速下降方向<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li>当<span><span class="heti-spacing"> </span><span class="arithmatex">\(u\perp \nabla f(x)\)</span></span>，方向导数为<span><span class="heti-spacing"> </span>0</span>：<strong>梯度与等高线（等值面<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(f(x)=c\)</span><span class="heti-spacing"> </span></span>的切平面）正交</strong>。</li>
+</ul>
+<p>这就是《动手学深度学习》里「梯度与等高线正交，梯度指向值变化最大的方向」的数学解释。梯度下降正是沿着负梯度方向走一小步：</p>
+<div class="arithmatex">\[
+x_{\text{new}}=x-\eta\nabla_x f(x)
+\quad\Longrightarrow\quad
+f(x_{\text{new}})\approx f(x)-\eta\|\nabla_x f(x)\|^2&lt;f(x)
+\]</div>
+<p>（<span><span class="arithmatex">\(\eta&gt;0\)</span><span class="heti-spacing"> </span></span>足够小时成立<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<h2 id="4"><span>4.<span class="heti-spacing"> </span></span>基本求导法则与常见公式<a class="headerlink" href="#4" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="41"><span>4.1<span class="heti-spacing"> </span></span>线性函数与内积<a class="headerlink" href="#41" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span><span class="heti-spacing"> </span><span class="arithmatex">\(a,b\in\mathbb{R}^n\)</span></span>，<span class="arithmatex">\(x\in\mathbb{R}^n\)</span>。</p>
+<p><strong>（1）线性函数</strong></p>
+<div class="arithmatex">\[
+f(x)=a^\top x=\sum_{i=1}^n a_i x_i
+\quad\Longrightarrow\quad
+\nabla_x f=a.
+\]</div>
+<p>逐分量看：<span class="arithmatex">\(\partial f/\partial x_i=a_i\)</span>，所以梯度列向量就是<span><span class="heti-spacing"> </span><span class="arithmatex">\(a\)</span></span>。</p>
+<p><strong>（2）仿射函数</strong></p>
+<div class="arithmatex">\[
+f(x)=a^\top x+b
+\quad\Longrightarrow\quad
+\nabla_x f=a.
+\]</div>
+<p><strong>（3）内积形式</strong></p>
+<p>若<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(f(x)=a^\top x\)</span><span class="heti-spacing"> </span></span>或者<span><span class="heti-spacing"> </span><span class="arithmatex">\(f(x)=x^\top a\)</span></span>（两者相等<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，结果都是<span><span class="heti-spacing"> </span><span class="arithmatex">\(a\)</span></span>；注意不要把转置搞丢。</p>
+<h3 id="42"><span>4.2<span class="heti-spacing"> </span></span>二次型<a class="headerlink" href="#42" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span><span class="heti-spacing"> </span><span class="arithmatex">\(A\in\mathbb{R}^{n\times n}\)</span></span>，<span class="arithmatex">\(f(x)=x^\top A x=\sum_{i,j}x_i A_{ij} x_j\)</span>。逐分量求导：</p>
+<div class="arithmatex">\[
+\frac{\partial f}{\partial x_k}
+=\sum_j A_{kj}x_j+\sum_i x_i A_{ik}
+=(Ax)_k+(A^\top x)_k
+\]</div>
+<p>因此</p>
+<div class="arithmatex">\[
+\boxed{\nabla_x (x^\top A x)=(A+A^\top)x}
+\]</div>
+<p>若<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span><span class="heti-spacing"> </span></span>对称（<span class="arithmatex">\(A=A^\top\)</span>，二次型常见情形<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，则</p>
+<div class="arithmatex">\[
+\nabla_x (x^\top A x)=2Ax.
+\]</div>
+<blockquote>
+<p>常见错误：<span><span class="arithmatex">\(A\)</span><span class="heti-spacing"> </span></span>不是对称矩阵时直接写成<span><span class="heti-spacing"> </span><span class="arithmatex">\(2Ax\)</span></span>。一定要先检查对称性；如果不是对称矩阵，必须保留<span><span class="heti-spacing"> </span><span class="arithmatex">\((A+A^\top)\)</span></span>。</p>
+</blockquote>
+<p>特例：<span class="arithmatex">\(f(x)=\|x\|_2^2=x^\top x\)</span>，此时<span><span class="heti-spacing"> </span><span class="arithmatex">\(A=I\)</span></span>，<span class="arithmatex">\(\nabla_x f=2x\)</span>。</p>
+<h3 id="43"><span>4.3<span class="heti-spacing"> </span></span>最小二乘目标<a class="headerlink" href="#43" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span><span class="heti-spacing"> </span><span class="arithmatex">\(A\in\mathbb{R}^{m\times n}\)</span></span>，<span class="arithmatex">\(x\in\mathbb{R}^n\)</span>，<span class="arithmatex">\(b\in\mathbb{R}^m\)</span>，</p>
+<div class="arithmatex">\[
+f(x)=\|Ax-b\|_2^2=(Ax-b)^\top(Ax-b).
+\]</div>
+<p>展开或用链式法则：令<span><span class="heti-spacing"> </span><span class="arithmatex">\(r=Ax-b\in\mathbb{R}^m\)</span></span>，则<span><span class="heti-spacing"> </span><span class="arithmatex">\(f=r^\top r\)</span></span>，<span class="arithmatex">\(\nabla_r f=2r\)</span>；又<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(r=Ax-b\)</span><span class="heti-spacing"> </span></span>对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>为<span><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span></span>，所以</p>
+<div class="arithmatex">\[
+\boxed{\nabla_x\|Ax-b\|_2^2=2A^\top(Ax-b)}
+\]</div>
+<p>这也是最小二乘法的正规方程<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A^\top Ax=A^\top b\)</span><span class="heti-spacing"> </span></span>的来源（令梯度为<span><span class="heti-spacing"> </span>0</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<h3 id="44"><span>4.4<span class="heti-spacing"> </span></span>常见标量函数对向量的梯度汇总<a class="headerlink" href="#44" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(f(x)\)</span></th>
+<th><span class="arithmatex">\(\nabla_x f(x)\)</span>（分母布局，列向量）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a^\top x\)</span></td>
+<td><span class="arithmatex">\(a\)</span></td>
+<td>线性</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x^\top A x\)</span></td>
+<td><span class="arithmatex">\((A+A^\top)x\)</span></td>
+<td>非对称<span><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span></span>；对称时<span><span class="heti-spacing"> </span><span class="arithmatex">\(2Ax\)</span></span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lVert x\rVert_2^2=x^\top x\)</span></td>
+<td><span class="arithmatex">\(2x\)</span></td>
+<td>二次型特例</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lVert x\rVert_2=\sqrt{x^\top x}\)</span></td>
+<td><span class="arithmatex">\(\dfrac{x}{\lVert x\rVert_2}\)</span>（<span class="arithmatex">\(x\neq 0\)</span>）</td>
+<td>范数</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lVert Ax-b\rVert_2^2\)</span></td>
+<td><span class="arithmatex">\(2A^\top(Ax-b)\)</span></td>
+<td>最小二乘</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log\sum_i e^{x_i}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{softmax}(x)\)</span></td>
+<td>log-sum-exp，见<span><span class="heti-spacing"> </span>4.7</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sum_i f_i(x_i)\)</span></td>
+<td><span class="arithmatex">\((f_1'(x_1),\dots,f_n'(x_n))^\top\)</span></td>
+<td>逐元素函数之和</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a^\top \sigma(x)\)</span>（<span><span class="arithmatex">\(\sigma\)</span><span class="heti-spacing"> </span></span>逐元素）</td>
+<td><span class="arithmatex">\(a\odot\sigma'(x)\)</span></td>
+<td>逐元素链式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-jacobian"><span>4.5<span class="heti-spacing"> </span></span>向量值函数与<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>矩阵<a class="headerlink" href="#45-jacobian" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span><span class="heti-spacing"> </span><span class="arithmatex">\(y=f(x)\in\mathbb{R}^m\)</span></span>，其中<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\in\mathbb{R}^n\)</span></span>。<strong>分子布局的<span><span class="heti-spacing"> </span>Jacobian</span></strong> 定义为</p>
+<div class="arithmatex">\[
+J_f(x)=\frac{\partial y}{\partial x}\in\mathbb{R}^{m\times n},\qquad
+(J_f)_{ij}=\frac{\partial y_i}{\partial x_j}.
+\]</div>
+<p>即第<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(i\)</span><span class="heti-spacing"> </span></span>行是标量函数<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y_i\)</span><span class="heti-spacing"> </span></span>的梯度（分子布局下的行向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<p>几个重要例子：</p>
+<p><strong>（1）线性映射</strong> <span class="arithmatex">\(y=Ax\)</span>，<span class="arithmatex">\(A\in\mathbb{R}^{m\times n}\)</span>：</p>
+<div class="arithmatex">\[
+y_i=\sum_{j=1}^n A_{ij}x_j
+\quad\Longrightarrow\quad
+(J_f)_{ij}=A_{ij}
+\quad\Longrightarrow\quad
+J_f=A.
+\]</div>
+<p><strong>（2）逐元素函数</strong> <span class="arithmatex">\(y_i=\sigma(x_i)\)</span>：</p>
+<div class="arithmatex">\[
+(J_f)_{ij}=\frac{\partial \sigma(x_i)}{\partial x_j}
+=\delta_{ij}\sigma'(x_i)
+\quad\Longrightarrow\quad
+J_f=\operatorname{diag}(\sigma'(x_1),\dots,\sigma'(x_n)).
+\]</div>
+<p>例如<span class="heti-skip"><span class="heti-spacing"> </span>ReLU<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>是对角阵，对角线上是<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(0/1\)</span><span class="heti-spacing"> </span></span>掩码；这就是反向传播时 <code>dZ * (Z &gt; 0)</code> 的来源。</p>
+<p><strong>（3）Softmax</strong>：<span class="arithmatex">\(p=\operatorname{softmax}(z)\)</span>，<span class="arithmatex">\(p_i=\dfrac{e^{z_i}}{\sum_k e^{z_k}}\)</span>。对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(z_j\)</span><span class="heti-spacing"> </span></span>求导：</p>
+<div class="arithmatex">\[
+\frac{\partial p_i}{\partial z_j}
+=p_i(\delta_{ij}-p_j)
+\quad\Longrightarrow\quad
+J_p(z)=\operatorname{diag}(p)-p p^\top.
+\]</div>
+<p>推导：<span><span class="arithmatex">\(i=j\)</span><span class="heti-spacing"> </span></span>时<span><span class="heti-spacing"> </span><span class="arithmatex">\(\partial p_i/\partial z_i=p_i(1-p_i)\)</span></span>；<span><span class="arithmatex">\(i\neq j\)</span><span class="heti-spacing"> </span></span>时<span><span class="heti-spacing"> </span><span class="arithmatex">\(\partial p_i/\partial z_j=-p_i p_j\)</span></span>。写成矩阵就是<span><span class="heti-spacing"> </span><span class="arithmatex">\(\operatorname{diag}(p)-pp^\top\)</span></span>（注意不是对角阵，而是满矩阵；转置对称所以两种布局巧合地一样<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<p><strong>（4）交叉熵对<span class="heti-skip"><span class="heti-spacing"> </span>logits<span class="heti-spacing"> </span></span>的梯度</strong>：设<span><span class="heti-spacing"> </span><span class="arithmatex">\(p=\operatorname{softmax}(z)\)</span></span>，真实类别为<span><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span></span>，损失</p>
+<div class="arithmatex">\[
+L(z)=-\log p_y.
+\]</div>
+<p>则</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial z_j}
+=-\frac{1}{p_y}\frac{\partial p_y}{\partial z_j}
+=-\frac{1}{p_y}\,p_y(\delta_{yj}-p_j)
+=p_j-\delta_{yj}.
+\]</div>
+<p>所以</p>
+<div class="arithmatex">\[
+\boxed{\nabla_z L=p-e_y}
+\]</div>
+<p>其中<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(e_y\)</span><span class="heti-spacing"> </span></span>是第<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>个位置为<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>one-hot<span class="heti-spacing"> </span></span>向量。这个漂亮的结果是「<span>softmax +<span class="heti-spacing"> </span></span>交叉熵」成为分类标准组合的原因之一。</p>
+<h3 id="46"><span>4.6<span class="heti-spacing"> </span></span>链式法则（向量<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>矩阵版）<a class="headerlink" href="#46" title="Permanent link">¶</a></h3>
+<p>设<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(L(y)\)</span><span class="heti-spacing"> </span></span>是标量，<span class="arithmatex">\(y=f(x)\in\mathbb{R}^m\)</span>，<span class="arithmatex">\(x\in\mathbb{R}^n\)</span>。由一阶展开：</p>
+<div class="arithmatex">\[
+\Delta L=\left(\nabla_y L\right)^\top \Delta y+o(\|\Delta y\|)
+=\left(\nabla_y L\right)^\top J_f(x)\Delta x+o(\|\Delta x\|),
+\]</div>
+<p>所以</p>
+<div class="arithmatex">\[
+\boxed{\nabla_x L=J_f(x)^\top \nabla_y L}
+\]</div>
+<p>其中<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(J_f(x)\in\mathbb{R}^{m\times n}\)</span><span class="heti-spacing"> </span></span>是分子布局<span><span class="heti-spacing"> </span>Jacobian</span>。检查形状：</p>
+<div class="arithmatex">\[
+\underbrace{J_f(x)^\top}_{n\times m}\underbrace{\nabla_y L}_{m\times 1}=\underbrace{\nabla_x L}_{n\times 1}.
+\]</div>
+<p>如果用分母布局定义<span><span class="heti-spacing"> </span><span class="arithmatex">\(\left(\frac{\partial y}{\partial x}\right)_{\text{den}}=J_f^\top\in\mathbb{R}^{n\times m}\)</span></span>，则链式法则写成</p>
+<div class="arithmatex">\[
+\nabla_x L=\left(\frac{\partial y}{\partial x}\right)_{\text{den}}\nabla_y L.
+\]</div>
+<p><strong>记忆方法：</strong> 反向传播时，上游梯度<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_y L\)</span><span class="heti-spacing"> </span></span>是一个列向量；每经过一层<span><span class="heti-spacing"> </span><span class="arithmatex">\(y=f(x)\)</span></span>，左乘该层分母布局导数（等价于左乘<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>的转置<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，得到<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_x L\)</span></span>。矩阵乘法顺序固定是「输出维度在右，输入维度在左<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>。</p>
+<p>多元链式法则（多个中间变量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：若<span><span class="heti-spacing"> </span><span class="arithmatex">\(L=L(y,z)\)</span></span>，<span class="arithmatex">\(y=f(x),z=g(x)\)</span>，则</p>
+<div class="arithmatex">\[
+\nabla_x L=J_f(x)^\top \nabla_y L+J_g(x)^\top \nabla_z L.
+\]</div>
+<h3 id="47-log-sum-exp-softmax"><span>4.7<span class="heti-spacing"> </span></span>一个实用例子：<span>log-sum-exp<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>softmax</span><a class="headerlink" href="#47-log-sum-exp-softmax" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<div class="arithmatex">\[
+L(z)=\log\sum_{i=1}^n e^{z_i}.
+\]</div>
+<p>逐分量：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial z_j}
+=\frac{e^{z_j}}{\sum_i e^{z_i}}
+=\operatorname{softmax}(z)_j.
+\]</div>
+<p>所以<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_z \log\sum_i e^{z_i}=\operatorname{softmax}(z)\)</span></span>。这可以看作<span class="heti-skip"><span class="heti-spacing"> </span>4.5(4)<span class="heti-spacing"> </span></span>的另一种理解方式：交叉熵<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(-\log p_y\)</span><span class="heti-spacing"> </span></span>中<span><span class="heti-spacing"> </span><span class="arithmatex">\(\log p_y=z_y-\log\sum_i e^{z_i}\)</span></span>，对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(z\)</span><span class="heti-spacing"> </span></span>求导得到<span><span class="heti-spacing"> </span><span class="arithmatex">\(e_y-\operatorname{softmax}(z)\)</span></span>（再取负号即<span><span class="heti-spacing"> </span><span class="arithmatex">\(p-e_y\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<h2 id="5"><span>5.<span class="heti-spacing"> </span></span>标量对矩阵求导与微分法<a class="headerlink" href="#5" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<h3 id="51"><span>5.1<span class="heti-spacing"> </span></span>定义与微分法<a class="headerlink" href="#51" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>设<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(f:\mathbb{R}^{p\times q}\to\mathbb{R}\)</span><span class="heti-spacing"> </span></span>是标量函数，<span class="arithmatex">\(X\in\mathbb{R}^{p\times q}\)</span>。按分母布局，梯度<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_X f\)</span><span class="heti-spacing"> </span></span>是与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>同形的矩阵：</p>
+<div class="arithmatex">\[
+(\nabla_X f)_{ij}=\frac{\partial f}{\partial X_{ij}}.
+\]</div>
+<p>标量函数的微分可以写成<span class="heti-skip"><span class="heti-spacing"> </span>Frobenius<span class="heti-spacing"> </span></span>内积（迹形式<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</p>
+<div class="arithmatex">\[
+df=\sum_{i,j}\frac{\partial f}{\partial X_{ij}}\,dX_{ij}
+=\operatorname{tr}\!\left((\nabla_X f)^\top dX\right).
+\]</div>
+<p><strong>微分法步骤：</strong></p>
+<ol>
+<li>对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(f\)</span><span class="heti-spacing"> </span></span>求微分<span><span class="heti-spacing"> </span><span class="arithmatex">\(df\)</span></span>（利用<span><span class="heti-spacing"> </span><span class="arithmatex">\(d(XY)=dX\cdot Y+X\cdot dY\)</span></span>、<span class="arithmatex">\(d\operatorname{tr}(A)=\operatorname{tr}(dA)\)</span>、<span class="arithmatex">\(d(X^{-1})=-X^{-1}dX X^{-1}\)</span>、<span><span class="arithmatex">\(d\log\det X=\operatorname{tr}(X^{-1}dX)\)</span><span class="heti-spacing"> </span></span>等<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li>把<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(df\)</span><span class="heti-spacing"> </span></span>整理成<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}(C\,dX)\)</span><span class="heti-spacing"> </span></span>的形式；</li>
+<li>对照<span><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}((\nabla_X f)^\top dX)\)</span></span>，得<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_X f=C^\top\)</span></span>。</li>
+</ol>
+<blockquote>
+<p>小心转置：<strong>如果写成<span><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}(C\,dX)\)</span></span>，分母布局梯度是<span><span class="heti-spacing"> </span><span class="arithmatex">\(C^\top\)</span></span>，不是<span><span class="heti-spacing"> </span><span class="arithmatex">\(C\)</span></span>。</strong> 只有当<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(C\)</span><span class="heti-spacing"> </span></span>对称时才直接等于<span><span class="heti-spacing"> </span><span class="arithmatex">\(C\)</span></span>。</p>
+</blockquote>
+<h3 id="52"><span>5.2<span class="heti-spacing"> </span></span>几个常用矩阵求导公式<a class="headerlink" href="#52" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>以下均为<strong>分母布局</strong>（梯度与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>同形<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，<span><span class="arithmatex">\(A,B,X\)</span><span class="heti-spacing"> </span></span>为形状相容的矩阵，<span><span class="arithmatex">\(a,b\)</span><span class="heti-spacing"> </span></span>为列向量。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(f(X)\)</span></th>
+<th><span class="arithmatex">\(\nabla_X f(X)\)</span></th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\operatorname{tr}(A^\top X)\)</span></td>
+<td><span class="arithmatex">\(A\)</span></td>
+<td><span class="arithmatex">\(\operatorname{tr}(A^\top X)=\sum_{ij}A_{ij}X_{ij}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\operatorname{tr}(AX)\)</span></td>
+<td><span class="arithmatex">\(A^\top\)</span></td>
+<td><span class="arithmatex">\(\operatorname{tr}(AX)=\sum_{ij}A_{ij}X_{ji}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a^\top X b\)</span></td>
+<td><span class="arithmatex">\(a b^\top\)</span></td>
+<td><span class="arithmatex">\(\partial f/\partial X_{ij}=a_i b_j\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\log\det X\)</span>（<span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>为可逆方阵）</td>
+<td><span class="arithmatex">\(X^{-\top}\)</span></td>
+<td>对称时<span><span class="heti-spacing"> </span><span class="arithmatex">\(X^{-\top}=X^{-1}\)</span></span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\operatorname{tr}(X^\top A X)\)</span></td>
+<td><span class="arithmatex">\((A+A^\top)X\)</span></td>
+<td>二次型矩阵版</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lVert X\rVert_F^2=\operatorname{tr}(X^\top X)\)</span></td>
+<td><span class="arithmatex">\(2X\)</span></td>
+<td><span>Frobenius<span class="heti-spacing"> </span></span>范数平方</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lVert AX-B\rVert_F^2\)</span></td>
+<td><span class="arithmatex">\(2A^\top(AX-B)\)</span></td>
+<td>最小二乘矩阵版</td>
+</tr>
+</tbody>
+</table>
+<p>下面推导几个容易错的。</p>
+<p><strong>（1）<span class="arithmatex">\(f(X)=\operatorname{tr}(A^\top X)\)</span></strong></p>
+<div class="arithmatex">\[
+f=\sum_{i,j}A_{ij}X_{ij}
+\quad\Longrightarrow\quad
+\frac{\partial f}{\partial X_{ij}}=A_{ij}
+\quad\Longrightarrow\quad
+\nabla_X f=A.
+\]</div>
+<p><strong>（2）<span class="arithmatex">\(f(X)=a^\top X b\)</span></strong></p>
+<div class="arithmatex">\[
+f=\sum_{i,j}a_i X_{ij}b_j
+\quad\Longrightarrow\quad
+\frac{\partial f}{\partial X_{ij}}=a_i b_j
+\quad\Longrightarrow\quad
+\nabla_X f=ab^\top.
+\]</div>
+<p><strong>（3）<span class="arithmatex">\(f(X)=\log\det X\)</span></strong></p>
+<p>由<span class="heti-skip"><span class="heti-spacing"> </span>Jacobi<span class="heti-spacing"> </span></span>公式<span><span class="heti-spacing"> </span><span class="arithmatex">\(d\log\det X=\operatorname{tr}(X^{-1}dX)\)</span></span>。对照<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}(C\,dX)\)</span><span class="heti-spacing"> </span></span>得<span><span class="heti-spacing"> </span><span class="arithmatex">\(C=X^{-1}\)</span></span>，因此分母布局梯度</p>
+<div class="arithmatex">\[
+\nabla_X\log\det X=(X^{-1})^\top=X^{-\top}.
+\]</div>
+<p>如果<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>是对称矩阵（很多场景如协方差矩阵、精度矩阵<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，则<span><span class="heti-spacing"> </span><span class="arithmatex">\(X^{-\top}=X^{-1}\)</span></span>，此时可以写<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_X\log\det X=X^{-1}\)</span></span>。这就是为什么不同资料里看到的结果有的带转置、有的不带——先看<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>是否对称以及布局约定。</p>
+<p><strong>（4）<span class="arithmatex">\(f(X)=\operatorname{tr}(X^\top A X)\)</span></strong></p>
+<p>微分：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+df
+&amp;=\operatorname{tr}(dX^\top A X)+\operatorname{tr}(X^\top A\, dX).
+\end{aligned}
+\]</div>
+<p>利用<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\operatorname{tr}(M^\top)=\operatorname{tr}(M)\)</span><span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span><span class="arithmatex">\(\operatorname{tr}(PQ)=\operatorname{tr}(QP)\)</span></span>：</p>
+<ul>
+<li>
+<p>第一项：</p>
+<div class="arithmatex">\[
+\operatorname{tr}(dX^\top A X)
+=\sum_{i,j}(AX)_{ij}\,dX_{ij}
+=\operatorname{tr}\big((AX)^\top dX\big)
+\]</div>
+</li>
+<li>
+<p>第二项：</p>
+<div class="arithmatex">\[
+\operatorname{tr}(X^\top A\,dX)
+=\operatorname{tr}\big((A^\top X)^\top dX\big)
+\]</div>
+</li>
+</ul>
+<p>于是</p>
+<div class="arithmatex">\[
+df=\operatorname{tr}\Big(\big((AX)+(A^\top X)\big)^\top dX\Big),
+\]</div>
+<p>对照<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}\big((\nabla_X f)^\top dX\big)\)</span><span class="heti-spacing"> </span></span>得到</p>
+<div class="arithmatex">\[
+\nabla_X\operatorname{tr}(X^\top AX)=(A+A^\top)X.
+\]</div>
+<p>若<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span><span class="heti-spacing"> </span></span>对称，则为<span><span class="heti-spacing"> </span><span class="arithmatex">\(2AX\)</span></span>。与向量二次型<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_x(x^\top Ax)=(A+A^\top)x\)</span><span class="heti-spacing"> </span></span>形式完全一致。</p>
+<h2 id="6-mlp"><span>6.<span class="heti-spacing"> </span></span>完整例子：从线性回归到两层<span class="heti-skip"><span class="heti-spacing"> </span>MLP<span class="heti-spacing"> </span></span>的反向传播<a class="headerlink" href="#6-mlp" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>这一节把所有规则串起来，严格按「形状<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>分母布局<span class="heti-skip"><span class="heti-spacing"> </span>+<span class="heti-spacing"> </span></span>链式法则」推一遍神经网络梯度，并和<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>对应。</p>
+<h3 id="61"><span>6.1<span class="heti-spacing"> </span></span>线性回归（向量化写法）<a class="headerlink" href="#61" title="Permanent link">¶</a></h3>
+<p>设数据矩阵<span><span class="heti-spacing"> </span><span class="arithmatex">\(X\in\mathbb{R}^{n\times d}\)</span></span>（<span><span class="arithmatex">\(n\)</span><span class="heti-spacing"> </span></span>个样本、<span><span class="arithmatex">\(d\)</span><span class="heti-spacing"> </span></span>维特征<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，权重<span><span class="heti-spacing"> </span><span class="arithmatex">\(w\in\mathbb{R}^{d}\)</span></span>（列向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，标签<span><span class="heti-spacing"> </span><span class="arithmatex">\(y\in\mathbb{R}^{n}\)</span></span>（列向量<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。预测与损失：</p>
+<div class="arithmatex">\[
+\hat y=Xw\in\mathbb{R}^n,\qquad
+L(w)=\frac{1}{2n}\|\hat y-y\|_2^2=\frac{1}{2n}\sum_{i=1}^n(\hat y_i-y_i)^2.
+\]</div>
+<p><strong>步骤<span><span class="heti-spacing"> </span>1</span>：对预测求导。</strong> 令<span><span class="heti-spacing"> </span><span class="arithmatex">\(r=\hat y-y\in\mathbb{R}^n\)</span></span>，则<span><span class="heti-spacing"> </span><span class="arithmatex">\(L=\frac{1}{2n}r^\top r\)</span></span>，所以</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial \hat y}=\frac{1}{n}r=\frac{1}{n}(\hat y-y)\in\mathbb{R}^n.
+\]</div>
+<p><strong>步骤<span><span class="heti-spacing"> </span>2</span>：对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(w\)</span><span class="heti-spacing"> </span></span>求导。</strong> 由<span><span class="heti-spacing"> </span><span class="arithmatex">\(\hat y=Xw\)</span></span>，Jacobian <span class="arithmatex">\(J_{\hat y,w}=X\in\mathbb{R}^{n\times d}\)</span>，链式法则：</p>
+<div class="arithmatex">\[
+\nabla_w L=J_{\hat y,w}^\top \frac{\partial L}{\partial \hat y}
+=X^\top\cdot\frac{1}{n}(\hat y-y)
+=\frac{1}{n}X^\top(Xw-y)\in\mathbb{R}^d.
+\]</div>
+<p>形状检查：<span class="arithmatex">\((d\times n)(n\times 1)=d\times 1\)</span>，与<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(w\)</span><span class="heti-spacing"> </span></span>同形。</p>
+<p><strong>若需要<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>的梯度</strong>：<span><span class="arithmatex">\(\hat y=Xw\)</span><span class="heti-spacing"> </span></span>对<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>的线性映射，<span class="arithmatex">\(\nabla_X L=\dfrac{\partial L}{\partial \hat y}w^\top\in\mathbb{R}^{n\times d}\)</span>（可以逐元素验证：<span class="arithmatex">\(\partial \hat y_i/\partial X_{ij}=w_j\)</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+<p><strong>加入偏置<span><span class="heti-spacing"> </span><span class="arithmatex">\(b\in\mathbb{R}\)</span></span>（或标量广播）</strong>：<span class="arithmatex">\(\hat y=Xw+b\mathbf{1}_n\)</span>，则</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial b}=\sum_{i=1}^n\frac{\partial L}{\partial \hat y_i}
+=\mathbf{1}_n^\top\frac{\partial L}{\partial \hat y}
+=\frac1n\sum_{i=1}^n(\hat y_i-y_i).
+\]</div>
+<p>这里<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\mathbf{1}_n^\top\)</span><span class="heti-spacing"> </span></span>表示把梯度按<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>维度求和——因为<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(b\)</span><span class="heti-spacing"> </span></span>被广播到了<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(n\)</span><span class="heti-spacing"> </span></span>个样本上。<strong>广播的求导规则就是沿被广播的维度求和。</strong></p>
+<h3 id="62-mlp-relu"><span>6.2<span class="heti-spacing"> </span></span>两层<span><span class="heti-spacing"> </span>MLP</span>（全连接<span class="heti-skip"><span class="heti-spacing"> </span>+ ReLU +<span class="heti-spacing"> </span></span>均方误差）<a class="headerlink" href="#62-mlp-relu" title="Permanent link">¶</a></h3>
+<p>设：</p>
+<ul>
+<li>输入<span><span class="heti-spacing"> </span><span class="arithmatex">\(X\in\mathbb{R}^{n\times d}\)</span></span>；</li>
+<li>第一层参数<span><span class="heti-spacing"> </span><span class="arithmatex">\(W_1\in\mathbb{R}^{d\times h}\)</span></span>，<span class="arithmatex">\(b_1\in\mathbb{R}^{1\times h}\)</span>（按行广播到每个样本<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li>第二层参数<span><span class="heti-spacing"> </span><span class="arithmatex">\(W_2\in\mathbb{R}^{h\times c}\)</span></span>，<span class="arithmatex">\(b_2\in\mathbb{R}^{1\times c}\)</span>；</li>
+<li>标签<span><span class="heti-spacing"> </span><span class="arithmatex">\(Y\in\mathbb{R}^{n\times c}\)</span></span>。</li>
+</ul>
+<p>前向传播：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+Z_1&amp;=XW_1+\mathbf{1}_n b_1\in\mathbb{R}^{n\times h},\\
+H&amp;=\operatorname{ReLU}(Z_1)\in\mathbb{R}^{n\times h}\quad(\text{逐元素}),\\
+Z_2&amp;=HW_2+\mathbf{1}_n b_2\in\mathbb{R}^{n\times c},\\
+L&amp;=\frac{1}{2n}\|Z_2-Y\|_F^2
+=\frac{1}{2n}\sum_{i=1}^n\sum_{k=1}^c (Z_{2,ik}-Y_{ik})^2.
+\end{aligned}
+\]</div>
+<p><strong>反向传播（全部为分母布局梯度<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>梯度</th>
+<th>形状</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><span class="arithmatex">\(G_{Z_2}=\dfrac{\partial L}{\partial Z_2}=\dfrac{1}{n}(Z_2-Y)\)</span></td>
+<td><span class="arithmatex">\(n\times c\)</span></td>
+<td>均方误差</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial W_2}=H^\top G_{Z_2}\)</span></td>
+<td><span class="arithmatex">\(h\times c\)</span></td>
+<td><span class="arithmatex">\(Z_2=HW_2+\dots\)</span>，矩阵乘法<span class="heti-skip"><span class="heti-spacing"> </span>/X<span class="heti-spacing"> </span></span>维度放左边</td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial b_2}=\mathbf{1}_n^\top G_{Z_2}\)</span></td>
+<td><span class="arithmatex">\(1\times c\)</span></td>
+<td>广播求和</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\(G_H=\dfrac{\partial L}{\partial H}=G_{Z_2}W_2^\top\)</span></td>
+<td><span class="arithmatex">\(n\times h\)</span></td>
+<td>链式法则，<span><span class="arithmatex">\(Z_2=HW_2\)</span><span class="heti-spacing"> </span></span>的<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>转置</td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="arithmatex">\(G_{Z_1}=\dfrac{\partial L}{\partial Z_1}=G_H\odot\mathbf{1}[Z_1&gt;0]\)</span></td>
+<td><span class="arithmatex">\(n\times h\)</span></td>
+<td><span>ReLU Jacobian<span class="heti-spacing"> </span></span>是对角<span class="heti-skip"><span class="heti-spacing"> </span>0/1<span class="heti-spacing"> </span></span>掩码，<span><span class="arithmatex">\(\odot\)</span><span class="heti-spacing"> </span></span>为逐元素乘</td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial W_1}=X^\top G_{Z_1}\)</span></td>
+<td><span class="arithmatex">\(d\times h\)</span></td>
+<td><span class="arithmatex">\(Z_1=XW_1+\dots\)</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial b_1}=\mathbf{1}_n^\top G_{Z_1}\)</span></td>
+<td><span class="arithmatex">\(1\times h\)</span></td>
+<td>广播求和</td>
+</tr>
+<tr>
+<td>8</td>
+<td><span class="arithmatex">\(\dfrac{\partial L}{\partial X}=G_{Z_1}W_1^\top\)</span></td>
+<td><span class="arithmatex">\(n\times d\)</span></td>
+<td>需要继续往前传时</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>如果最后一层是「<span>softmax +<span class="heti-spacing"> </span></span>交叉熵<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>，只需把第<span class="heti-skip"><span class="heti-spacing"> </span>1<span class="heti-spacing"> </span></span>步换成
+$$
+G_{Z_2}=\frac{1}{n}\big(\operatorname{softmax}(Z_2)-Y_{\text{onehot}}\big)
+$$
+其余步骤完全不变。这就是 4.5(4) 的用处。</p>
+</blockquote>
+<p><strong>用<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>验证手推公式：</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">W1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="n">b1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="n">W2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="n">b2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="n">Y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="c1"># 前向</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="n">Z1</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">W1</span> <span class="o">+</span> <span class="n">b1</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="n">H</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">Z1</span><span class="p">)</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="n">Z2</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">W2</span> <span class="o">+</span> <span class="n">b2</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">Z2</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="c1"># 手推反向</span>
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="n">GZ2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Z2</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">W2</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">GZ2</span><span class="p">))</span>       <span class="c1"># True</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">b2</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">GZ2</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>  <span class="c1"># True</span>
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="n">GH</span> <span class="o">=</span> <span class="n">GZ2</span> <span class="o">@</span> <span class="n">W2</span><span class="o">.</span><span class="n">T</span>
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="n">GZ1</span> <span class="o">=</span> <span class="n">GH</span> <span class="o">*</span> <span class="p">(</span><span class="n">Z1</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">W1</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">GZ1</span><span class="p">))</span>       <span class="c1"># True</span>
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">b1</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">GZ1</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>  <span class="c1"># True</span>
+<a href="#__codelineno-0-28" id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">W2</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">b2</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>             <span class="c1"># torch.Size([5, 2]) torch.Size([1, 2])</span>
+</code></pre></div>
+<p>这里 <code>W2.grad.shape == W2.shape</code>，正体现了本文采用的分母布局与<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>的梯度形状约定一致。</p>
+<h3 id="63"><span>6.3<span class="heti-spacing"> </span></span>与《动手学深度学习》记号的对照<a class="headerlink" href="#63" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p><span>D2L<span class="heti-spacing"> </span></span>附录里：</p>
+<ul>
+<li>标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>对列向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>求导，得到行向量（分子布局<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li>向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>对标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>求导，得到列向量；</li>
+<li>向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span><span class="heti-spacing"> </span></span>对向量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span><span class="heti-spacing"> </span></span>求导，得到矩阵，行对应<span><span class="heti-spacing"> </span><span class="arithmatex">\(y\)</span></span>、列对应<span><span class="heti-spacing"> </span><span class="arithmatex">\(x\)</span></span>（分子布局<span><span class="heti-spacing"> </span>Jacobian</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</li>
+</ul>
+<p>若把<span class="heti-skip"><span class="heti-spacing"> </span>D2L<span class="heti-spacing"> </span></span>的导数记号统一记作「行向量<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>矩阵」并转置，就得到本文的列向量<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>同形矩阵梯度。两种写法在链式法则上只差一次转置，本质一致。写代码时记住一句话即可：<strong><span>PyTorch<span class="heti-spacing"> </span></span>里 <code>loss.backward()</code> 后，<code>x.grad</code> 与 <code>x</code> 同形，梯度按分母布局理解。</strong></p>
+<h2 id="7-jacobianjvp-vjp"><span>7.<span class="heti-spacing"> </span></span>自动微分视角：Jacobian、<span>JVP<span class="heti-spacing"> </span></span>与<span><span class="heti-spacing"> </span>VJP</span><a class="headerlink" href="#7-jacobianjvp-vjp" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<p>设<span><span class="heti-spacing"> </span><span class="arithmatex">\(f:\mathbb{R}^n\to\mathbb{R}^m\)</span></span>，Jacobian <span class="arithmatex">\(J_f(x)\in\mathbb{R}^{m\times n}\)</span>。</p>
+<h3 id="71"><span>7.1<span class="heti-spacing"> </span></span>两种乘积模式<a class="headerlink" href="#71" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<ul>
+<li>
+<p><strong>JVP（Jacobian-Vector Product，前向模式）</strong>：给定方向<span><span class="heti-spacing"> </span><span class="arithmatex">\(v\in\mathbb{R}^n\)</span></span>，计算
+    $$
+    J_f(x)v\in\mathbb{R}^m.
+    $$
+    相当于沿方向 <span class="arithmatex">\(v\)</span> 求方向导数。每做一次 JVP 的成本大约和一次前向传播同阶；若需要完整 Jacobian，需要 <span class="arithmatex">\(n\)</span> 次（当 <span class="arithmatex">\(n\)</span> 小时划算）。</p>
+</li>
+<li>
+<p><strong>VJP（Vector-Jacobian Product，反向模式）</strong>：给定余切向量<span><span class="heti-spacing"> </span><span class="arithmatex">\(u\in\mathbb{R}^m\)</span></span>，计算
+    $$
+    u^\top J_f(x)\in\mathbb{R}^{1\times n}\quad(\text{转置后是 }n\times 1\text{ 的梯度}).
+    $$
+    每做一次 VJP 的成本大约和一次反向传播同阶。若目标函数是标量（<span class="arithmatex">\(m=1\)</span>），一次反向传播就得到全部梯度，所以<strong>深度学习用反向模式</strong>（<span class="arithmatex">\(m=1\)</span>，一次<span class="heti-skip"><span class="heti-spacing"> </span>VJP<span class="heti-spacing"> </span></span>得到<span><span class="heti-spacing"> </span><span class="arithmatex">\(\nabla_x L=J_f^\top \cdot 1\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</p>
+</li>
+</ul>
+<h3 id="72"><span>7.2<span class="heti-spacing"> </span></span>与链式法则的关系<a class="headerlink" href="#72" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h3>
+<p>对于复合函数<span><span class="heti-spacing"> </span><span class="arithmatex">\(L=f_K(\dots f_1(x))\)</span></span>，反向传播就是从标量<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(L\)</span><span class="heti-spacing"> </span></span>开始，依次计算每个中间变量的<span><span class="heti-spacing"> </span>VJP</span>：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x}
+=\left(\frac{\partial f_1}{\partial x}\right)^\top
+\left(\frac{\partial f_2}{\partial f_1}\right)^\top\cdots
+\nabla_{f_K}L,
+\]</div>
+<p>每一层只做一次「上游梯度<span class="heti-skip"><span class="heti-spacing"> </span>×<span class="heti-spacing"> </span></span>本地<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>转置<heti-adjacent class="heti-adjacent-half">」</heti-adjacent>，不需要显式构造整张<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>矩阵。这正是<span class="heti-skip"><span class="heti-spacing"> </span>4.6<span class="heti-spacing"> </span></span>的链式法则在计算图上的实现。</p>
+<p>在<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>中：</p>
+<ul>
+<li>标量 <code>loss.backward()</code> 做的是反向模式<span><span class="heti-spacing"> </span>VJP</span>；</li>
+<li><code>torch.autograd.functional.jvp</code> <span>/<span class="heti-spacing"> </span></span><code>torch.func.jvp</code>对应前向模式<span><span class="heti-spacing"> </span>JVP</span>；</li>
+<li><code>torch.autograd.functional.jacobian</code> 或<code>torch.func.jacrev</code><span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span><code>jacfwd</code>可求完整<span><span class="heti-spacing"> </span>Jacobian</span>（日常训练中一般不需要，显式求完整<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>很贵<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。</li>
+</ul>
+<h2 id="8"><span>8.<span class="heti-spacing"> </span></span>常见坑与检查清单<a class="headerlink" href="#8" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<ol>
+<li><strong>布局转置。</strong> 看到教材公式先确认是分子布局还是分母布局；<span>D2L<span class="heti-spacing"> </span></span>的「标量对列向量是行向量」要转置成列向量才是<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span>的梯度。矩阵对矩阵求导更是有多种布局，日常只需掌握本文这几种标量损失形式。</li>
+<li><strong>非对称矩阵的二次型。</strong> <span class="arithmatex">\(\nabla_x(x^\top Ax)=(A+A^\top)x\)</span>，不是<span><span class="heti-spacing"> </span><span class="arithmatex">\(2Ax\)</span></span>，除非<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span><span class="heti-spacing"> </span></span>对称。</li>
+<li><strong>丢掉转置。</strong> <span class="arithmatex">\(\nabla_w\|Xw-y\|^2=2X^\top(Xw-y)\)</span>，<span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>的转置不能省；矩阵乘法的梯度遵循「输出在右、输入在左」的转置规则。</li>
+<li><strong>标量对矩阵的<span><span class="heti-spacing"> </span><span class="arithmatex">\(\log\det\)</span></span>。</strong> 分母布局下是<span><span class="heti-spacing"> </span><span class="arithmatex">\(X^{-\top}\)</span></span>，只有<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(X\)</span><span class="heti-spacing"> </span></span>对称时才等于<span><span class="heti-spacing"> </span><span class="arithmatex">\(X^{-1}\)</span></span>。</li>
+<li><strong><span>softmax Jacobian<span class="heti-spacing"> </span></span>不是对角阵。</strong> <span><span class="arithmatex">\(J_p=\operatorname{diag}(p)-pp^\top\)</span><span class="heti-spacing"> </span></span>是满矩阵；只有配合交叉熵且对<span class="heti-skip"><span class="heti-spacing"> </span>logits<span class="heti-spacing"> </span></span>求导时，才化简成漂亮的<span><span class="heti-spacing"> </span><span class="arithmatex">\(p-e_y\)</span></span>。</li>
+<li><strong><span>batch<span class="heti-spacing"> </span></span>维度和广播。</strong> 对<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>求平均会带<span><span class="heti-spacing"> </span><span class="arithmatex">\(1/n\)</span></span>；参数被广播到<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>上时，梯度要沿广播维求和（<code>sum(0, keepdim=True)</code> 或 <code>1_n^T G</code><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>。<code>keepdim=True</code> 能避免后续广播时形状出错。</li>
+<li><strong>逐元素<span class="heti-skip"><span class="heti-spacing"> </span>vs<span class="heti-spacing"> </span></span>矩阵乘法。</strong> <code>*</code> 是逐元素乘，梯度里对应<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(\odot\)</span><span class="heti-spacing"> </span></span>和掩码（如<span><span class="heti-spacing"> </span>ReLU</span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；<code>@</code> 是矩阵乘法，梯度里对应矩阵转置相乘。两者千万不要混。</li>
+<li><strong>有限差分检查。</strong> 手推梯度不确定时，可以用中心差分数值验证：
+   $$
+   \frac{\partial L}{\partial \theta_i}\approx\frac{L(\theta+\epsilon e_i)-L(\theta-\epsilon e_i)}{2\epsilon}
+   $$
+   对几个分量抽查即可；工程中也可以看相对误差 <span class="arithmatex">\(10^{-7}\)</span> 量级。</li>
+<li><strong>先看形状再算公式。</strong> 每步都写出结果的<span><span class="heti-spacing"> </span>shape</span>，链式法则连乘时形状必须首尾相接（<span><span class="arithmatex">\(n\times m\)</span><span class="heti-spacing"> </span></span>乘<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(m\times 1\)</span><span class="heti-spacing"> </span></span>得<span><span class="heti-spacing"> </span><span class="arithmatex">\(n\times 1\)</span></span><heti-adjacent class="heti-adjacent-half">）</heti-adjacent>，这能拦住绝大多数转置<span class="heti-skip"><span class="heti-spacing"> </span>/<span class="heti-spacing"> </span></span>广播错误。</li>
+</ol>
+<h2 id="9"><span>9.<span class="heti-spacing"> </span></span>小结<a class="headerlink" href="#9" title="Permanent link"><span><span class="heti-spacing"> </span>¶</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>核心内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>布局约定</td>
+<td>分子布局（<span>D2L/<span class="heti-spacing"> </span></span>数学书<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：行对应分子；分母布局（<span>PyTorch/<span class="heti-spacing"> </span></span>本文<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>：梯度与变量同形；两者互为转置</td>
+</tr>
+<tr>
+<td>标量对向量</td>
+<td><span class="arithmatex">\(\nabla_x f\in\mathbb{R}^n\)</span>，列向量；一阶展开<span><span class="heti-spacing"> </span><span class="arithmatex">\(f(x+\Delta x)\approx f(x)+\nabla_x f^\top\Delta x\)</span></span></td>
+</tr>
+<tr>
+<td>梯度的几何意义</td>
+<td>指向函数增长最快方向，与等高线正交；负梯度是最速下降方向</td>
+</tr>
+<tr>
+<td>向量对向量</td>
+<td>分子布局<span><span class="heti-spacing"> </span>Jacobian <span class="arithmatex">\(J_{ij}=\partial y_i/\partial x_j\)</span></span>；线性映射<span class="heti-skip"><span class="heti-spacing"> </span><span class="arithmatex">\(y=Ax\)</span><span class="heti-spacing"> </span></span>的<span><span class="heti-spacing"> </span><span class="arithmatex">\(J=A\)</span></span></td>
+</tr>
+<tr>
+<td>链式法则</td>
+<td><span class="arithmatex">\(\nabla_x L=J_f(x)^\top\nabla_y L\)</span>；分母布局记作<span><span class="heti-spacing"> </span><span class="arithmatex">\(\left(\frac{\partial y}{\partial x}\right)_{\text{den}}\nabla_y L\)</span></span></td>
+</tr>
+<tr>
+<td>常见标量梯度</td>
+<td><span class="arithmatex">\(a^\top x\to a\)</span>；<span class="arithmatex">\(x^\top Ax\to(A+A^\top)x\)</span>；<span class="arithmatex">\(\lVert Ax-b\rVert^2\to2A^\top(Ax-b)\)</span></td>
+</tr>
+<tr>
+<td>常见向量<span><span class="heti-spacing"> </span>Jacobian</span></td>
+<td>线性<span><span class="heti-spacing"> </span><span class="arithmatex">\(A\)</span></span>；逐元素<span><span class="heti-spacing"> </span><span class="arithmatex">\(\operatorname{diag}(\sigma'(x))\)</span></span>；softmax <span class="arithmatex">\(\operatorname{diag}(p)-pp^\top\)</span></td>
+</tr>
+<tr>
+<td><span>softmax+<span class="heti-spacing"> </span></span>交叉熵</td>
+<td><span class="arithmatex">\(\nabla_z(-\log p_y)=p-e_y\)</span></td>
+</tr>
+<tr>
+<td>标量对矩阵</td>
+<td>分母布局梯度与矩阵同形；微分法<span><span class="heti-spacing"> </span><span class="arithmatex">\(df=\operatorname{tr}((\nabla_X f)^\top dX)\)</span></span></td>
+</tr>
+<tr>
+<td>常见矩阵梯度</td>
+<td><span class="arithmatex">\(\nabla_X\operatorname{tr}(A^\top X)=A\)</span>；<span class="arithmatex">\(\nabla_X a^\top Xb=ab^\top\)</span>；<span class="arithmatex">\(\nabla_X\log\det X=X^{-\top}\)</span>；<span class="arithmatex">\(\nabla_X\operatorname{tr}(X^\top AX)=(A+A^\top)X\)</span></td>
+</tr>
+<tr>
+<td>反向传播</td>
+<td>每层做一次<span><span class="heti-spacing"> </span>VJP</span>：上游梯度乘本地<span class="heti-skip"><span class="heti-spacing"> </span>Jacobian<span class="heti-spacing"> </span></span>转置；广播维梯度求和；<span><span class="arithmatex">\(1/n\)</span><span class="heti-spacing"> </span></span>别丢</td>
+</tr>
+<tr>
+<td>自动微分</td>
+<td>前向模式<span><span class="heti-spacing"> </span>JVP</span>（<span><span class="arithmatex">\(n\)</span><span class="heti-spacing"> </span></span>小划算<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；反向模式<span><span class="heti-spacing"> </span>VJP</span>（标量损失一次搞定，深度学习默认）</td>
+</tr>
+</tbody>
+</table>
+<p>推梯度时的固定流程：</p>
+<ol>
+<li>写清每个变量的<span><span class="heti-spacing"> </span>shape</span>；</li>
+<li>确认用分母布局（梯度与变量同形<heti-adjacent class="heti-adjacent-half">）</heti-adjacent>；</li>
+<li>从标量损失出发，按链式法则一步步往回写；</li>
+<li>每一步检查形状、转置、是否需要沿<span class="heti-skip"><span class="heti-spacing"> </span>batch<span class="heti-spacing"> </span></span>求和；</li>
+<li>用有限差分或<span class="heti-skip"><span class="heti-spacing"> </span>PyTorch<span class="heti-spacing"> </span></span><code>autograd</code>验证。</li>
+</ol>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="最后更新">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="2026年12月18日 22:27:13 CST">2026年12月18日 22:27:13</span>
+</span>
+</aside>
+<!-- Giscus -->
+<h2 id="__comments">评论</h2>
+<!-- 这里改成你的Giscus代码 -->
+<script async="" crossorigin="anonymous" data-category="General" data-category-id="DIC_kwDOQ48d-s4C05yJ" data-emit-metadata="0" data-input-position="bottom" data-lang="zh-CN" data-mapping="pathname" data-reactions-enabled="1" data-repo="fishedCat/fishedCat.github.io" data-repo-id="R_kgDOQ48d-g" data-strict="0" data-theme="light" src="https://giscus.app/client.js">
+</script>
+<!-- Reload on palette change -->
+<script>
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object")
+        if (palette.color.scheme === "slate") {
+            var giscus = document.querySelector("script[src*=giscus]")
+            giscus.setAttribute("data-theme", "dark")
+        }
+
+    /* Register event handlers after documented loaded */
+    document.addEventListener("DOMContentLoaded", function () {
+        var ref = document.querySelector("[data-md-component=palette]")
+        ref.addEventListener("change", function () {
+            var palette = __md_get("__palette")
+            if (palette && typeof palette.color === "object") {
+                var theme = palette.color.scheme === "slate" ? "dark" : "light"
+
+                /* Instruct Giscus to change theme */
+                var frame = document.querySelector(".giscus-frame")
+                frame.contentWindow.postMessage(
+                    { giscus: { setConfig: { theme } } },
+                    "https://giscus.app"
+                )
+            }
+        })
+    })
+</script>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 <a href="https://github.com/fishedCat" rel="noopener" target="_blank">fishedCat</a>
+</div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/fishedCat/" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "../..", "features": ["content.code.annotate", "navigation.tracking", "navigation.tabs", "navigation.indexes", "navigation.top"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+<script src="../../js/baidu-tongji.js"></script>
+<script src="https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js"></script>
+<script src="../../js/katex.js"></script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="../../js/mathjax.js"></script>
+</body>
+</html>
